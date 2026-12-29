@@ -1,0 +1,10 @@
+{
+ "_note": "At 25 C unless said. density g/mL, hvap kJ/mol, dk = dielectric constant, n = refractive index. Sources: chemicals/thermo databases (CRC, DIPPR, VDI); Opteon 2P50 from Table 1 of the OSTI paper. 'estimated' marks trans-DCE reference density and hvap, which are partly estimates. Opteon hvap (108 kJ/kg) has no stated temperature and is probably at its boiling point, so part of its error is that difference. n for the last three is an assumed 1.27, typical of fluorinated liquids; it moves dk by about 0.1.",
+ "cyclopentane": {"density": 0.741, "hvap": 28.52, "dk": 1.97, "n": 1.4065, "boils_c": 49.2, "pfas": false, "burns": "highly flammable", "verdict": "Fits on boiling point and insulation, but highly flammable"},
+ "2,2-dimethylbutane": {"density": 0.645, "hvap": 27.68, "dk": 1.87, "n": 1.3688, "boils_c": 49.7, "pfas": false, "burns": "highly flammable", "verdict": "Same problem as cyclopentane"},
+ "trans-1,2-dichloroethylene": {"density": 1.242, "hvap": 30.2, "estimated": true, "dk": 2.14, "n": 1.4454, "boils_c": 47.9, "pfas": false, "burns": "flammable", "verdict": "Flammable, toxic, under EPA risk review"},
+ "chloroform": {"density": 1.483, "hvap": 31.28, "dk": 4.81, "n": 1.4459, "boils_c": 61.2, "pfas": false, "burns": "unknown", "verdict": "Check fluid only: possible carcinogen, insulates too weakly"},
+ "Opteon 2P50": {"density": 1.456, "hvap": 28.52, "dk": 1.75, "n": 1.27, "boils_c": 49, "pfas": true, "burns": "unknown", "verdict": "Best performer, but PFAS"},
+ "HFC-245ea": {"n": 1.27, "boils_c": 39.5, "pfas": false, "burns": "unknown", "verdict": "Insulates too weakly; GWP 912"},
+ "CHF2-O-CHF-CHF2": {"n": 1.27, "boils_c": null, "pfas": false, "burns": "unknown", "verdict": "Designed molecule; insulates far too weakly"}
+}

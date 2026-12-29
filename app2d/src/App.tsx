@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { Canvas } from './components/Canvas';
 import { Cursor } from './components/Cursor';
 import { Header } from './components/Header';
 import { PhaseSection } from './components/PhaseSection';
@@ -41,11 +42,11 @@ export function App() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  // hide the film copy + hero number once the calculator takes over the screen
+  // hide the film copy + hero number once the business sections take over the screen
   useEffect(() => {
     const onScroll = () => {
-      const calc = document.getElementById('calculator');
-      const on = !!calc && calc.getBoundingClientRect().top < window.innerHeight * 0.55;
+      const next = document.getElementById('canvas');
+      const on = !!next && next.getBoundingClientRect().top < window.innerHeight * 0.55;
       document.documentElement.classList.toggle('in-calc', on);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -70,6 +71,7 @@ export function App() {
           <PhaseSection key={p.id} phase={p} />
         ))}
       </main>
+      <Canvas />
       <Suspense fallback={null}>
         <Calculator />
       </Suspense>

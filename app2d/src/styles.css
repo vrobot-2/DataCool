@@ -808,7 +808,6 @@ html.has-cursor .cursor-dot {
   z-index: 3;
   background: linear-gradient(180deg, var(--ink) 0%, var(--panel) 100%);
   padding: clamp(60px, 10vh, 120px) clamp(20px, 5vw, 60px);
-  margin-top: 80vh;
   border-top: 1px solid var(--line);
 }
 
@@ -1152,7 +1151,7 @@ html.has-cursor .cursor-dot {
 /* Charts grid */
 .charts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 24px;
 }
 
@@ -1192,7 +1191,6 @@ html.has-cursor .cursor-dot {
 @media (max-width: 600px) {
   .calculator {
     padding: 40px 20px;
-    margin-top: 60vh;
   }
   
   .charts-grid {

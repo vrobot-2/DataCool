@@ -1,0 +1,25 @@
+wire,side,net,from,to,colour,wire_awg,insulation_od_mm,path_mm,cut_mm,min_bend_radius_mm,end_a,end_b
+Display_L_CLK,Base,D2,Uno D2,Display L CLK,yellow,26,1.3,91.1,105,3.0,dupont,dupont
+Display_L_DIO,Base,D3,Uno D3,Display L DIO,green,26,1.3,96.2,110,3.0,dupont,dupont
+Display_L_VCC,Base,5V,Uno IOREF,Display L VCC,red,26,1.3,170.2,185,2.5,dupont,dupont
+Display_L_GND,Base,GND,Uno GND (digital side),Display L GND,black,26,1.3,128.6,145,2.5,dupont,dupont
+Display_R_CLK,Base,D4,Uno D4,Display R CLK,yellow,26,1.3,184.3,200,3.0,dupont,dupont
+Display_R_DIO,Base,D5,Uno D5,Display R DIO,green,26,1.3,189.4,205,3.0,dupont,dupont
+Display_R_VCC,Base,5V,Uno ICSP pin 2 (5V),Display R VCC,red,26,1.3,159.8,175,3.0,dupont,dupont
+Display_R_GND,Base,GND,"Uno GND (power side, 2nd)",Display R GND,black,26,1.3,153.8,170,3.0,dupont,dupont
+Lead_5v,Deck,5V,Uno 5V,tank strip 1 5V,red,26,1.3,198.8,210,2.1,dupont,solder
+Lead_gnd,Deck,GND,"Uno GND (power side, 1st)",tank strip 1 GND,black,26,1.3,192.4,205,1.6,dupont,solder
+Data_a,Deck,D6,Uno D6,330 ohm,green,26,1.3,47.0,60,3.0,dupont,solder
+Data_b,Deck,DATA1,330 ohm,tank strip 1 DIN,green,26,1.3,93.7,105,2.1,solder,solder
+Link_12_5v,Deck,5V,tank strip 1 5V,tank strip 2 5V,red,28,1.2,102.5,115,2.0,solder,solder
+Link_23_5v,Deck,5V,tank strip 2 5V,tank strip 3 5V,red,28,1.2,44.8,55,1.7,solder,solder
+Link_3_red_5v,Deck,5V,tank strip 3 5V,red strip 5V,red,28,1.2,61.8,70,2.0,solder,solder
+Link_red_blue_5v,Deck,5V,red strip 5V,blue strip 5V,red,28,1.2,62.3,75,2.0,solder,solder
+Link_12_data,Deck,DATA2,tank strip 1 DOUT,tank strip 2 DIN,green,28,1.2,101.9,110,2.0,solder,solder
+Link_23_data,Deck,DATA3,tank strip 2 DOUT,tank strip 3 DIN,green,28,1.2,54.2,65,1.7,solder,solder
+Link_3_red_data,Deck,DATA4,tank strip 3 DOUT,red strip DIN,green,28,1.2,61.3,70,2.0,solder,solder
+Link_red_blue_data,Deck,DATA5,red strip DOUT,blue strip DIN,green,28,1.2,52.3,65,2.0,solder,solder
+Link_12_gnd,Deck,GND,tank strip 1 GND,tank strip 2 GND,black,28,1.2,101.3,110,2.0,solder,solder
+Link_23_gnd,Deck,GND,tank strip 2 GND,tank strip 3 GND,black,28,1.2,63.6,75,1.7,solder,solder
+Link_3_red_gnd,Deck,GND,tank strip 3 GND,red strip GND,black,28,1.2,60.8,70,2.0,solder,solder
+Link_red_blue_gnd,Deck,GND,red strip GND,blue strip GND,black,28,1.2,42.3,55,2.0,solder,solder

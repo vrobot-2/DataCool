@@ -1,0 +1,115 @@
+.canvas {
+  position: relative;
+  z-index: 8;
+  margin-top: 70vh;
+  padding: clamp(60px, 10vh, 120px) clamp(20px, 5vw, 60px);
+  background: var(--ink);
+  border-top: 1px solid var(--line);
+}
+.cv-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.cv-eyebrow {
+  margin: 0 0 14px;
+  font: 500 12px var(--mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cold);
+}
+.canvas h2 {
+  margin: 0 0 20px;
+  font-size: clamp(30px, 5vw, 54px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.canvas h3 {
+  margin: 72px 0 16px;
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: -0.02em;
+}
+.cv-lede,
+.cv-note {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--mute);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.cv-note {
+  margin-top: 40px;
+}
+.cv-table {
+  margin-top: 32px;
+  overflow-x: auto;
+}
+.cv-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+}
+.cv-table th,
+.cv-table td {
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+.cv-table td {
+  color: var(--mute);
+}
+.cv-table thead th {
+  font: 500 11px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.cv-table tr.us th,
+.cv-table tr.us td {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--cold) 12%, transparent);
+}
+.cv-table tr > :first-child {
+  padding-left: 12px;
+}
+.cv-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-cards li {
+  padding: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.cv-cards h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.cv-cards p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.cv-list {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.9;
+}
+.calculator {
+  margin-top: 0;
+}
+@media (max-width: 700px) {
+  .cv-cards {
+    grid-template-columns: 1fr;
+  }
+  .cv-table table {
+    font-size: 13px;
+  }
+}

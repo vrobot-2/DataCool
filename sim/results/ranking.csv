@@ -1,0 +1,8 @@
+fluid,boils_c,pfas,burns,dk_simulated,dk_measured,dk_ok,density_error_pct,hvap_error_pct,hvap_simulated_kj_per_kg,verdict
+cyclopentane,49.2,False,highly flammable,1.98,1.97,True,-3.8,2.0,414.9,"Fits on boiling point and insulation, but highly flammable"
+"2,2-dimethylbutane",49.7,False,highly flammable,1.88,1.87,True,0.8,10.3,354.3,Same problem as cyclopentane
+"trans-1,2-dichloroethylene",47.9,False,flammable,2.11,2.14,True,-3.1,-22.5,241.5,"Flammable, toxic, under EPA risk review"
+chloroform,61.2,False,unknown,4.94,4.81,False,5.3,-10.5,234.5,"Check fluid only: possible carcinogen, insulates too weakly"
+Opteon 2P50,49,True,unknown,1.74,1.75,True,-1.0,45.1,156.7,"Best performer, but PFAS"
+HFC-245ea,39.5,False,unknown,7.87,,False,,,239.4,Insulates too weakly; GWP 912
+CHF2-O-CHF-CHF2,,False,unknown,24.25,,False,,,281.1,Designed molecule; insulates far too weakly

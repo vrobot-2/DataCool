@@ -22,7 +22,7 @@ export interface CalcInputs {
   electricityUsdPerKWh: number;
   /** Cooling electricity today, kW per kW of IT (air-cooled baseline). */
   coolingKWperKWBefore: number;
-  /** Share of IT heat captured in liquid at the cold plates, 0..1. */
+  /** Share of IT heat recovered from the immersion tanks, 0..1. */
   captureFraction: number;
   /** Heat sold to the district operator, $/MWh-th. */
   heatUsdPerMWh: number;
@@ -43,7 +43,7 @@ export interface CalcInputs {
 /** Engineering constants the calculator does not expose. */
 export const CONSTANTS = {
   hoursPerYear: 8760,
-  /** Pumps + dry coolers with DataCool, kW per kW IT. */
+  /** Pumps + dry coolers with DataCool, kW per kW IT. A modelling assumption, not a test result. */
   coolingKWperKWAfter: 0.08,
   exchangerEffectiveness: 0.964,
   /** Loop delta-T across the exchanger, K. */
@@ -94,7 +94,7 @@ export const INPUT_SPECS: InputSpec[] = [
   { key: 'loadFactor', label: 'Average load', min: 0.4, max: 1, step: 0.01, scale: 100, unit: '%', decimals: 0, param: 'load', control: 'slider' },
   { key: 'electricityUsdPerKWh', label: 'Electricity price', min: 0.03, max: 0.3, step: 0.005, scale: 1, unit: '$/kWh', decimals: 3, param: 'elec', control: 'slider' },
   { key: 'coolingKWperKWBefore', label: 'Cooling today', min: 0.15, max: 0.6, step: 0.01, scale: 1, unit: 'kW / kW IT', decimals: 2, param: 'cooling_before', control: 'slider' },
-  { key: 'captureFraction', label: 'Heat captured in liquid', min: 0.4, max: 0.9, step: 0.01, scale: 100, unit: '%', decimals: 0, param: 'capture', control: 'slider' },
+  { key: 'captureFraction', label: 'Heat recovered from tanks', min: 0.4, max: 0.9, step: 0.01, scale: 100, unit: '%', decimals: 0, param: 'capture', control: 'slider' },
   { key: 'heatUsdPerMWh', label: 'Heat sale price', min: 0, max: 120, step: 1, scale: 1, unit: '$/MWh', decimals: 0, param: 'heat_price', control: 'slider' },
   { key: 'heatUtilisation', label: 'Heat demand utilisation', min: 0.3, max: 1, step: 0.01, scale: 100, unit: '%', decimals: 0, param: 'util', control: 'slider' },
   { key: 'gasUsdPerKWhTh', label: 'Gas price displaced', min: 0.02, max: 0.12, step: 0.005, scale: 1, unit: '$/kWh-th', decimals: 3, param: 'gas', control: 'slider' },
@@ -149,8 +149,13 @@ export interface CalcOutputs {
   coolingSavedUsd: number;
   /** 1 − after/before, 0..1 (0.73 by default). */
   coolingCut: number;
+  /** Power Usage Effectiveness, cooling overhead only: 1 + cooling kW per kW IT. */
+  pueBefore: number;
+  pueAfter: number;
+  /** 1 − pueAfter/pueBefore, 0..1. */
+  pueCut: number;
   /* heat */
-  /** Heat captured at the cold plates, MW-th (avg). */
+  /** Heat recovered from the tanks, MW-th (avg). */
   capturedMWth: number;
   /** Heat crossing the exchanger, MW-th (avg). */
   heatMWth: number;
@@ -230,6 +235,9 @@ function core(a: CalcInputs) {
     coolingAfterUsd,
     coolingSavedUsd,
     coolingCut: 1 - C.coolingKWperKWAfter / a.coolingKWperKWBefore,
+    pueBefore: 1 + a.coolingKWperKWBefore,
+    pueAfter: 1 + C.coolingKWperKWAfter,
+    pueCut: 1 - (1 + C.coolingKWperKWAfter) / (1 + a.coolingKWperKWBefore),
     capturedMWth,
     heatMWth,
     heatMWh,
@@ -255,7 +263,7 @@ function core(a: CalcInputs) {
 const SENSITIVITY_KEYS: { key: InputKey; label: string }[] = [
   { key: 'electricityUsdPerKWh', label: 'Electricity price' },
   { key: 'heatUsdPerMWh', label: 'Heat price' },
-  { key: 'captureFraction', label: 'Capture fraction' },
+  { key: 'captureFraction', label: 'Heat recovered' },
   { key: 'capexUsdPerMW', label: 'Capex' },
 ];
 

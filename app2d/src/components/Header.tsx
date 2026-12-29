@@ -15,7 +15,7 @@ export function Header({ onHome }: { onHome: () => void }) {
       >
         <Logo />
       </a>
-      <div className="mid">PLATE HEAT EXCHANGER · SYSTEM DATASHEET</div>
+      <div className="mid">TWO-PHASE IMMERSION COOLING · SYSTEM DATASHEET</div>
       <div className="rev">
         REV <b>02</b> / 2026
       </div>

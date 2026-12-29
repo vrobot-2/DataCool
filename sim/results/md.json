@@ -1,0 +1,142 @@
+{
+ "cyclopentane": {
+  "name": "cyclopentane",
+  "smiles": "C1CCCC1",
+  "molecules": 240,
+  "atoms": 3600,
+  "molar_mass": 70.13,
+  "density": 0.7127,
+  "density_err": 0.0005,
+  "hvap": 29.1,
+  "hvap_err": 0.11,
+  "hvap_kj_per_kg": 414.9,
+  "eps_orient": 1.002,
+  "eps_halves": [
+   1.002,
+   1.002
+  ],
+  "ns_per_day": 849,
+  "charges": "openff-gnn-am1bcc-1.0.0.pt",
+  "minutes": 4.9
+ },
+ "2,2-dimethylbutane": {
+  "name": "2,2-dimethylbutane",
+  "smiles": "CCC(C)(C)C",
+  "molecules": 180,
+  "atoms": 3600,
+  "molar_mass": 86.18,
+  "density": 0.6503,
+  "density_err": 0.0005,
+  "hvap": 30.53,
+  "hvap_err": 0.14,
+  "hvap_kj_per_kg": 354.3,
+  "eps_orient": 1.002,
+  "eps_halves": [
+   1.002,
+   1.002
+  ],
+  "ns_per_day": 664,
+  "charges": "openff-gnn-am1bcc-1.0.0.pt",
+  "minutes": 6.2
+ },
+ "trans-1,2-dichloroethylene": {
+  "name": "trans-1,2-dichloroethylene",
+  "smiles": "Cl/C=C/Cl",
+  "molecules": 600,
+  "atoms": 3600,
+  "molar_mass": 96.94,
+  "density": 1.2031,
+  "density_err": 0.0004,
+  "hvap": 23.41,
+  "hvap_err": 0.12,
+  "hvap_kj_per_kg": 241.5,
+  "eps_orient": 1.021,
+  "eps_halves": [
+   1.02,
+   1.021
+  ],
+  "ns_per_day": 640,
+  "charges": "openff-gnn-am1bcc-1.0.0.pt",
+  "minutes": 6.3
+ },
+ "chloroform": {
+  "name": "chloroform",
+  "smiles": "ClC(Cl)Cl",
+  "molecules": 720,
+  "atoms": 3600,
+  "molar_mass": 119.38,
+  "density": 1.561,
+  "density_err": 0.0004,
+  "hvap": 28.0,
+  "hvap_err": 0.03,
+  "hvap_kj_per_kg": 234.5,
+  "eps_orient": 3.846,
+  "eps_halves": [
+   4.045,
+   3.646
+  ],
+  "ns_per_day": 486,
+  "charges": "openff-gnn-am1bcc-1.0.0.pt",
+  "minutes": 8.2
+ },
+ "Opteon 2P50": {
+  "name": "Opteon 2P50",
+  "smiles": "FC(F)(F)C(F)(F)/C=C/C(F)(F)C(F)(F)F",
+  "molecules": 200,
+  "atoms": 3600,
+  "molar_mass": 264.06,
+  "density": 1.4411,
+  "density_err": 0.0009,
+  "hvap": 41.38,
+  "hvap_err": 0.18,
+  "hvap_kj_per_kg": 156.7,
+  "eps_orient": 1.132,
+  "eps_halves": [
+   1.128,
+   1.136
+  ],
+  "ns_per_day": 636,
+  "charges": "openff-gnn-am1bcc-1.0.0.pt",
+  "minutes": 6.6
+ },
+ "HFC-245ea": {
+  "name": "HFC-245ea",
+  "smiles": "FC(F)C(F)C(F)F",
+  "molecules": 327,
+  "atoms": 3597,
+  "molar_mass": 134.05,
+  "density": 1.3199,
+  "density_err": 0.0006,
+  "hvap": 32.1,
+  "hvap_err": 0.72,
+  "hvap_kj_per_kg": 239.4,
+  "eps_orient": 7.256,
+  "eps_halves": [
+   7.212,
+   7.185
+  ],
+  "ns_per_day": 829,
+  "charges": "openff-gnn-am1bcc-1.0.0.pt",
+  "minutes": 5.0
+ },
+ "CHF2-O-CHF-CHF2": {
+  "name": "CHF2-O-CHF-CHF2",
+  "smiles": "FC(F)OC(F)C(F)F",
+  "molecules": 300,
+  "atoms": 3600,
+  "molar_mass": 150.05,
+  "density": 1.4516,
+  "density_err": 0.001,
+  "hvap": 42.18,
+  "hvap_err": 0.26,
+  "hvap_kj_per_kg": 281.1,
+  "eps_orient": 23.641,
+  "eps_halves": [
+   23.204,
+   22.114
+  ],
+  "ns_per_day": 702,
+  "charges": "openff-gnn-am1bcc-1.0.0.pt",
+  "minutes": 5.8
+ }
+}

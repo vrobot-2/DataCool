@@ -4,15 +4,15 @@ import { HEROES } from './heroes';
 
 /** One plain-English sentence per phase: the thing to remember if you read nothing else. */
 const PLAIN = [
-  'Servers make heat. We catch it, sell it, and shrink the cooling bill.',
-  'Liquid touches the hot chips directly, so fans and air-conditioning barely have to work.',
-  'Sealed pipes carry the heat away. Nothing evaporates and nothing touches the electronics.',
-  'Row after row of racks hand their heat to one shared loop.',
-  'The heat crosses a metal plate into the city’s water. The two loops never mix.',
+  'Cooling a server by letting a fluid boil on it, so the cooling bill shrinks.',
+  'The fluid touches the hot chips and boils, like sweat carrying heat off your skin.',
+  'The vapour hits a cold coil, turns back into liquid and falls into the tank again.',
+  'Row after row of tanks hand their heat to one shared loop.',
+  'The heat can cross a metal plate into the city’s water. The two loops never mix.',
   'Warmed water leaves the building through an insulated pipe.',
   'Under the street, that pipe carries the warmth across town.',
   'Homes and offices get heat they would otherwise burn gas for.',
-  'Lower cooling bills, a new revenue line, and a payback measured in years, not decades.',
+  'Less power spent on cooling, and heat that can earn its keep.',
 ];
 
 // numbers with units ($2.2M, 70 %, 85 °C, 4.2 L/s, 5.5 yr, 13,702 t ...) get picked out in the accent colour
@@ -96,7 +96,7 @@ export function FilmUI({ active, reducedMotion }: { active: number; reducedMotio
             ))}
           </ul>
           <p className="sr-only">{p.lede}</p>
-          {last && <p className="note-foot">Modelled estimates. Every assumption is editable in the calculator below.</p>}
+          {last && <p className="note-foot">Modelled estimates with a fixed 1.08 PUE target; excludes fluid purchase and top-up. Adjust the inputs below.</p>}
         </div>
       </div>
       <div className={`hero-slot${right ? ' left' : ''}`} key={`h${p.id}`}>

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { calc, DEFAULTS, INPUT_SPECS, type CalcInputs } from '../../data/calc';
 import { ctaHref } from '../../data/site';
-import { Cartoon } from './Cartoon';
 import { Charts } from './Charts';
 import { Inputs } from './Inputs';
 import { Results } from './Results';
+import { SavingsChart } from './SavingsChart';
 import './friendly.css';
 
 /**
@@ -105,7 +105,7 @@ export function Calculator() {
         </p>
         <h2>What could you save?</h2>
         <p className="calc-lede">
-          Pick a starting point, answer three quick questions, and watch the money add up. No spreadsheet needed.
+          Pick a starting point, answer three quick questions, and see the payback year by year.
         </p>
       </header>
 
@@ -117,7 +117,7 @@ export function Calculator() {
             <i>03</i> Watch it add up
           </p>
           <Results outputs={outputs} />
-          <Cartoon
+          <SavingsChart
             outputs={outputs}
             year={year}
             onYearChange={setYear}
@@ -130,7 +130,7 @@ export function Calculator() {
       </div>
 
       <div className="fc-details">
-        <h3>The details, if you like graphs</h3>
+        <h3>The detail behind it</h3>
         <Charts outputs={outputs} />
       </div>
 
@@ -149,7 +149,10 @@ export function Calculator() {
       </div>
 
       <footer className="calc-footer">
-        <small>Modelled · every assumption is editable above · estimates for planning, not guarantees</small>
+        <small>
+          Modelled · the inputs above are editable, the 1.08 PUE target is fixed · estimates for planning, not guarantees. Excludes fluid
+          purchase and top-up. Heat sales assume the loop reaches a usable temperature, which may need a heat pump.
+        </small>
       </footer>
     </section>
   );

@@ -1,0 +1,19 @@
+# ---- Base: one box, open below. Prints upside down, deck on the bed ----
+YD = BH-WT
+_b = bx(-BX,BX,0,BH,-BZ,BZ) | cut(bx(-BX+WT,BX-WT,-1,YD,-BZ+WT,BZ-WT))
+# displays. Two ribs per window hold the sides of the black display body and stop the board 6 behind the wall.
+# Nothing else touches the board, so its header may be left or right, in front or behind. The wall is 1.2 thinner where front plugs sit
+BB = 46.6        # front face of the display board, z
+def bay(dx) = add([bx(dx+s*16.35-1.1,dx+s*16.35+1.1,4,YD+0.5,BB,BZ-WT+0.5) for s in [-1,1]] + [cv(dx+s*(15.9-DISP_BITE),49,0.8,4,YD+0.5,24) for s in [-1,1]])
+def thin(dx,s) = yz([(-52,11.4),(-52.6,11.4),(-53.8,12.6),(-53.8,25.6),(-52,25.6)],dx+s*29.2-11.75,dx+s*29.2+11.75)
+_b = _b | add([bay(-DX), bay(DX)]) | cut([bx(dx-15.1-C_DISP,dx+15.1+C_DISP,DH-7-C_DISP,DH+7+C_DISP,BZ-WT-1,BZ+1) for dx in [-DX,DX]] + [thin(dx,s) for dx in [-DX,DX] for s in [-1,1]])
+# Uno hangs under the deck, parts down: four posts with pins
+UH = [(UX+2.54,UZ+15.24),(UX+50.8,UZ+13.97),(UX+17.78,UZ+66.04),(UX+45.72,UZ+66.04)]
+_b = _b | add([cv(x,z,2.8,UY,YD+0.5,32) for (x,z) in UH]) | add([cv(x,z,PIN_R,UY-0.9,UY+0.5,32) for (x,z) in UH]) | add([cv(x,z,PIN_R-0.35,UY-1.5,UY-0.8,24) for (x,z) in UH])
+# USB socket through the back wall
+_b = _b | cut(bx(UX+8.6,UX+22.2,16.8,31,-BZ-1,-BZ+WT+1))
+# opening for the foot of the scene, with a frame 5 deep and four cross bars. The cooler end has more play in x, so only the tank sets x
+_b = _b | add([bx(x0-1.6,x1+1.6,BH-JD,YD+0.5,z0-1.6,z1+1.6) for (x0,x1,z0,z1) in FEET])
+_b = _b | cut([hole(-112,-4,-23,22,JOINT_GAP) | move(0,0,BH), hole(64,112,-23,22,0.5) | move(0,0,BH), bx(-9,69,BH-JD-1,BH+1,-10.8-JOINT_GAP,6.8+JOINT_GAP), yz([(-8.05,BH),(-9.05,BH+1),(13.05,BH+1),(12.05,BH),(10.8+JOINT_GAP,BH-JF+JOINT_GAP-0.05),(-6.8-JOINT_GAP,BH-JF+JOINT_GAP-0.05)],-6,66)])
+_b = _b | add([bx(x-2,x+2,BH-JD,BH,z0-0.5,z1+0.5) for (x,z0,z1) in BARS])
+Base_shell = _b | mat("base", color=(0.29,0.32,0.36), roughness=0.7) | group("Base")

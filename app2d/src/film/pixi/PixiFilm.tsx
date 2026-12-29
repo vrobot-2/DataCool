@@ -1,13 +1,11 @@
 import { useEffect, useRef, type MutableRefObject } from 'react';
-import { Application, Container } from 'pixi.js';
-import { AdvancedBloomFilter } from 'pixi-filters';
-import { cameraAt, peelAt } from '../camera';
+import { Application } from 'pixi.js';
+import { cameraAt } from '../camera';
 import { buildWorld, type World } from './world';
 
 /**
- * WebGL (PixiJS v8) version of the film: the same world and camera as the SVG film,
- * drawn on the GPU, with a bloom pass on the emissive layer (pipes, windows, LEDs, flow).
- * If the renderer cannot start, `onFail` lets the app fall back to the SVG film.
+ * WebGL (PixiJS v8) renderer for the schematic in film/scene.ts. If it cannot start,
+ * `onFail` lets the app fall back to the SVG renderer.
  */
 export function PixiFilm({ cameraT, onFail }: { cameraT: MutableRefObject<number>; onFail: () => void }) {
   const host = useRef<HTMLDivElement | null>(null);
@@ -18,7 +16,6 @@ export function PixiFilm({ cameraT, onFail }: { cameraT: MutableRefObject<number
     let disposed = false;
     let app: Application | null = null;
     let world: World | null = null;
-    const bloomOn = new URLSearchParams(window.location.search).get('bloom') !== '0';
 
     (async () => {
       try {
@@ -33,7 +30,7 @@ export function PixiFilm({ cameraT, onFail }: { cameraT: MutableRefObject<number
 
         const a = new Application();
         await a.init({
-          background: '#05070b',
+          background: '#0b0e13',
           antialias: true,
           resolution: Math.min(2, window.devicePixelRatio || 1),
           autoDensity: true,
@@ -50,56 +47,24 @@ export function PixiFilm({ cameraT, onFail }: { cameraT: MutableRefObject<number
         a.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
 
         world = buildWorld();
-        const glowScreen = new Container();
-        glowScreen.addChild(world.glow);
-        a.stage.addChild(world.base, glowScreen);
-
-        let bloom: AdvancedBloomFilter | null = null;
-        if (bloomOn) {
-          bloom = new AdvancedBloomFilter({ threshold: 0.35, bloomScale: 1.15, brightness: 1, blur: 8, quality: 6 });
-          glowScreen.filters = [bloom];
-          glowScreen.filterArea = a.screen;
-          glowScreen.blendMode = 'add';
-        }
+        a.stage.addChild(world.root);
 
         let t = 0;
         let time = 0;
-        let slow = 0;
         a.ticker.add((tk) => {
           const dt = Math.min(0.1, tk.deltaMS / 1000);
           time += dt;
           t += (cameraT.current - t) * 0.14;
           if (Math.abs(cameraT.current - t) < 0.0005) t = cameraT.current;
 
-          const cam = cameraAt(t);
-          const peel = peelAt(t);
-          document.documentElement.style.setProperty('--peel', peel.toFixed(3));
-          cam.w *= 1 - 0.14 * peel;
-          cam.y += 34 * peel;
-          cam.x -= 10 * peel;
-
           const W = a.screen.width;
           const H = a.screen.height;
+          const cam = cameraAt(t, W < H);
           const h = cam.w * 0.5625; // keep the landscape vertical framing
           const s = H / h;
-          const ox = W / 2 - cam.x * s;
-          const oy = H / 2 - cam.y * s;
-          world!.base.scale.set(s);
-          world!.base.position.set(ox, oy);
-          world!.glow.scale.set(s);
-          world!.glow.position.set(ox, oy);
-          world!.update(t, time, dt, peel, cam.x);
-
-          // performance watchdog: drop bloom if the GPU cannot keep up
-          if (bloom) {
-            slow = tk.deltaMS > 34 ? slow + 1 : Math.max(0, slow - 1);
-            if (slow > 90) {
-              glowScreen.filters = [];
-              glowScreen.blendMode = 'add';
-              bloom = null;
-              console.warn('[film] bloom disabled: frame time too high');
-            }
-          }
+          world!.root.scale.set(s);
+          world!.root.position.set(W / 2 - cam.x * s, H / 2 - cam.y * s);
+          world!.update(t, time);
         });
         el.dataset.renderer = 'pixi';
       } catch (err) {
@@ -117,5 +82,5 @@ export function PixiFilm({ cameraT, onFail }: { cameraT: MutableRefObject<number
     };
   }, [cameraT, onFail]);
 
-  return <div ref={host} className="film film--pixi" aria-label="DataCool loop: rack to city" role="img" />;
+  return <div ref={host} className="film film--pixi" aria-label="Schematic of the DataCool loop: immersion tanks, heat exchanger, district heating" role="img" />;
 }

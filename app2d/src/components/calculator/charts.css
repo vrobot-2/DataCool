@@ -1,0 +1,197 @@
+/* ---------- savings chart + detail charts ---------- */
+.calculator {
+  --series: #6676f0;
+  --muted-bar: #5b677d;
+}
+.sv {
+  margin-top: 28px;
+}
+.sv .sv-title {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.sv-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  margin: 14px 0 36px;
+  padding: 0;
+  list-style: none;
+}
+.sv-flow li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
+.sv-flow li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 26px;
+  translate: 0 -50%;
+  text-align: center;
+  color: var(--mute);
+}
+.sv-flow b {
+  font-size: 20px;
+}
+.sv-flow small {
+  color: var(--mute);
+  font-size: 12px;
+}
+.sv-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+}
+.sv-head p {
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+.sv-head b {
+  color: var(--fg);
+}
+.sv-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 12px 0 8px;
+  touch-action: pan-y;
+}
+.sv-chart text {
+  font: 400 12px var(--sans);
+  fill: #a3adbd;
+}
+.sv-chart text.sv-strong {
+  font-weight: 600;
+  fill: var(--fg);
+}
+.sv-grid {
+  stroke: rgba(237, 239, 243, 0.08);
+}
+.sv-zero {
+  stroke: rgba(237, 239, 243, 0.45);
+}
+.sv-line {
+  stroke: var(--series);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.sv-line--rest {
+  opacity: 0.35;
+}
+.sv-cursor {
+  stroke: rgba(237, 239, 243, 0.3);
+}
+.sv-dot,
+.sv-pay {
+  fill: var(--series);
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+.sv-pay {
+  fill: var(--fg);
+}
+.sv-table {
+  margin-top: 16px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.sv-table summary {
+  cursor: pointer;
+}
+.sv-table table {
+  margin-top: 8px;
+  border-collapse: collapse;
+}
+.sv-table th,
+.sv-table td {
+  padding: 4px 28px 4px 0;
+  text-align: left;
+}
+
+.calculator .chart .chart-title {
+  margin: 0 0 4px;
+  font: 600 17px var(--sans);
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--fg);
+}
+.chart-sub {
+  margin: 0 0 20px;
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.hb {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+.hb dt {
+  margin-bottom: 5px;
+  color: #a3adbd;
+  font-size: 13px;
+}
+.hb dd {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 18px;
+  margin: 0;
+}
+.hb i {
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--series);
+}
+.hb i.is-muted {
+  background: var(--muted-bar);
+}
+.hb span {
+  font-size: 13px;
+  font-weight: 600;
+}
+.hb--range i {
+  position: absolute;
+  height: 10px;
+  border-radius: 4px;
+}
+.hb--range span {
+  position: absolute;
+}
+.hb--range u {
+  position: absolute;
+  z-index: 1;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--fg);
+}
+@media (max-width: 700px) {
+  .sv-flow {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .sv-flow li:not(:last-child)::after {
+    content: '↓';
+    left: 50%;
+    top: 100%;
+    translate: -50% 0;
+  }
+  .sv-chart text {
+    font-size: 20px;
+  }
+}

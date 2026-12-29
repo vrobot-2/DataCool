@@ -69,7 +69,7 @@ export function Results({ outputs }: { outputs: CalcOutputs }) {
           tone="money"
           title="You save on cooling"
           value={<CountUp value={o.coolingSavedUsd} format={(v) => fmtUsd(v)} />}
-          text="a year in electricity you stop buying"
+          text={`a year in power · PUE ${o.pueBefore.toFixed(2)} → ${o.pueAfter.toFixed(2)}`}
         />
         <Stat
           i={1}

@@ -1,0 +1,48 @@
+# ---- bought parts, simple solids at real sizes ----
+# Arduino Uno R3, upside down under the deck. u from the USB edge to the front, v from the digital edge to the right. h = height above the solder side, points down
+def ub(u0,u1,v0,v1,h0,h1) = bx(UX+v0,UX+v1,UY-h1,UY-h0,UZ+u0,UZ+u1)
+def uh(u,v,r,h0,h1) = cv(UX+v,UZ+u,r,UY-h1,UY-h0,24)
+HOLES = [(15.24,2.54),(13.97,50.8),(66.04,17.78),(66.04,45.72)]
+Uno_board = extrude2d([(UX+v,-UZ-u) for (u,v) in [(0,0),(0,53.34),(66.04,53.34),(66.04,50.8),(68.58,48.26),(68.58,15.5),(66.04,12.96),(66.04,1.5),(64.5,0)]],UY-1.6,UY) | cut([uh(u,v,1.6,-1,3) for (u,v) in HOLES]) | mat("pcb_blue", color=(0.14,0.29,0.56), roughness=0.5) | group("Base")
+Uno_usb = ub(-6.4,9.8,9.5,21.3,1.6,12.6) | cut(ub(-7,3,11.2,19.6,3.2,11)) | add(ub(-5.4,4,12.6,18.2,5.4,8.7)) | mat("steel", color=(0.79,0.81,0.83), metallic=0.9, roughness=0.3) | group("Base")
+Uno_jack = ub(-1.5,13,41.5,50.5,1.6,12.6) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Uno_headers = add([ub(17.6,43.2,1.27,3.81,1.6,10.1), ub(43.8,64.3,1.27,3.81,1.6,10.1), ub(26.4,46.9,49.53,52.07,1.6,10.1), ub(49.1,64.5,49.53,52.07,1.6,10.1), ub(62.36,67.44,21.59,29.21,1.6,4.1)]) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Uno_icsp_pins = add([ub(u-0.32,u+0.32,v-0.32,v+0.32,4.1,10.1) for u in [63.63,66.17] for v in [22.86,25.4,27.94]]) | mat("gold", color=(0.85,0.70,0.35), metallic=0.9, roughness=0.35) | group("Base")
+Uno_chip = ub(26,61.6,36.5,43.6,1.6,6.1) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+# Dupont housings, 14 long. h0 = where they sit
+def dp(u,v,h0) = ub(u-1.24,u+1.24,v-1.24,v+1.24,h0,h0+14) | cut(ub(u-0.8,u+0.8,v-0.8,v+0.8,h0+7,h0+15)) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45)
+Plug_GND_L = dp(26.42,2.54,10.15) | group("Base")
+Plug_D5 = dp(50.8,2.54,10.15) | group("Base")
+Plug_D4 = dp(53.34,2.54,10.15) | group("Base")
+Plug_D3 = dp(55.88,2.54,10.15) | group("Base")
+Plug_D2 = dp(58.42,2.54,10.15) | group("Base")
+Plug_IOREF = dp(30.48,50.8,10.15) | group("Base")
+Plug_GND_R = dp(43.18,50.8,10.15) | group("Base")
+Plug_ICSP_5V = ub(66.17-1.24,66.17+1.24,22.86-1.24,22.86+1.24,4.15,18.15) | cut(ub(66.17-0.8,66.17+0.8,22.86-0.8,22.86+0.8,4,19)) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Plug_D6 = dp(48.26,2.54,10.15) | group("Deck")
+Plug_5V = dp(38.1,50.8,10.15) | group("Deck")
+Plug_GND_LED = dp(40.64,50.8,10.15) | group("Deck")
+
+P = 2.54
+# TM1637 module: board 42 x 23 x 1.6, 10 thick in all. Right-angle header on the front, pins 5 past the right edge. PH = pin height over the board
+PH = 4
+def tmb(dx) = bx(dx-21,dx+21,DH-11.5,DH+11.5,45,BB) | cut([hz(x,h,1.4,44,48,24) for x in [dx-18.8,dx+18.8] for h in [DH-9.2,DH+9.2]])
+def tmd(dx) = bx(dx-15.1,dx+15.1,DH-7,DH+7,BB,55)
+def tmc(dx) = bx(dx-8.8,dx+8.8,DH-2.7,DH+2.7,43.5,45) | add(bx(dx+18.3,dx+20.8,DH-5.1,DH+5.1,BB,BB+2.5))
+def tmp4(dx) = add([add([bx(dx+19.23,dx+19.87,h-0.32,h+0.32,BB+2.5,BB+PH+0.32), bx(dx+19.23,dx+26,h-0.32,h+0.32,BB+PH-0.32,BB+PH+0.32)]) for h in [DH-3.81,DH-1.27,DH+1.27,DH+3.81]])
+def dup(dx) = bx(dx+20.5,dx+34.5,DH-5.08,DH+5.08,BB+PH-1.27,BB+PH+1.27) | cut([bx(dx+20,dx+35,DH-3.81+P*k-0.8,DH-3.81+P*k+0.8,BB+PH-0.8,BB+PH+0.8) for k in range(4)])
+Display_board_L = tmb(-DX) | mat("pcb_blue", color=(0.14,0.29,0.56), roughness=0.5) | group("Base")
+Display_board_R = tmb(DX) | mat("pcb_blue", color=(0.14,0.29,0.56), roughness=0.5) | group("Base")
+Display_face_L = tmd(-DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_face_R = tmd(DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_chip_L = tmc(-DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_chip_R = tmc(DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_pins_L = tmp4(-DX) | mat("gold", color=(0.85,0.70,0.35), metallic=0.9, roughness=0.35) | group("Base")
+Display_pins_R = tmp4(DX) | mat("gold", color=(0.85,0.70,0.35), metallic=0.9, roughness=0.35) | group("Base")
+Display_plug_L = dup(-DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_plug_R = dup(DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+
+
+def ptube(h) = cx(h,TZ,8,-9.5,69.5,96) | cut(cx(h,TZ,6,-10,70,96)) | move(0,-SZ,BH) | mat("clear", color=(0.87,0.92,0.95,0.22), alpha=0.22, roughness=0.05) | group("Deck")
+Tube_red = ptube(HOT)
+Tube_blue = ptube(COLD)

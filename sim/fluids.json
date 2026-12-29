@@ -1,0 +1,9 @@
+{
+ "cyclopentane": {"smiles": "C1CCCC1", "cas": "287-92-3", "role": "candidate"},
+ "2,2-dimethylbutane": {"smiles": "CCC(C)(C)C", "cas": "75-83-2", "role": "candidate"},
+ "trans-1,2-dichloroethylene": {"smiles": "Cl/C=C/Cl", "cas": "156-60-5", "role": "candidate"},
+ "chloroform": {"smiles": "ClC(Cl)Cl", "cas": "67-66-3", "role": "check, polar"},
+ "Opteon 2P50": {"smiles": "FC(F)(F)C(F)(F)/C=C/C(F)(F)C(F)(F)F", "cas": "1256353-26-0", "role": "check, PFAS"},
+ "HFC-245ea": {"smiles": "FC(F)C(F)C(F)F", "cas": "24270-66-4", "role": "non-PFAS fluorinated idea"},
+ "CHF2-O-CHF-CHF2": {"smiles": "FC(F)OC(F)C(F)F", "cas": null, "role": "designed molecule"}
+}
