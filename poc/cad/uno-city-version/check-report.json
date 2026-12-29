@@ -1,0 +1,1668 @@
+{
+ "parts": {
+  "Base_left": {
+   "size": [
+    207.0,
+    160.0,
+    44.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 192.8,
+   "print": "floor down",
+   "count": 1,
+   "widest_bridge": [
+    3.4,
+    14.4,
+    5.0
+   ]
+  },
+  "Base_right": {
+   "size": [
+    200.0,
+    160.0,
+    44.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 195.1,
+   "print": "floor down",
+   "count": 1,
+   "widest_bridge": [
+    7.2,
+    9.5,
+    29.2
+   ]
+  },
+  "Display_clamp_L": {
+   "size": [
+    63.0,
+    24.0,
+    2.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.0,
+   "print": "flat",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Display_clamp_R": {
+   "size": [
+    63.0,
+    24.0,
+    2.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.0,
+   "print": "flat",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Deck_left": {
+   "size": [
+    200.0,
+    160.0,
+    17.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 106.5,
+   "print": "top face down",
+   "count": 1,
+   "widest_bridge": [
+    10.4,
+    67.9,
+    7.0
+   ]
+  },
+  "Deck_right": {
+   "size": [
+    200.0,
+    160.0,
+    17.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 108.6,
+   "print": "top face down",
+   "count": 1,
+   "widest_bridge": [
+    10.4,
+    84.9,
+    7.0
+   ]
+  },
+  "Splice_bar": {
+   "size": [
+    30.0,
+    131.0,
+    8.8
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 22.6,
+   "print": "channel up",
+   "count": 1,
+   "widest_bridge": [
+    0.5,
+    2.8,
+    0.5
+   ]
+  },
+  "Connector_bar": {
+   "size": [
+    69.0,
+    8.0,
+    3.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 1.6,
+   "print": "flat",
+   "count": 1,
+   "widest_bridge": [
+    0.5,
+    2.8,
+    0.5
+   ]
+  },
+  "Data_hall": {
+   "size": [
+    96.0,
+    84.4,
+    92.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 68.6,
+   "print": "back wall down",
+   "count": 1,
+   "widest_bridge": [
+    5.4,
+    5.6,
+    6.2
+   ]
+  },
+  "Tank_foot": {
+   "size": [
+    68.0,
+    53.2,
+    33.5
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 28.7,
+   "print": "blades up",
+   "count": 1,
+   "widest_bridge": [
+    2.8,
+    5.6,
+    5.4
+   ]
+  },
+  "Tank_lid": {
+   "size": [
+    68.0,
+    42.0,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 7.5,
+   "print": "top face down",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Tube_post": {
+   "size": [
+    67.0,
+    40.0,
+    16.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 12.6,
+   "print": "on its left face",
+   "count": 1,
+   "widest_bridge": [
+    5.4,
+    5.6,
+    12.4
+   ]
+  },
+  "Collar_red_L": {
+   "size": [
+    21.2,
+    21.1,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.7,
+   "print": "on its end",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Collar_red_R": {
+   "size": [
+    21.2,
+    21.1,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.7,
+   "print": "on its end",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Collar_blue_L": {
+   "size": [
+    21.2,
+    21.1,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.7,
+   "print": "on its end",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Collar_blue_R": {
+   "size": [
+    21.2,
+    21.1,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.7,
+   "print": "on its end",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Strip_carrier_red": {
+   "size": [
+    201.6,
+    15.5,
+    6.8
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 8.4,
+   "print": "flat face down",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Strip_carrier_blue": {
+   "size": [
+    201.6,
+    15.5,
+    6.8
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 8.4,
+   "print": "flat face down",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Plant_room": {
+   "size": [
+    32.0,
+    56.0,
+    74.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 31.2,
+   "print": "open side down",
+   "count": 1,
+   "widest_bridge": [
+    27.2,
+    51.2,
+    72.0
+   ]
+  },
+  "Exchanger_core": {
+   "size": [
+    26.8,
+    58.1,
+    4.7
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 5.4,
+   "print": "back plate down",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Street_pipe_amber": {
+   "size": [
+    82.6,
+    53.0,
+    3.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 1.3,
+   "print": "flat",
+   "count": 1,
+   "widest_bridge": [
+    2.6,
+    3.0,
+    2.0
+   ]
+  },
+  "Street_pipe_blue": {
+   "size": [
+    82.6,
+    53.0,
+    3.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 1.3,
+   "print": "flat",
+   "count": 1,
+   "widest_bridge": [
+    2.6,
+    3.0,
+    2.0
+   ]
+  },
+  "City_row_back": {
+   "size": [
+    80.0,
+    24.0,
+    103.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 27.6,
+   "print": "open side down",
+   "count": 1,
+   "widest_bridge": [
+    20.8,
+    20.8,
+    98.0
+   ]
+  },
+  "City_row_front": {
+   "size": [
+    80.0,
+    24.0,
+    51.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 16.1,
+   "print": "open side down",
+   "count": 1,
+   "widest_bridge": [
+    20.8,
+    20.8,
+    50.0
+   ]
+  },
+  "Deck_latch_1": {
+   "size": [
+    40.9,
+    16.0,
+    8.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.0,
+   "print": "lying flat, PETG",
+   "count": 4,
+   "widest_bridge": null
+  },
+  "Uno_latch_1": {
+   "size": [
+    17.6,
+    24.4,
+    8.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 1.3,
+   "print": "lying flat, PETG",
+   "count": 2,
+   "widest_bridge": null
+  },
+  "Snap_key_01": {
+   "size": [
+    6.8,
+    9.5,
+    2.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.1,
+   "print": "lying flat, PETG",
+   "count": 29,
+   "widest_bridge": null
+  }
+ },
+ "clips": [
+  {
+   "clip": "Snap key, each arm",
+   "thickness": 1.2,
+   "width": 2.4,
+   "length": 5.9,
+   "pushed_at": 5.9,
+   "push": 0.45,
+   "strain_pct": 2.33,
+   "limit_pct": 2.5,
+   "used": "once",
+   "hook_overlap": 0.45,
+   "push_force_N": 3.4,
+   "ok": true
+  },
+  {
+   "clip": "Deck latch, deck pressed on",
+   "thickness": 2.6,
+   "width": 8,
+   "length": 25,
+   "pushed_at": 25,
+   "push": 1.0,
+   "strain_pct": 0.62,
+   "limit_pct": 1.5,
+   "used": "often",
+   "hook_overlap": 1.0,
+   "push_force_N": 3.4,
+   "ok": true
+  },
+  {
+   "clip": "Deck latch, finger on the pad",
+   "thickness": 2.6,
+   "width": 8,
+   "length": 25,
+   "pushed_at": 13,
+   "push": 1.3,
+   "strain_pct": 1.26,
+   "limit_pct": 1.5,
+   "used": "often",
+   "hook_overlap": 1.0,
+   "push_force_N": 13.1,
+   "ok": true
+  },
+  {
+   "clip": "Uno latch, hanging arm",
+   "thickness": 1.6,
+   "width": 8,
+   "length": 12.8,
+   "pushed_at": 12.8,
+   "push": 0.98,
+   "strain_pct": 1.44,
+   "limit_pct": 1.5,
+   "used": "often",
+   "hook_overlap": 0.98,
+   "push_force_N": 5.7,
+   "ok": true
+  },
+  {
+   "clip": "Latch foot, Deck latch",
+   "thickness": 1.2,
+   "width": 8,
+   "length": 5.4,
+   "pushed_at": 5.4,
+   "push": 0.35,
+   "strain_pct": 2.16,
+   "limit_pct": 2.5,
+   "used": "once",
+   "hook_overlap": 0.35,
+   "push_force_N": 11.5,
+   "ok": true
+  },
+  {
+   "clip": "Latch foot, Uno latch",
+   "thickness": 1.2,
+   "width": 8,
+   "length": 6.4,
+   "pushed_at": 6.4,
+   "push": 0.35,
+   "strain_pct": 1.54,
+   "limit_pct": 2.5,
+   "used": "once",
+   "hook_overlap": 0.35,
+   "push_force_N": 6.9,
+   "ok": true
+  }
+ ],
+ "held": {
+  "Base_left": {
+   "left": [
+    "Base_right",
+    "Capacitor_1000uF",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Display_face_L",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_26",
+    "Snap_key_27",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "right": [
+    "Base_right",
+    "Capacitor_1000uF",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_left",
+    "Display_face_L",
+    "Snap_key_26",
+    "Snap_key_27",
+    "Socket_power_deck",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "up": [
+    "Base_right",
+    "Capacitor_1000uF",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_left",
+    "Display_face_L",
+    "Plug_power_base",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_26",
+    "Snap_key_27",
+    "Uno_board",
+    "Uno_jack",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "down": [
+    "Capacitor_1000uF",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Display_face_L",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_26",
+    "Snap_key_27",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "front": [
+    "Base_right",
+    "DC_jack_nut",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_left",
+    "Plug_power_base",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_26",
+    "Snap_key_27",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "back": [
+    "Base_right",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_left",
+    "Display_board_L",
+    "Display_clamp_L",
+    "Plug_power_base",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_26",
+    "Snap_key_27",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ]
+  },
+  "Base_right": {
+   "left": [
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_right",
+    "Display_face_R",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_28",
+    "Snap_key_29"
+   ],
+   "right": [
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Display_face_R",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_28",
+    "Snap_key_29"
+   ],
+   "up": [
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_right",
+    "Display_face_R",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_28",
+    "Snap_key_29"
+   ],
+   "down": [
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Display_face_R",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_28",
+    "Snap_key_29"
+   ],
+   "front": [
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_right",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_28",
+    "Snap_key_29"
+   ],
+   "back": [
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_right",
+    "Display_board_R",
+    "Display_clamp_R",
+    "Snap_key_24",
+    "Snap_key_25",
+    "Snap_key_28",
+    "Snap_key_29"
+   ]
+  },
+  "Display_clamp_L": {
+   "left": [
+    "Snap_key_26",
+    "Snap_key_27"
+   ],
+   "right": [
+    "Snap_key_26",
+    "Snap_key_27"
+   ],
+   "up": [
+    "Snap_key_26",
+    "Snap_key_27"
+   ],
+   "down": [
+    "Snap_key_26",
+    "Snap_key_27"
+   ],
+   "front": [
+    "Base_left",
+    "Display_board_L"
+   ],
+   "back": [
+    "Snap_key_26",
+    "Snap_key_27"
+   ]
+  },
+  "Display_clamp_R": {
+   "left": [
+    "Snap_key_28",
+    "Snap_key_29"
+   ],
+   "right": [
+    "Snap_key_28",
+    "Snap_key_29"
+   ],
+   "up": [
+    "Snap_key_28",
+    "Snap_key_29"
+   ],
+   "down": [
+    "Snap_key_28",
+    "Snap_key_29"
+   ],
+   "front": [
+    "Base_right",
+    "Display_board_R"
+   ],
+   "back": [
+    "Snap_key_28",
+    "Snap_key_29"
+   ]
+  },
+  "Deck_left": {
+   "left": [
+    "Base_left",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Lever_connector_5V",
+    "Lever_connector_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_21",
+    "Snap_key_23",
+    "Splice_bar"
+   ],
+   "right": [
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_right",
+    "Lever_connector_5V",
+    "Lever_connector_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_21",
+    "Snap_key_23"
+   ],
+   "up": [
+    "Data_hall",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Snap_key_21",
+    "Snap_key_23",
+    "Splice_bar",
+    "Tank_foot",
+    "Tube_post"
+   ],
+   "down": [
+    "Base_left",
+    "Connector_bar",
+    "Lever_connector_5V",
+    "Lever_connector_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_21",
+    "Snap_key_23",
+    "Splice_bar"
+   ],
+   "front": [
+    "Base_left",
+    "Deck_latch_2",
+    "Lever_connector_5V",
+    "Lever_connector_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_21",
+    "Snap_key_23",
+    "Splice_bar"
+   ],
+   "back": [
+    "Base_left",
+    "Deck_latch_1",
+    "Lever_connector_5V",
+    "Lever_connector_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_21",
+    "Snap_key_23"
+   ]
+  },
+  "Deck_right": {
+   "left": [
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_left",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Snap_key_22"
+   ],
+   "right": [
+    "Base_right",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Snap_key_22",
+    "Splice_bar"
+   ],
+   "up": [
+    "City_row_back",
+    "City_row_front",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Exchanger_core",
+    "Plant_room",
+    "Snap_key_22",
+    "Splice_bar",
+    "Street_pipe_amber",
+    "Street_pipe_blue"
+   ],
+   "down": [
+    "Base_right",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Snap_key_22",
+    "Splice_bar"
+   ],
+   "front": [
+    "Base_right",
+    "Deck_latch_4",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Snap_key_22",
+    "Splice_bar"
+   ],
+   "back": [
+    "Base_right",
+    "Deck_latch_3",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Snap_key_22"
+   ]
+  },
+  "Splice_bar": {
+   "left": [
+    "Deck_right",
+    "Snap_key_21",
+    "Snap_key_22"
+   ],
+   "right": [
+    "Deck_left",
+    "Snap_key_21",
+    "Snap_key_22"
+   ],
+   "up": [
+    "Deck_left",
+    "Deck_right"
+   ],
+   "down": [
+    "Deck_left",
+    "Deck_right",
+    "Snap_key_21",
+    "Snap_key_22"
+   ],
+   "front": [
+    "Snap_key_21",
+    "Snap_key_22"
+   ],
+   "back": [
+    "Deck_left",
+    "Deck_right",
+    "Snap_key_21",
+    "Snap_key_22"
+   ]
+  },
+  "Connector_bar": {
+   "left": [
+    "Snap_key_23"
+   ],
+   "right": [
+    "Snap_key_23"
+   ],
+   "up": [
+    "Deck_left",
+    "Lever_connector_5V",
+    "Lever_connector_GND"
+   ],
+   "down": [
+    "Snap_key_23"
+   ],
+   "front": [
+    "Snap_key_23"
+   ],
+   "back": [
+    "Snap_key_23"
+   ]
+  },
+  "Data_hall": {
+   "left": [
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04"
+   ],
+   "right": [
+    "Collar_blue_L",
+    "Collar_red_L",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tank_foot"
+   ],
+   "up": [
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "down": [
+    "Deck_left",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "front": [
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "back": [
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tank_foot",
+    "Tube_blue",
+    "Tube_red"
+   ]
+  },
+  "Tank_foot": {
+   "left": [
+    "Blade_chip_1",
+    "Blade_chip_2",
+    "Blade_chip_3",
+    "Blade_chip_4",
+    "Blade_chip_5",
+    "Blade_chip_6",
+    "Blade_chip_7",
+    "Blade_chip_8",
+    "Data_hall",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Tank_back",
+    "Tank_front",
+    "Tank_left",
+    "Tank_right"
+   ],
+   "right": [
+    "Blade_chip_1",
+    "Blade_chip_2",
+    "Blade_chip_3",
+    "Blade_chip_4",
+    "Blade_chip_5",
+    "Blade_chip_6",
+    "Blade_chip_7",
+    "Blade_chip_8",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Tank_back",
+    "Tank_front",
+    "Tank_left",
+    "Tank_right"
+   ],
+   "up": [
+    "Blade_chip_1",
+    "Blade_chip_2",
+    "Blade_chip_3",
+    "Blade_chip_4",
+    "Blade_chip_5",
+    "Blade_chip_6",
+    "Blade_chip_7",
+    "Blade_chip_8",
+    "Fluid_back",
+    "Fluid_front",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Tank_back",
+    "Tank_front",
+    "Tank_left",
+    "Tank_right"
+   ],
+   "down": [
+    "Blade_chip_1",
+    "Blade_chip_2",
+    "Blade_chip_3",
+    "Blade_chip_4",
+    "Blade_chip_5",
+    "Blade_chip_6",
+    "Blade_chip_7",
+    "Blade_chip_8",
+    "Deck_left",
+    "Snap_key_05",
+    "Snap_key_06"
+   ],
+   "front": [
+    "Blade_chip_1",
+    "Blade_chip_2",
+    "Blade_chip_3",
+    "Blade_chip_4",
+    "Blade_chip_5",
+    "Blade_chip_6",
+    "Blade_chip_7",
+    "Blade_chip_8",
+    "Data_hall",
+    "Fluid_front",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Tank_back",
+    "Tank_front"
+   ],
+   "back": [
+    "Fluid_back",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Tank_back",
+    "Tank_front"
+   ]
+  },
+  "Tank_lid": {
+   "left": [
+    "Condenser_coil",
+    "Tank_back",
+    "Tank_front",
+    "Tank_left",
+    "Tank_right"
+   ],
+   "right": [
+    "Condenser_coil",
+    "Tank_back",
+    "Tank_front",
+    "Tank_left",
+    "Tank_right"
+   ],
+   "up": [],
+   "down": [
+    "Tank_back",
+    "Tank_front",
+    "Tank_left",
+    "Tank_right"
+   ],
+   "front": [
+    "Condenser_coil",
+    "Tank_back",
+    "Tank_front"
+   ],
+   "back": [
+    "Condenser_coil",
+    "Tank_back",
+    "Tank_front"
+   ]
+  },
+  "Tube_post": {
+   "left": [
+    "Snap_key_07",
+    "Snap_key_08"
+   ],
+   "right": [
+    "Snap_key_07",
+    "Snap_key_08"
+   ],
+   "up": [
+    "Snap_key_07",
+    "Snap_key_08",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "down": [
+    "Deck_left",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "front": [
+    "Snap_key_07",
+    "Snap_key_08",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "back": [
+    "Snap_key_07",
+    "Snap_key_08",
+    "Tube_blue",
+    "Tube_red"
+   ]
+  },
+  "Collar_red_L": {
+   "left": [
+    "Data_hall",
+    "Tube_red"
+   ],
+   "right": [
+    "Tube_red"
+   ],
+   "up": [
+    "Tube_red"
+   ],
+   "down": [
+    "Tube_red"
+   ],
+   "front": [
+    "Tube_red"
+   ],
+   "back": [
+    "Tube_red"
+   ]
+  },
+  "Collar_red_R": {
+   "left": [
+    "Tube_red"
+   ],
+   "right": [
+    "Plant_room",
+    "Tube_red"
+   ],
+   "up": [
+    "Tube_red"
+   ],
+   "down": [
+    "Tube_red"
+   ],
+   "front": [
+    "Tube_red"
+   ],
+   "back": [
+    "Tube_red"
+   ]
+  },
+  "Collar_blue_L": {
+   "left": [
+    "Data_hall",
+    "Tube_blue"
+   ],
+   "right": [
+    "Tube_blue"
+   ],
+   "up": [
+    "Tube_blue"
+   ],
+   "down": [
+    "Tube_blue"
+   ],
+   "front": [
+    "Tube_blue"
+   ],
+   "back": [
+    "Tube_blue"
+   ]
+  },
+  "Collar_blue_R": {
+   "left": [
+    "Tube_blue"
+   ],
+   "right": [
+    "Plant_room",
+    "Tube_blue"
+   ],
+   "up": [
+    "Tube_blue"
+   ],
+   "down": [
+    "Tube_blue"
+   ],
+   "front": [
+    "Tube_blue"
+   ],
+   "back": [
+    "Tube_blue"
+   ]
+  },
+  "Strip_carrier_red": {
+   "left": [],
+   "right": [
+    "Tube_red"
+   ],
+   "up": [
+    "Tube_red"
+   ],
+   "down": [
+    "Tube_red"
+   ],
+   "front": [],
+   "back": [
+    "Tube_red"
+   ]
+  },
+  "Strip_carrier_blue": {
+   "left": [],
+   "right": [
+    "Tube_blue"
+   ],
+   "up": [
+    "Tube_blue"
+   ],
+   "down": [
+    "Tube_blue"
+   ],
+   "front": [],
+   "back": [
+    "Tube_blue"
+   ]
+  },
+  "Plant_room": {
+   "left": [
+    "Collar_blue_R",
+    "Collar_red_R",
+    "Exchanger_core",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12"
+   ],
+   "right": [
+    "Exchanger_core",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Street_pipe_amber",
+    "Street_pipe_blue"
+   ],
+   "up": [
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "down": [
+    "Deck_right",
+    "Exchanger_core",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "front": [
+    "Exchanger_core",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "back": [
+    "Exchanger_core",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Snap_key_11",
+    "Snap_key_12",
+    "Tube_blue",
+    "Tube_red"
+   ]
+  },
+  "Exchanger_core": {
+   "left": [
+    "Plant_room"
+   ],
+   "right": [
+    "Plant_room"
+   ],
+   "up": [
+    "Plant_room"
+   ],
+   "down": [
+    "Deck_right"
+   ],
+   "front": [
+    "Plant_room"
+   ],
+   "back": [
+    "Plant_room"
+   ]
+  },
+  "Street_pipe_amber": {
+   "left": [
+    "City_row_back",
+    "City_row_front",
+    "Plant_room",
+    "Street_pipe_blue"
+   ],
+   "right": [
+    "City_row_back",
+    "City_row_front",
+    "Street_pipe_blue"
+   ],
+   "up": [
+    "City_row_back",
+    "City_row_front",
+    "Street_pipe_blue"
+   ],
+   "down": [
+    "Deck_right",
+    "Street_pipe_blue"
+   ],
+   "front": [
+    "City_row_front"
+   ],
+   "back": [
+    "City_row_back"
+   ]
+  },
+  "Street_pipe_blue": {
+   "left": [
+    "City_row_back",
+    "City_row_front",
+    "Plant_room",
+    "Street_pipe_amber"
+   ],
+   "right": [
+    "City_row_back",
+    "City_row_front",
+    "Street_pipe_amber"
+   ],
+   "up": [
+    "City_row_back",
+    "City_row_front",
+    "Street_pipe_amber"
+   ],
+   "down": [
+    "Deck_right",
+    "Street_pipe_amber"
+   ],
+   "front": [
+    "City_row_front"
+   ],
+   "back": [
+    "City_row_back"
+   ]
+  },
+  "City_row_back": {
+   "left": [
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Street_pipe_amber",
+    "Street_pipe_blue",
+    "Window_paper_1",
+    "Window_paper_2",
+    "Window_paper_3"
+   ],
+   "right": [
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Street_pipe_amber",
+    "Street_pipe_blue",
+    "Window_paper_1",
+    "Window_paper_2",
+    "Window_paper_3"
+   ],
+   "up": [
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Window_paper_1",
+    "Window_paper_3"
+   ],
+   "down": [
+    "Deck_right",
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Street_pipe_amber",
+    "Street_pipe_blue",
+    "Window_paper_1",
+    "Window_paper_2",
+    "Window_paper_3"
+   ],
+   "front": [
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Street_pipe_amber",
+    "Street_pipe_blue",
+    "Window_paper_1",
+    "Window_paper_2",
+    "Window_paper_3"
+   ],
+   "back": [
+    "Snap_key_13",
+    "Snap_key_14",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Window_paper_1",
+    "Window_paper_2",
+    "Window_paper_3"
+   ]
+  },
+  "City_row_front": {
+   "left": [
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Street_pipe_amber",
+    "Street_pipe_blue",
+    "Window_paper_4",
+    "Window_paper_5",
+    "Window_paper_6"
+   ],
+   "right": [
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Street_pipe_amber",
+    "Street_pipe_blue",
+    "Window_paper_4",
+    "Window_paper_5",
+    "Window_paper_6"
+   ],
+   "up": [
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Window_paper_4",
+    "Window_paper_6"
+   ],
+   "down": [
+    "Deck_right",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Street_pipe_amber",
+    "Street_pipe_blue",
+    "Window_paper_4",
+    "Window_paper_5",
+    "Window_paper_6"
+   ],
+   "front": [
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Window_paper_4",
+    "Window_paper_5",
+    "Window_paper_6"
+   ],
+   "back": [
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_20",
+    "Street_pipe_amber",
+    "Street_pipe_blue",
+    "Window_paper_4",
+    "Window_paper_5",
+    "Window_paper_6"
+   ]
+  },
+  "Deck_latch_1": {
+   "left": [
+    "Base_left",
+    "Deck_left"
+   ],
+   "right": [
+    "Base_left",
+    "Deck_left"
+   ],
+   "up": [
+    "Base_left"
+   ],
+   "down": [
+    "Base_left",
+    "Deck_left"
+   ],
+   "front": [
+    "Base_left",
+    "Deck_left"
+   ],
+   "back": [
+    "Base_left"
+   ]
+  },
+  "Uno_latch_1": {
+   "left": [
+    "Base_left",
+    "Shield_board"
+   ],
+   "right": [
+    "Base_left"
+   ],
+   "up": [
+    "Base_left"
+   ],
+   "down": [
+    "Base_left",
+    "Uno_board"
+   ],
+   "front": [
+    "Base_left"
+   ],
+   "back": [
+    "Base_left"
+   ]
+  }
+ },
+ "coupon": {
+  "bodies": 9,
+  "size": [
+   115.0,
+   87.0,
+   12.0
+  ],
+  "manifold": true
+ },
+ "overlaps": [
+  {
+   "a": "Collar_blue_L",
+   "b": "Tube_blue",
+   "mm3": 22.464,
+   "intended": true
+  },
+  {
+   "a": "Collar_blue_R",
+   "b": "Tube_blue",
+   "mm3": 22.464,
+   "intended": true
+  },
+  {
+   "a": "Collar_red_L",
+   "b": "Tube_red",
+   "mm3": 22.464,
+   "intended": true
+  },
+  {
+   "a": "Collar_red_R",
+   "b": "Tube_red",
+   "mm3": 22.464,
+   "intended": true
+  }
+ ],
+ "solids": 219,
+ "not_watertight": [],
+ "lift_mm": {
+  "red": 185,
+  "blue": 209,
+  "tank": 264,
+  "city": 125,
+  "Trunk_5v": 90,
+  "Trunk_gnd": 73
+ }
+}

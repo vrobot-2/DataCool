@@ -1,0 +1,52 @@
+# ---- boiling tank. Heights in this file are before LIFT (deck top 37) ----
+BLX = [-173,-142.5,-112,-81.5,-51]     # blade centres
+COLX = [-157.75,-127.25,-96.75,-66.25] # LED columns, between the blades
+# body: back, floor and sides in one. Prints on its back
+_t = bx(-191,-33,37,139,-30,20.6) | cut(bx(-187,-37,40,140,-27.6,21))
+# front lip under the glass, 45 degree underside
+_t = _t | add(extrude2d([(-16.6,38),(-20.6,38),(-20.6,44.4),(-19.9,44.4),(-18.1,42.4),(-18.1,40),(-16.6,40)], -188, -36, plane="yz"))
+# upright slots in the side walls: front glass + tinted sheet, and the diffuser
+_t = _t | cut([bx(-188.8,-35.2,40,140,14.4,18), bx(-188.8,-35.2,40,140,-19.7,-18.4)])
+# lid runs in a dovetail from the front
+_t = _t | cut(extrude2d([(-189.4,135.5),(-34.6,135.5),(-36.7,139.1),(-187.3,139.1)], -21, 27.6, plane="xz"))
+# light walls between the LED columns. Two of them carry the coil
+def jslot(h) = add([cx(h,TZ,1.75,-150,-70,24), bx(-150,-70,h,h+3.2,TZ-1.75,TZ+1.75), bx(-150,-70,h-0.3,h+3.2,TZ,8)])
+_t = _t | add([bx(x-1.2,x+1.2,39,130,-28,-19.9) for x in [-142.5,-112,-81.5]])
+_t = _t | add([bx(x-1.2,x+1.2,101,128,-28,6.3) for x in [-142.5,-81.5]])
+_t = _t | cut([jslot(105), jslot(112), jslot(119), jslot(126)])
+_t = _t | cut([bx(-145,-140,114.6,131,-27.6,-22), bx(-84,-79,114.6,131,-27.6,-22), bx(-115,-109,40,47.4,-27.6,-22)])
+# tubes, blade feet, light wires
+_t = _t | cut([hx(HOT,TZ,8.2,-38,-32,96), hx(COLD,TZ,8.2,-38,-32,96)]) | cut([bx(x-5.3,x+5.3,36,41,-18.4,-3.7) for x in BLX]) | cut([bx(a,b,36,41,c,d) for (a,b,c,d) in WIRE_HOLES_L])
+Tank_body = _t | cut(sh(-112,136.3,-30)) | move(0,0,LIFT) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Deck")
+# lid: slides in from the front, one snap key from the back. Ribs hold the sheets down
+_l = extrude2d([(-189.4+C_DOVE*1.6,135.5+0.1),(-34.6-C_DOVE*1.6,135.5+0.1),(-36.7-C_DOVE*1.2,139),(-187.3+C_DOVE*1.2,139)], -20.6, 27.4, plane="xz")
+_l = _l | add([bx(-186.7,-37.3,133.5,136.5,13.6,20.6), bx(-186.7,-37.3,133.5,136.5,-18.2,-16.4), bx(-117,-107,133.5,138.5,-27.4,-19.4)])
+Tank_lid = _l | cut(sh(-112,136.3,-30)) | move(0,0,LIFT) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Deck")
+# diffuser: white, 0.8 thick, slides down behind the blades. Slots pass the coil arms
+Tank_diffuser = bx(-188.5,-35.5,40.2,133.2,-19.5,-18.7) | cut([bx(x-1.5,x+1.5,39,128.6,-20,-18) for x in [-142.5,-81.5]]) | move(0,0,LIFT) | mat("white", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")
+# blades: one rack, lowered from above. Its feet pass through the tank floor and take the snap keys, so it clamps the tank
+def blade(x) = bx(x-8,x+8,41,88,-18.2,-3) | cut([bx(x-5.1,x+5.1,49.4,58.6,-4.2,-2), bx(x-5.1,x+5.1,67.4,76.6,-4.2,-2)]) | cut([bx(x-6,x+6,h,h+1.2,-3.8,-2) for h in [44.6,61,64,79.5,82.5]])
+Tank_blades = bx(-186.6,-37.4,40.2,42.2,-18.2,14.2) | cut(bx(-71.5,-61,39,43,-19,-17)) | add([blade(x) for x in BLX]) | add([bx(x-5,x+5,37.1,41,-18.2,-4) for x in BLX]) | cut([sv(x,-11,34) for x in [-173,-142.5,-81.5,-51]]) | move(0,0,LIFT) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Deck")
+# thin white ledge on the top edge of the tinted sheet: the liquid line
+Tank_liquid_line = bx(-186.5,-37.5,LINE,LINE+1.3,13.3,15.6) | add(bx(-186.5,-37.5,LINE-2.5,LINE+0.5,13.3,14.5)) | move(0,0,LIFT) | mat("white", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")
+
+# ---- tubes: collars and strip carriers ----
+# split ring: bore 15.8 on a 16.0 tube, so it springs on
+def collar(x0,h) = cx(h,TZ,10.2,x0,x0+5,96) | cut(hx(h,TZ,7.9,x0-1,x0+6,96)) | cut(bx(x0-1,x0+6,h-1.5,h+1.5,TZ-12,TZ-6))
+Collar_red_L = collar(-32.9,HOT) | move(0,0,LIFT) | mat("red", color=(0.88,0.33,0.25), roughness=0.7) | group("Deck")
+Collar_red_R = collar(86.9,HOT) | move(0,0,LIFT) | mat("red", color=(0.88,0.33,0.25), roughness=0.7) | group("Deck")
+Collar_blue_L = collar(-32.9,COLD) | move(0,0,LIFT) | mat("blue", color=(0.36,0.45,0.91), roughness=0.7) | group("Deck")
+Collar_blue_R = collar(86.9,COLD) | move(0,0,LIFT) | mat("blue", color=(0.36,0.45,0.91), roughness=0.7) | group("Deck")
+def carrier(h) = cx(h,TZ,5.8,-33,97.2,64) | add(cx(h,TZ,7.8,97,98.6,64)) | cut(bx(-40,100,h-9,h+9,TZ-1,TZ+9))
+Strip_carrier_red = carrier(HOT) | move(0,0,LIFT) | mat("white", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")
+Strip_carrier_blue = carrier(COLD) | move(0,0,LIFT) | mat("white", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")
+
+# ---- outdoor cooler. Prints on its back. Open below ----
+_c = bx(92,188,37,139,-30,24) | cut(bx(96,184,36,136,-27.6,25))
+_c = _c | add([bx(95,102.4,37,44,-28,17.6), bx(177.6,185,37,44,-28,17.6)])
+_c = _c | cut(bx(94.2,185.8,36,136,19,21.4)) | cut([hx(HOT,TZ,8.2,91,97,96), hx(COLD,TZ,8.2,91,97,96)])
+# vent grille: slots right through the roof, flush. They stand upright on the printer
+_c = _c | cut([bx(108.5+6*i,111.5+6*i,135,140,-23,15) for i in range(11)])
+Cooler_body = _c | cut([sw(x,z,34) for (x,z) in KEYS_WIDE_Z_R]) | move(0,0,LIFT) | mat("hall", color=(0.89,0.90,0.91), roughness=0.7) | group("Deck")
+# fins: slide up from below in the side slots. The deck closes the way out
+Cooler_fins = bx(94.5,185.5,37.2,135.7,19.2,21.2) | add([bx(98.25+3.9*i,99.85+3.9*i,37.2,135.7,20.5,25.4) for i in range(22)]) | move(0,0,LIFT) | mat("steel", color=(0.79,0.81,0.83), metallic=0.9, roughness=0.3) | group("Deck")

@@ -1,0 +1,79 @@
+# ---- bought parts, simple solids at real sizes ----
+# Arduino Uno R3. Outline, holes, USB and jack positions from the Arduino datasheet, section 5.4.
+# u runs right from the left board edge, v to the front from the digital edge
+UX = -190.3
+UZ = -44
+def ub(u0,u1,v0,v1,h0,h1) = bx(UX+u0,UX+u1,h0,h1,UZ+v0,UZ+v1)
+Uno_board = extrude2d([(UX,-UZ),(UX,-UZ-53.34),(UX+66.04,-UZ-53.34),(UX+66.04,-UZ-50.8),(UX+68.58,-UZ-48.26),(UX+68.58,-UZ-15.5),(UX+66.04,-UZ-12.96),(UX+66.04,-UZ-1.5),(UX+64.5,-UZ)],6.5,8.1) | cut([hv(x,z,1.6,6,9,24) for (x,z) in UNO_HOLES]) | mat("pcb_blue", color=(0.14,0.29,0.56), roughness=0.5) | group("Base")
+Uno_usb = ub(-6.4,9.8,9.5,21.3,8.1,19.1) | cut(ub(-7,3,11.2,19.6,9.7,17.5)) | add(ub(-5.4,4,12.6,18.2,11.9,15.2)) | mat("steel", color=(0.79,0.81,0.83), metallic=0.9, roughness=0.3) | group("Base")
+Uno_jack = ub(-1.5,13,41.5,50.5,8.1,19.1) | cut(cx(14.6,UZ+46,3.1,UX-2,UX+8,32)) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+# female headers 8.5 high. Digital: 10 + 8 pins. Power 8, analog 6
+Uno_headers = add([ub(17.6,43.2,1.27,3.81,8.1,16.6), ub(43.8,64.3,1.27,3.81,8.1,16.6), ub(26.4,46.9,49.53,52.07,8.1,16.6), ub(49.1,64.5,49.53,52.07,8.1,16.6)]) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Uno_chip = ub(26,61.6,36.5,43.6,8.1,12.6) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+
+# Sensor Shield V5.0. No drawing exists: every position is scaled from a square-on shop photo (about +-0.5 mm)
+def sb(u0,u1,v0,v1,h0,h1) = ub(u0,u1,v0,v1,h0,h1)
+P = 2.54
+Shield_board = extrude2d([(UX+13.3,-UZ-0.4),(UX+13.3,-UZ-56.6),(UX+66.2,-UZ-56.6),(UX+66.2,-UZ-50.8),(UX+68.58,-UZ-48.26),(UX+68.58,-UZ-15.5),(UX+66.2,-UZ-13.1),(UX+66.2,-UZ-0.4)],19.1,20.7) | mat("pcb_blue", color=(0.14,0.29,0.56), roughness=0.5) | group("Base")
+GVS_U = [17.4,19.94,22.48,25.02,29.3,31.84,34.38,36.92,41.8,44.34,46.88,49.42,54.4,56.94,59.48,62.02]
+_hd = [sb(u-1.27,u+1.27,16.5,24.1,20.7,23.2) for u in GVS_U] + [sb(26.2,41.4,30.2,37.9,20.7,23.2), sb(48,58.2,32.3,34.8,20.7,23.2), sb(48,58.2,38.2,40.7,20.7,23.2), sb(30,45.5,53.3,55.8,20.7,23.2), sb(56,66,53.3,55.8,20.7,23.2)]
+_ho = [sb(21.8,47.3,5.7,15.2,20.7,29.7) | cut(sb(23,46.1,6.9,14,23,31)), sb(48.3,64,5.7,15.2,20.7,29.7) | cut(sb(49.5,62.8,6.9,14,23,31)), sb(60.5,63.5,27,42.3,20.7,29.2)]
+_hu = [sb(17.6,43.2,1.27,3.81,16.6,19.1), sb(43.8,64.3,1.27,3.81,16.6,19.1), sb(26.4,46.9,49.53,52.07,16.6,19.1), sb(49.1,64.5,49.53,52.07,16.6,19.1)]
+Shield_headers = add(_hd + _ho + _hu) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Shield_pins = add([sb(u-0.32,u+0.32,17.7+r*P-0.32,17.7+r*P+0.32,23.2,29.2) for u in GVS_U for r in range(3)] + [sb(27.4+P*i-0.32,27.4+P*i+0.32,31.5+r*P-0.32,31.5+r*P+0.32,23.2,29.2) for i in range(6) for r in range(3)] + [sb(u-0.32,u+0.32,43.8,44.44,20.7,29.2) for u in [18.7,21.24]]) | mat("gold", color=(0.85,0.70,0.35), metallic=0.9, roughness=0.35) | group("Base")
+Shield_button = sb(18,24,33.3,39.3,20.7,24.4) | add(cv(UX+21,UZ+36.3,1.75,24,26,24)) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Shield_power_terminal = sb(15.6,23.1,45.9,56.2,20.7,30.7) | cut([sb(14.6,19,v-1.7,v+1.7,22.3,26.6) for v in [48.4,53.6]]) | cut([cv(UX+18.6,UZ+v,1.6,29.5,31,24) for v in [48.4,53.6]]) | mat("blue", color=(0.36,0.45,0.91), roughness=0.7) | group("Base")
+# Dupont housings 2.54 x 2.54 x 14 on the shield pins
+def dp(u0,u1,r0,r1) = sb(u0-1.22,u1+1.22,17.7+r0*P-1.22,17.7+r1*P+1.22,23.25,37.2) | cut([sb(u-0.5,u+0.5,17.7+r*P-0.5,17.7+r*P+0.5,23,38) for u in [u0,u1] for r in [r0,r1]] + [sb(u0-0.5,u0+0.5,17.7+P-0.5,17.7+P+0.5,23,38)])
+Plug_shield_D2 = dp(56.94,56.94,0,2) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Plug_shield_D3 = dp(54.4,54.4,2,2) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Plug_shield_D4 = dp(49.42,49.42,0,2) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Plug_shield_D5 = dp(46.88,46.88,2,2) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Plug_data_D6_D7 = dp(41.8,44.34,2,2) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Deck")
+Plug_data_D8 = dp(36.92,36.92,2,2) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Deck")
+Plug_shield_D9 = dp(34.38,34.38,2,2) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+
+# WAGO 221-415 lever connector, 30 x 18.6 x 8.4 (vendor data). Wires go in from the back
+def wago(x0) = bx(x0,x0+29.9,35.6,43.9,45,63.6) | cut([cz(x0+3.75+5.6*i,39.5,1.5,44,56,16) for i in range(5)])
+def lev(x0) = add([bx(x0+1.4+5.6*i,x0+6.1+5.6*i,35.45,35.6,46.5,62.5) for i in range(5)])
+def wagob(z0) = bx(-60,-41.4,3.1,11.4,z0,z0+29.9) | cut([cx(7.2,z0+3.75+5.6*i,1.5,-61,-49,16) for i in range(5)])
+Lever_connector_deck_5V = wago(-92) | mat("clear", color=(0.87,0.92,0.95,0.22), alpha=0.22, roughness=0.05) | group("Deck")
+Lever_connector_deck_GND = wago(-52) | mat("clear", color=(0.87,0.92,0.95,0.22), alpha=0.22, roughness=0.05) | group("Deck")
+Lever_connector_base_5V = wagob(-2) | mat("clear", color=(0.87,0.92,0.95,0.22), alpha=0.22, roughness=0.05) | group("Base")
+Lever_connector_base_GND = wagob(-42) | mat("clear", color=(0.87,0.92,0.95,0.22), alpha=0.22, roughness=0.05) | group("Base")
+# 1000 uF 10 V radial, 10 x 20 (vendor size varies)
+Capacitor_1000uF = cx(9,-7,5,-91,-71,48) | mat("cap", color=(0.14,0.20,0.37), roughness=0.4) | group("Base")
+
+# DC-022 panel jack: flange 14, thread 12, 11.8 long, tabs 4.5, nut 15 AF x 2
+DC_jack = cz(-155,16,7,-82,-80,48) | add(cz(-155,16,6,-80.5,-68.2,48)) | add([bx(-159,-157,17.6,18.4,-68.5,-63.7), bx(-153,-151,11.6,12.4,-68.5,-63.7)]) | cut(hz(-155,16,3.15,-83,-71,32)) | add(cz(-155,16,1.05,-79.5,-70.5,16)) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+DC_jack_nut = cz(-155,16,8.66,-77,-75,6) | cut(hz(-155,16,6.1,-78,-74,48)) | mat("steel", color=(0.79,0.81,0.83), metallic=0.9, roughness=0.3) | group("Base")
+
+# TM1637 module: board 42 x 24 x 1.6, display 30.2 x 14 x 8, chip and header on the back
+def tmb(dx) = bx(dx-21,dx+21,DH-12,DH+12,71.4,73) | cut([hz(x,h,1.1,71,74,24) for (x,h) in [(dx-19,DH-10),(dx+19,DH-10),(dx-19,DH+10),(dx+19,DH+10)]])
+def tmd(dx) = bx(dx-15.1,dx+15.1,DH-7,DH+7,73,81)
+def tmc(dx) = bx(dx-8.8,dx+8.8,DH-2.7,DH+2.7,69.9,71.4) | add(bx(dx-19.9,dx-17.4,DH-5.1,DH+5.1,68.9,71.4))
+def tmp4(dx) = add([bx(dx-18.92,dx-18.28,DH-3.81+P*k-0.32,DH-3.81+P*k+0.32,63,68.9) for k in range(4)])
+def dup(dx) = bx(dx-19.87,dx-17.33,DH-5.08,DH+5.08,54.9,68.9) | cut([bx(dx-19,dx-18.2,DH-3.81+P*k-0.4,DH-3.81+P*k+0.4,62,70) for k in range(4)])
+Display_board_L = tmb(-DX) | mat("pcb_blue", color=(0.14,0.29,0.56), roughness=0.5) | group("Base")
+Display_board_R = tmb(DX) | mat("pcb_blue", color=(0.14,0.29,0.56), roughness=0.5) | group("Base")
+Display_face_L = tmd(-DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_face_R = tmd(DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_chip_L = tmc(-DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_chip_R = tmc(DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_pins_L = tmp4(-DX) | mat("gold", color=(0.85,0.70,0.35), metallic=0.9, roughness=0.35) | group("Base")
+Display_pins_R = tmp4(DX) | mat("gold", color=(0.85,0.70,0.35), metallic=0.9, roughness=0.35) | group("Base")
+Display_plug_L = dup(-DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Display_plug_R = dup(DX) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+
+# JST SM 2-way pair, mated 22.9 long. Widths are the 3-way data sheet sizes minus one 2.5 mm pitch
+def smp(x0,z) = add([bx(x0,x0+4.65,6.6,14,z-2.75,z+2.75), bx(x0+4,x0+11.7,7.55,13.05,z-2.75,z+2.75)])
+def smr(x0,z) = bx(x0+4.7,x0+12.7,6.55,14.05,z-4,z+4) | add(bx(x0+12,x0+22.9,7.55,13.05,z-2.75,z+2.75)) | add(bx(x0+6,x0+16,13,15.2,z-2,z+2)) | cut(bx(x0+4,x0+11.8,7.45,13.15,z-2.85,z+2.85))
+Plug_power_base = smp(-44,-51) | mat("chip", color=(0.09,0.10,0.11), roughness=0.45) | group("Base")
+Socket_power_deck = smr(-44,-51) | mat("plastic_white", color=(0.95,0.95,0.94), roughness=0.6) | group("Deck")
+
+# ---- tubes and acrylic (heights before LIFT) ----
+def ptube(h) = cx(h,TZ,8,-38,97,96) | cut(cx(h,TZ,6,-39,98,96))
+Tube_red = ptube(HOT) | move(0,0,LIFT) | mat("clear", color=(0.87,0.92,0.95,0.22), alpha=0.22, roughness=0.05) | group("Deck")
+Tube_blue = ptube(COLD) | move(0,0,LIFT) | mat("clear", color=(0.87,0.92,0.95,0.22), alpha=0.22, roughness=0.05) | group("Deck")
+Tank_front = bx(-188.5,-35.5,40.2,133.2,15.8,17.8) | move(0,0,LIFT) | mat("clear", color=(0.87,0.92,0.95,0.22), alpha=0.22, roughness=0.05) | group("Deck")
+Tank_liquid = bx(-188.5,-35.5,40.2,LINE,14.6,15.6) | move(0,0,LIFT) | mat("fluid", color=(0.2,0.5,0.95,0.28), alpha=0.28, roughness=0.1) | group("Deck")

@@ -1,0 +1,1489 @@
+{
+ "parts": {
+  "Base_left": {
+   "size": [
+    207.0,
+    160.0,
+    44.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 192.7,
+   "print": "floor down",
+   "count": 1,
+   "widest_bridge": [
+    3.4,
+    14.0,
+    5.0
+   ]
+  },
+  "Base_right": {
+   "size": [
+    200.0,
+    160.0,
+    44.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 193.5,
+   "print": "floor down",
+   "count": 1,
+   "widest_bridge": [
+    7.2,
+    9.5,
+    29.2
+   ]
+  },
+  "Display_clamp_L": {
+   "size": [
+    63.0,
+    24.0,
+    2.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.0,
+   "print": "flat",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Display_clamp_R": {
+   "size": [
+    63.0,
+    24.0,
+    2.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.0,
+   "print": "flat",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Bar_frame": {
+   "size": [
+    135.8,
+    27.8,
+    9.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 13.3,
+   "print": "plate down, cells up",
+   "count": 1,
+   "widest_bridge": [
+    1.6,
+    10.6,
+    4.8
+   ]
+  },
+  "Connector_bar_2": {
+   "size": [
+    8.0,
+    69.0,
+    3.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 1.6,
+   "print": "flat",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Deck_left": {
+   "size": [
+    200.0,
+    160.0,
+    17.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 106.2,
+   "print": "top face down",
+   "count": 1,
+   "widest_bridge": [
+    3.4,
+    12.0,
+    5.0
+   ]
+  },
+  "Deck_right": {
+   "size": [
+    200.0,
+    160.0,
+    17.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 104.8,
+   "print": "top face down",
+   "count": 1,
+   "widest_bridge": [
+    3.4,
+    15.0,
+    5.0
+   ]
+  },
+  "Splice_bar": {
+   "size": [
+    30.0,
+    131.0,
+    8.8
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 22.6,
+   "print": "channel up",
+   "count": 1,
+   "widest_bridge": [
+    0.5,
+    2.8,
+    0.5
+   ]
+  },
+  "Connector_bar_1": {
+   "size": [
+    69.0,
+    8.0,
+    3.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 1.6,
+   "print": "flat",
+   "count": 1,
+   "widest_bridge": [
+    0.5,
+    2.8,
+    0.5
+   ]
+  },
+  "Tank_body": {
+   "size": [
+    158.0,
+    102.0,
+    50.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 102.1,
+   "print": "back wall down",
+   "count": 1,
+   "widest_bridge": [
+    4.0,
+    10.8,
+    38.2
+   ]
+  },
+  "Tank_blades": {
+   "size": [
+    149.2,
+    50.9,
+    32.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 65.8,
+   "print": "on its back",
+   "count": 1,
+   "widest_bridge": [
+    5.3,
+    5.6,
+    8.6
+   ]
+  },
+  "Tank_lid": {
+   "size": [
+    154.2,
+    48.0,
+    5.5
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 27.7,
+   "print": "top face down",
+   "count": 1,
+   "widest_bridge": [
+    5.6,
+    5.8,
+    4.1
+   ]
+  },
+  "Tank_diffuser": {
+   "size": [
+    153.0,
+    93.0,
+    0.8
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 11.0,
+   "print": "flat, white, 0.8 thick",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Tank_liquid_line": {
+   "size": [
+    149.0,
+    3.8,
+    2.3
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.9,
+   "print": "rear face down",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Blade_chip_01": {
+   "size": [
+    10.0,
+    9.0,
+    2.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.2,
+   "print": "flat, red",
+   "count": 10,
+   "widest_bridge": null
+  },
+  "Collar_red_L": {
+   "size": [
+    20.4,
+    20.3,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.6,
+   "print": "on its end",
+   "count": 2,
+   "widest_bridge": null
+  },
+  "Collar_blue_L": {
+   "size": [
+    20.4,
+    20.3,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.6,
+   "print": "on its end",
+   "count": 2,
+   "widest_bridge": null
+  },
+  "Strip_carrier_red": {
+   "size": [
+    131.6,
+    15.5,
+    6.8
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 5.5,
+   "print": "flat face down",
+   "count": 2,
+   "widest_bridge": null
+  },
+  "Cooler_body": {
+   "size": [
+    96.0,
+    102.8,
+    54.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 76.4,
+   "print": "back wall down",
+   "count": 1,
+   "widest_bridge": [
+    4.0,
+    10.8,
+    38.2
+   ]
+  },
+  "Cooler_fins": {
+   "size": [
+    91.0,
+    98.5,
+    6.2
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 32.5,
+   "print": "plate down, fins up",
+   "count": 1,
+   "widest_bridge": null
+  },
+  "Cooler_fan_1": {
+   "size": [
+    37.4,
+    37.4,
+    8.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 2,
+   "volume_cm3": 2.7,
+   "print": "printed in place, core and rotor together",
+   "count": 2,
+   "widest_bridge": [
+    2.8,
+    5.6,
+    4.6
+   ]
+  },
+  "Deck_latch_1": {
+   "size": [
+    40.9,
+    16.0,
+    8.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.0,
+   "print": "lying flat, PETG",
+   "count": 4,
+   "widest_bridge": null
+  },
+  "Uno_latch_1": {
+   "size": [
+    17.6,
+    24.4,
+    8.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 1.3,
+   "print": "lying flat, PETG",
+   "count": 2,
+   "widest_bridge": null
+  },
+  "Snap_key_01": {
+   "size": [
+    6.8,
+    9.5,
+    2.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.1,
+   "print": "lying flat, PETG",
+   "count": 23,
+   "widest_bridge": null
+  }
+ },
+ "clips": [
+  {
+   "clip": "Snap key, each arm",
+   "thickness": 1.2,
+   "width": 2.4,
+   "length": 5.9,
+   "pushed_at": 5.9,
+   "push": 0.45,
+   "strain_pct": 2.33,
+   "limit_pct": 2.5,
+   "used": "once",
+   "hook_overlap": 0.45,
+   "push_force_N": 3.4,
+   "ok": true
+  },
+  {
+   "clip": "Deck latch, deck pressed on",
+   "thickness": 2.6,
+   "width": 8,
+   "length": 25,
+   "pushed_at": 25,
+   "push": 1.0,
+   "strain_pct": 0.62,
+   "limit_pct": 1.5,
+   "used": "often",
+   "hook_overlap": 1.0,
+   "push_force_N": 3.4,
+   "ok": true
+  },
+  {
+   "clip": "Deck latch, finger on the pad",
+   "thickness": 2.6,
+   "width": 8,
+   "length": 25,
+   "pushed_at": 13,
+   "push": 1.3,
+   "strain_pct": 1.26,
+   "limit_pct": 1.5,
+   "used": "often",
+   "hook_overlap": 1.0,
+   "push_force_N": 13.1,
+   "ok": true
+  },
+  {
+   "clip": "Uno latch, hanging arm",
+   "thickness": 1.6,
+   "width": 8,
+   "length": 12.8,
+   "pushed_at": 12.8,
+   "push": 0.98,
+   "strain_pct": 1.44,
+   "limit_pct": 1.5,
+   "used": "often",
+   "hook_overlap": 0.98,
+   "push_force_N": 5.7,
+   "ok": true
+  },
+  {
+   "clip": "Latch foot, Deck latch",
+   "thickness": 1.2,
+   "width": 8,
+   "length": 5.4,
+   "pushed_at": 5.4,
+   "push": 0.35,
+   "strain_pct": 2.16,
+   "limit_pct": 2.5,
+   "used": "once",
+   "hook_overlap": 0.35,
+   "push_force_N": 11.5,
+   "ok": true
+  },
+  {
+   "clip": "Latch foot, Uno latch",
+   "thickness": 1.2,
+   "width": 8,
+   "length": 6.4,
+   "pushed_at": 6.4,
+   "push": 0.35,
+   "strain_pct": 1.54,
+   "limit_pct": 2.5,
+   "used": "once",
+   "hook_overlap": 0.35,
+   "push_force_N": 6.9,
+   "ok": true
+  }
+ ],
+ "held": {
+  "Base_left": {
+   "left": [
+    "Base_right",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Display_face_L",
+    "Lever_connector_base_5V",
+    "Lever_connector_base_GND",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_22",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "right": [
+    "Base_right",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_left",
+    "Display_face_L",
+    "Lever_connector_base_5V",
+    "Lever_connector_base_GND",
+    "Snap_key_15",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_22",
+    "Socket_power_deck",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "up": [
+    "Bar_frame",
+    "Base_right",
+    "Capacitor_1000uF",
+    "Connector_bar_2",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_left",
+    "Display_face_L",
+    "Lever_connector_base_5V",
+    "Lever_connector_base_GND",
+    "Plug_power_base",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_22",
+    "Uno_board",
+    "Uno_jack",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "down": [
+    "Capacitor_1000uF",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Display_face_L",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_22",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "front": [
+    "Base_right",
+    "Capacitor_1000uF",
+    "DC_jack_nut",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_left",
+    "Lever_connector_base_5V",
+    "Lever_connector_base_GND",
+    "Plug_power_base",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_22",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ],
+   "back": [
+    "Bar_frame",
+    "Bar_window_air_1",
+    "Bar_window_air_2",
+    "Bar_window_air_3",
+    "Bar_window_air_4",
+    "Bar_window_boil_1",
+    "Base_right",
+    "Capacitor_1000uF",
+    "DC_jack",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_left",
+    "Display_board_L",
+    "Display_clamp_L",
+    "Lever_connector_base_5V",
+    "Lever_connector_base_GND",
+    "Plug_power_base",
+    "Snap_key_15",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_18",
+    "Snap_key_19",
+    "Snap_key_22",
+    "Uno_board",
+    "Uno_latch_1",
+    "Uno_latch_2"
+   ]
+  },
+  "Base_right": {
+   "left": [
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_right",
+    "Display_face_R",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_20",
+    "Snap_key_21",
+    "Snap_key_23"
+   ],
+   "right": [
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Display_face_R",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_20",
+    "Snap_key_21",
+    "Snap_key_23"
+   ],
+   "up": [
+    "Bar_frame",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_right",
+    "Display_face_R",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_20",
+    "Snap_key_21",
+    "Snap_key_23"
+   ],
+   "down": [
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Display_face_R",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_20",
+    "Snap_key_21",
+    "Snap_key_23"
+   ],
+   "front": [
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_right",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_20",
+    "Snap_key_21",
+    "Snap_key_23"
+   ],
+   "back": [
+    "Bar_frame",
+    "Bar_window_air_5",
+    "Bar_window_air_6",
+    "Bar_window_air_7",
+    "Bar_window_air_8",
+    "Base_left",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_right",
+    "Display_board_R",
+    "Display_clamp_R",
+    "Snap_key_16",
+    "Snap_key_17",
+    "Snap_key_20",
+    "Snap_key_21",
+    "Snap_key_23"
+   ]
+  },
+  "Display_clamp_L": {
+   "left": [
+    "Snap_key_18",
+    "Snap_key_19"
+   ],
+   "right": [
+    "Snap_key_18",
+    "Snap_key_19"
+   ],
+   "up": [
+    "Snap_key_18",
+    "Snap_key_19"
+   ],
+   "down": [
+    "Snap_key_18",
+    "Snap_key_19"
+   ],
+   "front": [
+    "Base_left",
+    "Display_board_L"
+   ],
+   "back": [
+    "Snap_key_18",
+    "Snap_key_19"
+   ]
+  },
+  "Display_clamp_R": {
+   "left": [
+    "Snap_key_20",
+    "Snap_key_21"
+   ],
+   "right": [
+    "Snap_key_20",
+    "Snap_key_21"
+   ],
+   "up": [
+    "Snap_key_20",
+    "Snap_key_21"
+   ],
+   "down": [
+    "Snap_key_20",
+    "Snap_key_21"
+   ],
+   "front": [
+    "Base_right",
+    "Display_board_R"
+   ],
+   "back": [
+    "Snap_key_20",
+    "Snap_key_21"
+   ]
+  },
+  "Bar_frame": {
+   "left": [
+    "Snap_key_22",
+    "Snap_key_23"
+   ],
+   "right": [
+    "Snap_key_22",
+    "Snap_key_23"
+   ],
+   "up": [
+    "Snap_key_22",
+    "Snap_key_23"
+   ],
+   "down": [
+    "Base_left",
+    "Base_right",
+    "Snap_key_22",
+    "Snap_key_23"
+   ],
+   "front": [
+    "Bar_window_air_1",
+    "Bar_window_air_2",
+    "Bar_window_air_3",
+    "Bar_window_air_4",
+    "Bar_window_air_5",
+    "Bar_window_air_6",
+    "Bar_window_air_7",
+    "Bar_window_air_8",
+    "Bar_window_boil_1",
+    "Base_left",
+    "Base_right"
+   ],
+   "back": [
+    "Snap_key_22",
+    "Snap_key_23"
+   ]
+  },
+  "Connector_bar_2": {
+   "left": [
+    "Snap_key_15"
+   ],
+   "right": [
+    "Snap_key_15"
+   ],
+   "up": [
+    "Snap_key_15"
+   ],
+   "down": [
+    "Base_left",
+    "Lever_connector_base_5V",
+    "Lever_connector_base_GND"
+   ],
+   "front": [
+    "Snap_key_15"
+   ],
+   "back": [
+    "Snap_key_15"
+   ]
+  },
+  "Deck_left": {
+   "left": [
+    "Base_left",
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Lever_connector_deck_5V",
+    "Lever_connector_deck_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_12",
+    "Snap_key_14",
+    "Splice_bar"
+   ],
+   "right": [
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Deck_right",
+    "Lever_connector_deck_5V",
+    "Lever_connector_deck_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_12",
+    "Snap_key_14"
+   ],
+   "up": [
+    "Deck_latch_1",
+    "Deck_latch_2",
+    "Snap_key_12",
+    "Snap_key_14",
+    "Splice_bar",
+    "Tank_blades",
+    "Tank_body"
+   ],
+   "down": [
+    "Base_left",
+    "Connector_bar_1",
+    "Lever_connector_deck_5V",
+    "Lever_connector_deck_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_12",
+    "Snap_key_14",
+    "Splice_bar"
+   ],
+   "front": [
+    "Base_left",
+    "Deck_latch_2",
+    "Lever_connector_deck_5V",
+    "Lever_connector_deck_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_12",
+    "Snap_key_14",
+    "Splice_bar"
+   ],
+   "back": [
+    "Base_left",
+    "Deck_latch_1",
+    "Lever_connector_deck_5V",
+    "Lever_connector_deck_GND",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Snap_key_12",
+    "Snap_key_14"
+   ]
+  },
+  "Deck_right": {
+   "left": [
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Deck_left",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_13"
+   ],
+   "right": [
+    "Base_right",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_13",
+    "Splice_bar"
+   ],
+   "up": [
+    "Cooler_body",
+    "Cooler_fins",
+    "Deck_latch_3",
+    "Deck_latch_4",
+    "Snap_key_13",
+    "Splice_bar"
+   ],
+   "down": [
+    "Base_right",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_13",
+    "Splice_bar"
+   ],
+   "front": [
+    "Base_right",
+    "Deck_latch_4",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_13",
+    "Splice_bar"
+   ],
+   "back": [
+    "Base_right",
+    "Deck_latch_3",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_13"
+   ]
+  },
+  "Splice_bar": {
+   "left": [
+    "Deck_right",
+    "Snap_key_12",
+    "Snap_key_13"
+   ],
+   "right": [
+    "Deck_left",
+    "Snap_key_12",
+    "Snap_key_13"
+   ],
+   "up": [
+    "Deck_left",
+    "Deck_right"
+   ],
+   "down": [
+    "Deck_left",
+    "Deck_right",
+    "Snap_key_12",
+    "Snap_key_13"
+   ],
+   "front": [
+    "Snap_key_12",
+    "Snap_key_13"
+   ],
+   "back": [
+    "Deck_left",
+    "Deck_right",
+    "Snap_key_12",
+    "Snap_key_13"
+   ]
+  },
+  "Connector_bar_1": {
+   "left": [
+    "Snap_key_14"
+   ],
+   "right": [
+    "Snap_key_14"
+   ],
+   "up": [
+    "Deck_left",
+    "Lever_connector_deck_5V",
+    "Lever_connector_deck_GND"
+   ],
+   "down": [
+    "Snap_key_14"
+   ],
+   "front": [
+    "Snap_key_14"
+   ],
+   "back": [
+    "Snap_key_14"
+   ]
+  },
+  "Tank_body": {
+   "left": [
+    "Snap_key_11",
+    "Tank_blades",
+    "Tank_diffuser",
+    "Tank_front",
+    "Tank_lid",
+    "Tank_liquid",
+    "Tank_liquid_line"
+   ],
+   "right": [
+    "Collar_blue_L",
+    "Collar_red_L",
+    "Snap_key_11",
+    "Tank_blades",
+    "Tank_diffuser",
+    "Tank_front",
+    "Tank_lid",
+    "Tank_liquid",
+    "Tank_liquid_line"
+   ],
+   "up": [
+    "Condenser_coil",
+    "Snap_key_11",
+    "Tank_blades",
+    "Tank_diffuser",
+    "Tank_front",
+    "Tank_lid",
+    "Tank_liquid",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "down": [
+    "Deck_left",
+    "Snap_key_11",
+    "Tank_lid",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "front": [
+    "Condenser_coil",
+    "Tank_blades",
+    "Tank_diffuser",
+    "Tank_lid",
+    "Tank_liquid",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "back": [
+    "Condenser_coil",
+    "Snap_key_11",
+    "Tank_blades",
+    "Tank_diffuser",
+    "Tank_front",
+    "Tube_blue",
+    "Tube_red"
+   ]
+  },
+  "Tank_blades": {
+   "left": [
+    "Blade_chip_01",
+    "Blade_chip_02",
+    "Blade_chip_03",
+    "Blade_chip_04",
+    "Blade_chip_05",
+    "Blade_chip_06",
+    "Blade_chip_07",
+    "Blade_chip_08",
+    "Blade_chip_09",
+    "Blade_chip_10",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tank_body"
+   ],
+   "right": [
+    "Blade_chip_01",
+    "Blade_chip_02",
+    "Blade_chip_03",
+    "Blade_chip_04",
+    "Blade_chip_05",
+    "Blade_chip_06",
+    "Blade_chip_07",
+    "Blade_chip_08",
+    "Blade_chip_09",
+    "Blade_chip_10",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tank_body"
+   ],
+   "up": [
+    "Blade_chip_01",
+    "Blade_chip_02",
+    "Blade_chip_03",
+    "Blade_chip_04",
+    "Blade_chip_05",
+    "Blade_chip_06",
+    "Blade_chip_07",
+    "Blade_chip_08",
+    "Blade_chip_09",
+    "Blade_chip_10",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04"
+   ],
+   "down": [
+    "Blade_chip_01",
+    "Blade_chip_02",
+    "Blade_chip_03",
+    "Blade_chip_04",
+    "Blade_chip_05",
+    "Blade_chip_06",
+    "Blade_chip_07",
+    "Blade_chip_08",
+    "Blade_chip_09",
+    "Blade_chip_10",
+    "Deck_left",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tank_body"
+   ],
+   "front": [
+    "Blade_chip_01",
+    "Blade_chip_02",
+    "Blade_chip_03",
+    "Blade_chip_04",
+    "Blade_chip_05",
+    "Blade_chip_06",
+    "Blade_chip_07",
+    "Blade_chip_08",
+    "Blade_chip_09",
+    "Blade_chip_10",
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tank_body",
+    "Tank_liquid"
+   ],
+   "back": [
+    "Snap_key_01",
+    "Snap_key_02",
+    "Snap_key_03",
+    "Snap_key_04",
+    "Tank_body",
+    "Tank_diffuser"
+   ]
+  },
+  "Tank_lid": {
+   "left": [
+    "Snap_key_11",
+    "Tank_body"
+   ],
+   "right": [
+    "Snap_key_11",
+    "Tank_body"
+   ],
+   "up": [
+    "Snap_key_11",
+    "Tank_body"
+   ],
+   "down": [
+    "Snap_key_11",
+    "Tank_body",
+    "Tank_diffuser",
+    "Tank_front"
+   ],
+   "front": [
+    "Snap_key_11"
+   ],
+   "back": [
+    "Snap_key_11",
+    "Tank_body"
+   ]
+  },
+  "Tank_diffuser": {
+   "left": [
+    "Tank_body"
+   ],
+   "right": [
+    "Tank_body"
+   ],
+   "up": [
+    "Tank_lid"
+   ],
+   "down": [
+    "Tank_body"
+   ],
+   "front": [
+    "Tank_blades",
+    "Tank_body"
+   ],
+   "back": [
+    "Tank_body"
+   ]
+  },
+  "Tank_liquid_line": {
+   "left": [
+    "Tank_body"
+   ],
+   "right": [
+    "Tank_body"
+   ],
+   "up": [],
+   "down": [
+    "Tank_liquid"
+   ],
+   "front": [
+    "Tank_front",
+    "Tank_liquid"
+   ],
+   "back": []
+  },
+  "Blade_chip_01": {
+   "left": [
+    "Tank_blades"
+   ],
+   "right": [
+    "Tank_blades"
+   ],
+   "up": [
+    "Tank_blades"
+   ],
+   "down": [
+    "Tank_blades"
+   ],
+   "front": [],
+   "back": [
+    "Tank_blades"
+   ]
+  },
+  "Collar_red_L": {
+   "left": [
+    "Tank_body",
+    "Tube_red"
+   ],
+   "right": [
+    "Tube_red"
+   ],
+   "up": [
+    "Tube_red"
+   ],
+   "down": [
+    "Collar_blue_L",
+    "Tube_red"
+   ],
+   "front": [
+    "Tube_red"
+   ],
+   "back": [
+    "Tube_red"
+   ]
+  },
+  "Collar_blue_L": {
+   "left": [
+    "Tank_body",
+    "Tube_blue"
+   ],
+   "right": [
+    "Tube_blue"
+   ],
+   "up": [
+    "Collar_red_L",
+    "Tube_blue"
+   ],
+   "down": [
+    "Tube_blue"
+   ],
+   "front": [
+    "Tube_blue"
+   ],
+   "back": [
+    "Tube_blue"
+   ]
+  },
+  "Strip_carrier_red": {
+   "left": [
+    "Tube_red"
+   ],
+   "right": [],
+   "up": [
+    "Tube_red"
+   ],
+   "down": [
+    "Tube_red"
+   ],
+   "front": [],
+   "back": [
+    "Tube_red"
+   ]
+  },
+  "Cooler_body": {
+   "left": [
+    "Collar_blue_R",
+    "Collar_red_R",
+    "Cooler_fins",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_09",
+    "Snap_key_10"
+   ],
+   "right": [
+    "Cooler_fins",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_09",
+    "Snap_key_10"
+   ],
+   "up": [
+    "Cooler_fan_1",
+    "Cooler_fan_2",
+    "Cooler_fan_core_1",
+    "Cooler_fan_core_2",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "down": [
+    "Cooler_fins",
+    "Deck_right",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "front": [
+    "Cooler_fins",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Tube_blue",
+    "Tube_red"
+   ],
+   "back": [
+    "Cooler_fins",
+    "Snap_key_05",
+    "Snap_key_06",
+    "Snap_key_07",
+    "Snap_key_08",
+    "Snap_key_09",
+    "Snap_key_10",
+    "Tube_blue",
+    "Tube_red"
+   ]
+  },
+  "Cooler_fins": {
+   "left": [
+    "Cooler_body"
+   ],
+   "right": [
+    "Cooler_body"
+   ],
+   "up": [
+    "Cooler_body"
+   ],
+   "down": [
+    "Deck_right"
+   ],
+   "front": [
+    "Cooler_body"
+   ],
+   "back": [
+    "Cooler_body"
+   ]
+  },
+  "Cooler_fan_1": {
+   "left": [
+    "Cooler_fan_core_1"
+   ],
+   "right": [
+    "Cooler_fan_core_1"
+   ],
+   "up": [
+    "Cooler_fan_core_1"
+   ],
+   "down": [
+    "Cooler_body",
+    "Cooler_fan_core_1"
+   ],
+   "front": [
+    "Cooler_fan_core_1"
+   ],
+   "back": [
+    "Cooler_fan_core_1"
+   ]
+  },
+  "Deck_latch_1": {
+   "left": [
+    "Base_left",
+    "Deck_left"
+   ],
+   "right": [
+    "Base_left",
+    "Deck_left"
+   ],
+   "up": [
+    "Base_left"
+   ],
+   "down": [
+    "Base_left",
+    "Deck_left"
+   ],
+   "front": [
+    "Base_left",
+    "Deck_left"
+   ],
+   "back": [
+    "Base_left"
+   ]
+  },
+  "Uno_latch_1": {
+   "left": [
+    "Base_left",
+    "Shield_board"
+   ],
+   "right": [
+    "Base_left"
+   ],
+   "up": [
+    "Base_left"
+   ],
+   "down": [
+    "Base_left",
+    "Uno_board"
+   ],
+   "front": [
+    "Base_left"
+   ],
+   "back": [
+    "Base_left"
+   ]
+  }
+ },
+ "coupon": {
+  "bodies": 15,
+  "size": [
+   115.0,
+   110.8,
+   12.0
+  ],
+  "manifold": true
+ },
+ "overlaps": [
+  {
+   "a": "Collar_blue_L",
+   "b": "Tube_blue",
+   "mm3": 22.464,
+   "intended": true
+  },
+  {
+   "a": "Collar_blue_R",
+   "b": "Tube_blue",
+   "mm3": 22.464,
+   "intended": true
+  },
+  {
+   "a": "Collar_red_L",
+   "b": "Tube_red",
+   "mm3": 22.464,
+   "intended": true
+  },
+  {
+   "a": "Collar_red_R",
+   "b": "Tube_red",
+   "mm3": 22.464,
+   "intended": true
+  }
+ ],
+ "solids": 268,
+ "not_watertight": [],
+ "lift_mm": {
+  "red": 144,
+  "blue": 149,
+  "tank": 182,
+  "Trunk_5v": 91,
+  "Trunk_gnd": 106
+ }
+}

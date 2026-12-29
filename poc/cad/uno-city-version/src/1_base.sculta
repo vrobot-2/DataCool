@@ -1,0 +1,50 @@
+# ---- base halves, 44 high ----
+BH = 34 + LIFT
+# display bay, dx = display centre: 2 seats, 2 posts that take the snap keys
+def bay(dx) = add([bx(dx-21.5,dx-17,2.5,DH+12.5,73,77.5), bx(dx+17,dx+21.5,2.5,DH+12.5,73,77.5), bx(dx-31.5,dx-23.5,2.5,DH+4.5,71.7,77.5), bx(dx+23.5,dx+31.5,2.5,DH+4.5,71.7,77.5)])
+def baycut(dx) = add([bx(dx-15.5,dx+15.5,DH-7.5,DH+7.5,76,81), sf(dx-27.5,DH,69), sf(dx+27.5,DH,69)])
+
+_bl = bx(-200,0,0,BH,-80,80) | cut(bx(-197,1,3,BH+1,-77,77))
+_bl = _bl | add(bx(-197.5,-186,2.5,BH,66,77.5)) | add(bx(-197.5,-186,2.5,BH,-77.5,-66))
+# seam: inner flange, blocks behind the three dovetails
+_bl = _bl | add([bx(-3,0,2.5,16,-67,29), bx(-3,0,2.5,16,42,67), bx(-10,0,2.5,33,62,77.5), bx(-10,0,2.5,33,-77.5,-62)])
+_bl = _bl | add([dove(69.5,0,0,29), dove(-69.5,0,0,29), dove(-6,0,0,12)])
+_bl = _bl | add(bay(-DX))
+# Uno R3: board underside at 6.5. Four standoffs with pins, fixed lip on the left, stop and rest on the right
+_bl = _bl | add([cv(x,z,3,2.5,6.5,32) for (x,z) in UNO_HOLES]) | add([cv(x,z,1.42,6,8,24) for (x,z) in UNO_HOLES])
+_bl = _bl | add(extrude2d([(-197.5,2.5),(-187.6,2.5),(-187.6,6.5),(-190.55,6.5),(-191.05,8.25),(-189.1,8.65),(-189.1,10.4),(-190.6,12),(-197.5,12)], 6, 19, plane="xz"))
+_bl = _bl | add([bx(-121.45,-118.2,2.5,8,-14.6,-10.4), bx(-124,-121,2.5,6.5,-14.6,-10.4)])
+# capacitor saddle, connector cradle, cable-tie anchors
+_bl = _bl | add(bx(-189.2,-174.8,2.5,14.5,25,35) | cut(cz(-182,12,5.2,24,36,64)) | cut(bx(-190,-174,3,5,28.3,31.7)))
+_bl = _bl | add(cradle(-92,-88,-50)) | add([az(-163.6,30,14), ax(-108,-57,12), ax(-60,33.5,12), ax(-24,33.5,12)])
+_bl = _bl | cut([lslot(-90,1), lslot(-90,-1), uslot(-19), uslot(-5)])
+_bl = _bl | cut([hv(-191.5,71.5,1.3,BH-10,BH+1), hv(-191.5,-71.5,1.3,BH-10,BH+1)])
+_bl = _bl | cut([sr(10,-30,-3), sr(10,20,-3)])
+_bl = _bl | cut(baycut(-DX))
+_bl = _bl | cut(hz(-155,16,6.2,-81,-76,64))
+# USB-B plug: 14 wide, 13 high, around the port centre (z -28.6, height 13.6)
+_bl = _bl | cut(bx(-201,-196,6.3,20.1,-35.6,-21.6))
+Base_left = _bl | mat("base", color=(0.29,0.32,0.36), roughness=0.7) | group("Base")
+
+_br = bx(0,200,0,BH,-80,80) | cut(bx(-1,197,3,BH+1,-77,77))
+_br = _br | add(bx(186,197.5,2.5,BH,66,77.5)) | add(bx(186,197.5,2.5,BH,-77.5,-66))
+_br = _br | add([bx(0,8,2.5,16,-67,29), bx(0,8,2.5,16,42,67), bx(0,13,2.5,33,61,77.5), bx(0,13,2.5,33,-77.5,-61), bx(0,11,2.5,16,-13.5,1.5)])
+_br = _br | add(bay(DX))
+_br = _br | add([ax(40,33.5,12), ax(90,33.5,12)])
+_br = _br | cut([dove(69.5,C_DOVE,-1,29+C_DOVE), dove(-69.5,C_DOVE,-1,29+C_DOVE), dove(-6,C_DOVE,-1,12+C_DOVE)])
+_br = _br | cut([lslot(90,1), lslot(90,-1)])
+_br = _br | cut([hv(191.5,71.5,1.3,BH-10,BH+1), hv(191.5,-71.5,1.3,BH-10,BH+1)])
+_br = _br | cut([sr(10,-30,-3), sr(10,20,-3)])
+_br = _br | cut(baycut(DX))
+Base_right = _br | mat("base", color=(0.29,0.32,0.36), roughness=0.7) | group("Base")
+
+# clamp frame behind each display. Holds boards up to 45 mm wide, any hole pattern. Two snap keys each
+def dclamp(dx) = bx(dx-31.5,dx+31.5,DH-12,DH+12,69,71.4) | cut(bx(dx-15.5,dx+15.5,DH-9,DH+9,68,72)) | cut(bx(dx-23,dx-14,DH-6.5,DH+6.5,68,72)) | cut([sf(dx-27.5,DH,69), sf(dx+27.5,DH,69)])
+Display_clamp_L = dclamp(-DX) | mat("base", color=(0.29,0.32,0.36), roughness=0.7) | group("Base")
+Display_clamp_R = dclamp(DX) | mat("base", color=(0.29,0.32,0.36), roughness=0.7) | group("Base")
+Deck_latch_1 = platch(-90,1) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Base")
+Deck_latch_2 = platch(-90,-1) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Base")
+Deck_latch_3 = platch(90,1) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Base")
+Deck_latch_4 = platch(90,-1) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Base")
+Uno_latch_1 = ulatch(-19) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Base")
+Uno_latch_2 = ulatch(-5) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Base")

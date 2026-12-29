@@ -1,0 +1,13 @@
+# ---- side stand: one folded ribbon, 4 thick, that leans back 18 degrees. Stands beside the cooler and carries the card with the QR code ----
+# Drawn from the side: d to the back from its front edge, h up. Prints lying on its side, no supports
+SX0 = 136        # left edge, x. 80 wide
+SZF = 52         # front edge, z
+SLEAN = 0.31416  # 18 degrees
+def arc(cd,ch,r,a0,a1,n) = [(cd+r*cos(a0+(a1-a0)*i/n), ch+r*sin(a0+(a1-a0)*i/n)) for i in range(n+1)]
+# along the front face: s up from the bend, q out from the face
+def face(s,q) = (7-7*cos(SLEAN)+s*sin(SLEAN)-q*cos(SLEAN), 7+7*sin(SLEAN)+s*cos(SLEAN)+q*sin(SLEAN))
+_tip = face(100,-2)
+_sp = arc(7,7,7,4.71239,3.14159-SLEAN,24) + arc(_tip[0],_tip[1],2,3.14159-SLEAN,-SLEAN,16) + arc(7,7,3,3.14159-SLEAN,4.71239,16) + arc(50,2,2,1.5708,-1.5708,16)
+# bed for the card, 74 x 90, with 0.15 all round, as deep as the sticker paper is thick, so the card ends level with the face
+CARD_T = 0.2     # thickness of the sticker paper. Card stands proud: raise
+Stand = yz([(-SZF+d,h) for (d,h) in _sp],SX0,SX0+80) | bevel(sharp,0.5) | cut(yz([(-SZF+d,h) for (d,h) in [face(4.85,-CARD_T),face(95.15,-CARD_T),face(95.15,2),face(4.85,2)]],SX0+2.85,SX0+77.15)) | mat("base", color=(0.95,0.95,0.94), roughness=0.7) | group("Base")

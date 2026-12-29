@@ -1,0 +1,23 @@
+# Fit test. Three gaps each: 0.15, 0.2, 0.3 mm (1, 2, 3 dots). Print flat, PETG, no supports.
+_gaps = [0.15, 0.2, 0.3]
+# plate: deck latch slots (rear row) and Uno latch slots (front row)
+_c = box(56,50,3,at=(28,25,1.5))
+def dsl(x,c) = add([box(8+2*c,10.3+2*c,6,at=(x,36,1)), box(8+2*c,16+2*c,1.2,at=(x,35.45,0.59))])
+def usl(x,c) = add([box(8+2*c,12.3+2*c,6,at=(x,13,1)), box(8+2*c,17.6+2*c,1.2,at=(x,13.05,0.59))])
+_c = _c | cut([dsl(10+18*i,_gaps[i]) for i in [0,1,2]]) | cut([usl(10+18*i,_gaps[i]) for i in [0,1,2]])
+_c = _c | cut([cyl(0.8,2,segs=16,at=(7+18*i+3*k,47.5,3)) for i in [0,1,2] for k in range(i+1)])
+# snap key sockets, mouth on the bed
+_k = box(56,9,10,at=(28,60,5)) | cut([sock(_gaps[i]) | move(10+18*i,60,0) for i in [0,1,2]])
+_k = _k | cut([cyl(0.8,2,segs=16,at=(7+18*i+3*k,57.5,10)) for i in [0,1,2] for k in range(i+1)])
+# base dovetail: three sockets and one tail
+_d = box(56,14,10,at=(28,79,5)) | cut([dove(0,_gaps[i],-1,11) | rot(0,0,90) | move(10+18*i,72,0) for i in [0,1,2]])
+_t = dove(0,0,0,12) | add(box(6,14,12,at=(-3.5,0,6))) | move(74,80,0)
+# one of each clip, a strike window and a dummy Uno edge
+_p = platch(0,1) | rot(0,90,0) | align_z0(0) | align(x,min,64) | align(y,min,48)
+_u = ulatch(0) | rot(90,0,0) | align_z0(0) | align(x,min,64) | align(y,min,16)
+_y = keyv(0,0,0) | rot(90,0,0) | align_z0(0) | move(100,30,0)
+_s = strike(0,1) | rot(90,0,0) | align_z0(0) | align(x,min,64) | align(y,min,0)
+_b = box(30,10,1.6,at=(100,6,0.8))
+# fan bearing, printed in place: gaps 0.3, 0.4, 0.5. The ring must turn after a push
+_f = [add([bcore(0), bring(0.3+0.1*i) | add(bx(9,12.5,0,4,-1.2,1.2))]) | cut([cyl(0.7,2,segs=16,at=(2.4*k-2.4,0,8)) for k in range(i+1)]) | move(14+27*i,-14,0) for i in [0,1,2]]
+Coupon = add([_c,_k,_d,_t,_p,_u,_y,_s,_b] + _f)

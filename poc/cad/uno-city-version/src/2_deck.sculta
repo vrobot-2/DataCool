@@ -1,0 +1,44 @@
+# ---- deck halves and splice bar. Heights here are before LIFT ----
+CITY6 = [(122,-36),(150,-36),(178,-36),(122,38),(150,38),(178,38)]
+# ==== DECK PATTERN: change these when the scenery changes. (x, z) ====
+KEYS_WIDE_X_L = [(-170,-47.2),(-120,-47.2),(-172,-19.8),(-124,27.8)]   # snap key holes, left half, wide in x: hall 2, tank 2
+KEYS_WIDE_Z_L = [(-96.9,30),(-183.2,34),(-29.3,-3),(-29.3,27)]         # wide in z: hall 2, tube post 2
+KEYS_WIDE_X_R = [(115.3,-44.2),(115.3,-27.8),(184.7,-44.2),(184.7,-27.8),(115.3,29.8),(115.3,46.2),(184.7,29.8),(184.7,46.2)]   # city 8
+KEYS_WIDE_Z_R = [(74.2,-15.6),(74.2,19.6),(95.8,-15.6),(95.8,19.6)]    # plant room 4
+TUNNELS_L = [(-182,-114,8)]                                            # LED strip tunnels: x from, x to, z
+TUNNELS_R = [(107.5,192.5,-36),(107.5,192.5,38)]
+# strip tunnel: the LED strip slides in from the open end. Printed deck face down, the floor is a 10.4 mm bridge
+def tunnel(x0,x1,z) = bx(x0,x1,28.4,34.5,z-6.8,z+6.8) | cut(bx(x0-1,x1+1,30,34,z-5.2,z+5.2))
+def lip(x0,x1,z0,z1) = bx(x0,x1,30,34.5,z0,z1)
+def rib(p) = extrude2d(p, -62, 66, plane="xz")
+LO = 77 - C_LIP
+_dl = bx(-200,0,34,37,-80,80)
+_dl = _dl | add([tunnel(a,b,z) for (a,b,z) in TUNNELS_L]) | add(bx(-183.6,-181.9,28.4,34.5,1.2,14.8)) | add([ux(-98,-31,13), ux(-98,8,12)])
+_dl = _dl | add([lip(-104,-100,LO-2,LO), lip(-80,-24,LO-2,LO), lip(-175,-105,-LO,2-LO), lip(-80,-24,-LO,2-LO), lip(-197+C_LIP,-195+C_LIP,-60,60)])
+_dl = _dl | add([strike(-90,1), strike(-90,-1)])
+_dl = _dl | add(rib([(-9,28),(0,28),(0,34.5),(-6,34.5),(-6,34)]) | move(0,0,0))
+# pocket for the two lever connectors, post for the bar
+_dl = _dl | add([bx(-61.5,-52.5,25.4,34.5,51.3,57.3), bx(-94,-92.3,30,34.5,46,62), bx(-21.7,-20,30,34.5,46,62), bx(-82,-24,30,34.5,63.8,65.4), bx(-92,-22,32.6,34.5,43.1,44.8)])
+_dl = _dl | cut(sv(-57,54.3,22.4))
+_dl = _dl | cut([bx(-115,-104,33,38,-37,-25), bx(-180,-116,33.5,38,2.8,13.2)])
+_dl = _dl | cut([hv(-191.5,71.5,1.7,33,38), hv(-191.5,-71.5,1.7,33,38)])
+_dl = _dl | cut([sv(x,z,34) for (x,z) in KEYS_WIDE_X_L]) | cut([sw(x,z,34) for (x,z) in KEYS_WIDE_Z_L])
+_dl = _dl | cut(sw(-4,40,25))
+Deck_left = _dl | move(0,0,LIFT) | mat("deck", color=(0.79,0.80,0.82), roughness=0.7) | group("Deck")
+
+_dr = bx(0,200,34,37,-80,80)
+_dr = _dr | add([tunnel(a,b,z) for (a,b,z) in TUNNELS_R]) | add([bx(192.4,194,28.4,34.5,-42.8,-29.2), bx(192.4,194,28.4,34.5,31.2,44.8)]) | add([ux(84,-36,14), uz(103,2,14)])
+_dr = _dr | add([lip(24,80,LO-2,LO), lip(100,104,LO-2,LO), lip(24,80,-LO,2-LO), lip(100,175,-LO,2-LO), lip(195-C_LIP,197-C_LIP,-60,60)])
+_dr = _dr | add([strike(90,1), strike(90,-1)])
+_dr = _dr | add(rib([(0,28),(9,28),(6,34),(6,34.5),(0,34.5)]))
+_dr = _dr | cut([hv(x,z,8,33.5,38,64) | intersect(bx(x-9,x+9,30,40,z-5.2,z+5.2)) for (x,z) in CITY6])
+_dr = _dr | cut([hv(191.5,71.5,1.7,33,38), hv(191.5,-71.5,1.7,33,38)])
+_dr = _dr | cut([sv(x,z,34) for (x,z) in KEYS_WIDE_X_R])
+_dr = _dr | cut([sw(x,z,34) for (x,z) in KEYS_WIDE_Z_R])
+_dr = _dr | cut(sw(4,40,25))
+Deck_right = _dr | move(0,0,LIFT) | mat("deck", color=(0.79,0.80,0.82), roughness=0.7) | group("Deck")
+
+# slides on from the front over the two dovetail ribs. Closed front end is the stop, two snap keys lock it
+_g = C_DOVE
+Splice_bar = bx(-15,15,25,33.8,-65,66) | cut(extrude2d([(-9-_g*1.6,28-_g),(9+_g*1.6,28-_g),(6+_g*1.1,34),(-6-_g*1.1,34)], -62-_g, 70, plane="xz")) | cut([sw(-4,40,25), sw(4,40,25)]) | move(0,0,LIFT) | mat("deck", color=(0.79,0.80,0.82), roughness=0.7) | group("Deck")
+Connector_bar = bx(-91.5,-22.5,22.4,25.4,50.3,58.3) | cut(sv(-57,54.3,22.4)) | move(0,0,LIFT) | mat("white", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")

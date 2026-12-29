@@ -1,0 +1,556 @@
+{
+ "parts": {
+  "Base_left": {
+   "size": [
+    203.0,
+    160.0,
+    34.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 173.6,
+   "print": "floor down",
+   "widest_bridge": [
+    3.4,
+    49.2,
+    4.8
+   ]
+  },
+  "Base_right": {
+   "size": [
+    200.0,
+    160.0,
+    34.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 176.8,
+   "print": "floor down",
+   "widest_bridge": [
+    3.4,
+    17.2,
+    4.8
+   ]
+  },
+  "Display_clamp_L": {
+   "size": [
+    62.0,
+    24.0,
+    2.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.0,
+   "print": "flat",
+   "widest_bridge": null
+  },
+  "Display_clamp_R": {
+   "size": [
+    62.0,
+    24.0,
+    2.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.0,
+   "print": "flat",
+   "widest_bridge": null
+  },
+  "Deck_left": {
+   "size": [
+    200.0,
+    160.0,
+    7.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 93.6,
+   "print": "top face down",
+   "widest_bridge": [
+    3.4,
+    14.0,
+    5.0
+   ]
+  },
+  "Deck_right": {
+   "size": [
+    200.0,
+    160.0,
+    7.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 93.0,
+   "print": "top face down",
+   "widest_bridge": [
+    3.4,
+    14.0,
+    5.0
+   ]
+  },
+  "Splice_bar": {
+   "size": [
+    32.0,
+    116.0,
+    8.2
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 25.5,
+   "print": "pins up",
+   "widest_bridge": null
+  },
+  "Strip_tray_tank": {
+   "size": [
+    68.0,
+    25.2,
+    3.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.0,
+   "print": "floor down",
+   "widest_bridge": null
+  },
+  "Strip_tray_city_back": {
+   "size": [
+    85.0,
+    25.2,
+    3.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.5,
+   "print": "floor down",
+   "widest_bridge": null
+  },
+  "Strip_tray_city_front": {
+   "size": [
+    85.0,
+    25.2,
+    3.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 2.5,
+   "print": "floor down",
+   "widest_bridge": null
+  },
+  "Data_hall": {
+   "size": [
+    96.0,
+    84.4,
+    92.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 67.7,
+   "print": "back wall down",
+   "widest_bridge": [
+    2.4,
+    10.8,
+    70.2
+   ]
+  },
+  "Fan_cap_1": {
+   "size": [
+    17.6,
+    17.6,
+    4.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.8,
+   "print": "outer face down",
+   "widest_bridge": [
+    12.0,
+    12.0,
+    1.0
+   ]
+  },
+  "Fan_cap_2": {
+   "size": [
+    17.6,
+    17.6,
+    4.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.8,
+   "print": "outer face down",
+   "widest_bridge": [
+    12.0,
+    12.0,
+    1.0
+   ]
+  },
+  "Fan_cap_3": {
+   "size": [
+    17.6,
+    17.6,
+    4.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.8,
+   "print": "outer face down",
+   "widest_bridge": [
+    12.0,
+    12.0,
+    1.0
+   ]
+  },
+  "Tank_foot": {
+   "size": [
+    68.0,
+    42.0,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 8.2,
+   "print": "recess up",
+   "widest_bridge": null
+  },
+  "Tank_lid": {
+   "size": [
+    68.0,
+    42.0,
+    4.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 6.4,
+   "print": "top face down",
+   "widest_bridge": null
+  },
+  "Blade_rack": {
+   "size": [
+    51.0,
+    16.0,
+    28.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 16.2,
+   "print": "rails down",
+   "widest_bridge": [
+    0.8,
+    5.2,
+    22.1
+   ]
+  },
+  "Tube_post": {
+   "size": [
+    67.0,
+    40.0,
+    16.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 12.3,
+   "print": "on its left face",
+   "widest_bridge": [
+    1.2,
+    5.5,
+    11.6
+   ]
+  },
+  "Collar_red_L": {
+   "size": [
+    21.2,
+    21.1,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.7,
+   "print": "on its end",
+   "widest_bridge": null
+  },
+  "Collar_red_R": {
+   "size": [
+    21.2,
+    21.1,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.7,
+   "print": "on its end",
+   "widest_bridge": null
+  },
+  "Collar_blue_L": {
+   "size": [
+    21.2,
+    21.1,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.7,
+   "print": "on its end",
+   "widest_bridge": null
+  },
+  "Collar_blue_R": {
+   "size": [
+    21.2,
+    21.1,
+    5.0
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 0.7,
+   "print": "on its end",
+   "widest_bridge": null
+  },
+  "Strip_carrier_red": {
+   "size": [
+    201.6,
+    15.5,
+    6.8
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 8.4,
+   "print": "flat face down",
+   "widest_bridge": null
+  },
+  "Strip_carrier_blue": {
+   "size": [
+    201.6,
+    15.5,
+    6.8
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 8.4,
+   "print": "flat face down",
+   "widest_bridge": null
+  },
+  "Plant_room": {
+   "size": [
+    32.0,
+    56.0,
+    74.4
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 30.5,
+   "print": "open side down",
+   "widest_bridge": [
+    27.2,
+    51.2,
+    72.0
+   ]
+  },
+  "Exchanger_core": {
+   "size": [
+    26.8,
+    50.9,
+    4.7
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 4.6,
+   "print": "back plate down",
+   "widest_bridge": null
+  },
+  "Street_pipe_amber": {
+   "size": [
+    82.6,
+    49.6,
+    3.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 1.3,
+   "print": "flat",
+   "widest_bridge": [
+    2.6,
+    3.0,
+    2.0
+   ]
+  },
+  "Street_pipe_blue": {
+   "size": [
+    82.6,
+    49.6,
+    3.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 1.3,
+   "print": "flat",
+   "widest_bridge": [
+    2.6,
+    3.0,
+    2.0
+   ]
+  },
+  "Building_1": {
+   "size": [
+    24.0,
+    24.0,
+    79.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 8.6,
+   "print": "open side down",
+   "widest_bridge": [
+    20.8,
+    20.8,
+    74.0
+   ]
+  },
+  "Building_2": {
+   "size": [
+    24.0,
+    24.0,
+    103.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 11.1,
+   "print": "open side down",
+   "widest_bridge": [
+    20.8,
+    20.8,
+    98.0
+   ]
+  },
+  "Building_3": {
+   "size": [
+    24.0,
+    24.0,
+    65.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 7.6,
+   "print": "open side down",
+   "widest_bridge": [
+    20.8,
+    20.8,
+    60.0
+   ]
+  },
+  "Building_4": {
+   "size": [
+    24.0,
+    24.0,
+    35.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 5.1,
+   "print": "open side down",
+   "widest_bridge": [
+    20.8,
+    20.8,
+    34.0
+   ]
+  },
+  "Building_5": {
+   "size": [
+    24.0,
+    24.0,
+    51.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 6.4,
+   "print": "open side down",
+   "widest_bridge": [
+    20.8,
+    20.8,
+    50.0
+   ]
+  },
+  "Building_6": {
+   "size": [
+    24.0,
+    24.0,
+    29.6
+   ],
+   "fits": true,
+   "manifold": true,
+   "step_solids": 1,
+   "volume_cm3": 4.2,
+   "print": "open side down",
+   "widest_bridge": [
+    20.8,
+    20.8,
+    28.0
+   ]
+  }
+ },
+ "overlaps": [
+  {
+   "a": "Collar_blue_L",
+   "b": "Tube_blue",
+   "mm3": 22.464,
+   "intended": true
+  },
+  {
+   "a": "Collar_blue_R",
+   "b": "Tube_blue",
+   "mm3": 22.464,
+   "intended": true
+  },
+  {
+   "a": "Collar_red_L",
+   "b": "Tube_red",
+   "mm3": 22.464,
+   "intended": true
+  },
+  {
+   "a": "Collar_red_R",
+   "b": "Tube_red",
+   "mm3": 22.464,
+   "intended": true
+  }
+ ],
+ "solids": 285,
+ "not_watertight": [],
+ "lift_mm": {
+  "red": 80,
+  "blue": 81,
+  "tank": 91,
+  "city": 111
+ }
+}

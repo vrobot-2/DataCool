@@ -1,4 +1,4 @@
-# ---- Scene: tank, tube holders and cooler, one piece. Prints upright, no supports ----
+# ---- Tank and Cooler, two prints, each with its own foot and tube holders. Both print upright, no supports ----
 # own axes: h 0 = deck top, z = 0 near the light wall
 BLADE = [-103,-73,-43,-13]   # blade centres
 COL = [-88,-58,-28]          # light columns
@@ -6,23 +6,39 @@ HOT = 53                     # tube heights
 COLD = 25
 TZ = -27                     # tube axis
 # foot: solid block, plugs 5 deep into the deck. Channels over the deck bars
-_s = foot(-112,-4,-23,22) | add([foot(64,112,-23,22), yz(footp(-8,12),-9,69)]) | cut([bx(x-2.5,x+2.5,-JD-1,0.05,z0-1,z1+1) for (x,z0,z1) in BARS]) | move(0,SZ,0)
+_s = foot(-112,-4,-23,22) | add(foot(64,112,-23,22)) | cut([bx(x-2.5,x+2.5,-JD-1,0.05,z0-1,z1+1) for (x,z0,z1) in BARS]) | move(0,SZ,0)
 # ---- tank ----
 _s = _s | add([bx(-112,-110,0,78,-36,9), bx(-6,-4,0,78,-36,9), bx(-112,-4,75.5,78,-36,9)])
 _s = _s | add([bx(-111,-5,1,76,-8.9,-8), bx(-111,-5,1,4.5,7,9)])                       # light wall 0.9 thick, front lip
 # thin spots: 12 round pockets in the back of the light wall, one per LED. The front stays smooth
 _s = _s | cut([cz(x,13.033+16.6667*i,SPOT_R/cos(3.14159265/64),-9.5,-8-SPOT_WALL,64) for x in COL for i in range(4)])
 # blades. Solid block below, thin fin above on the two middle ones. The fins go through to the back and carry the roof
-def blade(x) = yz([(8.5,1),(-6,1),(-6,45.6),(-6,49.6),(-4.9,49.6),(-4.7,47.6),(-1.5,47.6),(-0.3,48.6),(8.5,48.6)],x-7,x+7)
+def blade(x) = bx(x-7,x+7,1,46,-8.5,6)
 _s = _s | add([blade(x) for x in BLADE])
+# server fronts: 4 units per blade, 10.2 high. Seams, vents on the right, and on the left a shallow bed for the sticker strip (6 x 40.4)
+_s = _s | cut([bx(x-7.1,x+7.1,5.2+10.2*i-0.45,5.2+10.2*i+0.45,5.3,7) for x in BLADE for i in range(1,4)] + [bx(x+0.6,x+6,5.2+10.2*i+k,6.1+10.2*i+k,5.2,7) for x in BLADE for i in range(4) for k in [1.7,3.7,5.7,7.7]] + [bx(x-6.6,x-0.2,5.2,45.9,5.8,7) for x in BLADE])
+# the two middle fins carry the roof
 _s = _s | add([yz([(8.5,40),(-0.3,40),(-0.3,69),(-7,75.7),(-7,76),(8.5,76)],x-1,x+1) | add(bx(x-1,x+1,1,76,-36,-8.5)) for x in [-73,-43]])
-# raised chips, 10 x 10, lower edge at 45 degrees. Paint the faces red
-def chip(x,h) = yz([(-5.5,h-6.7),(-7.4,h-5),(-7.4,h+5),(-5.5,h+5)],x-5,x+5)
-_s = _s | add([chip(x,h) for x in BLADE for h in [17,35]])
-_s = _s | cut([bx(x-5,x+5,h,h+0.9,5.3,7) for x in BLADE for h in [7,25.6,42.6]])
-# strip channels behind the light wall: the left edge goes behind the lip, tape holds the right edge
+# coil grips: one plate on each server, the middle two in line with the fins behind them. RUNS = wire centres (z, h)
+# The wire goes straight in from the front over a small lip. A slanted tongue above it lifts, then snaps down and holds it. All undersides
+# rise at 45 degrees or more, except 0.8 at the tip of the tongue. a = to the front and b = up, from the wire centre
+RUNS = [(2.6,49.15),(2.6,56.95),(2.6,64.75)]
+GRIPS = [-99.5,-73,-43,-16.5]
+def ab(z,h,l,x0,x1) = yz([(-(z+a),h+b) for (a,b) in l],x0,x1)
+LIP = COIL_POP-1.11
+def gslot(z,h,x) = ab(z,h,[(-1.55,-1.55),(1.35,-1.55),(1.35,LIP),(1.9,LIP),(2.9,LIP-1),(2.9,7),(-3.6,0.5),(-3.6,-2.05),(-1.55,0)],x-GRIP_W/2-0.1,x+GRIP_W/2+0.1)
+def tongue(z,h,x) = ab(z,h,[(-4,-1.81),(-0.51,1.68),(0.3,1.68),(1,2.9),(1,4.46),(-4,-0.54)],x-GRIP_W/2,x+GRIP_W/2)
+_s = _s | add([bx(x-GRIP_W/2,x+GRIP_W/2,45.5,70.2,-8.5,5.2) for x in GRIPS]) | cut([gslot(z,h,x) for x in GRIPS for (z,h) in RUNS])
+# dimples on both sides of each plate, behind the wires, for the bumps of the grip covers
+GC_H = [(51,55.1),(58.8,62.9),(66.6,70.6)]   # the arms of a cover pass above each wire
+_s = _s | cut([extrude2d([(x+s*(GRIP_W/2+0.1),3.6),(x+s*(GRIP_W/2+0.1),1.6),(x+s*(GRIP_W/2-0.45),2.3),(x+s*(GRIP_W/2-0.45),2.9)],h0-0.2,h1+0.2) for x in GRIPS for s in [-1,1] for (h0,h1) in GC_H])
+_lips = add([tongue(z,h,x) for x in GRIPS for (z,h) in RUNS]) | move(0,-SZ,BH)
+# strip channels behind the light wall: the left edge goes behind the lip, the right edge clicks behind three small nubs. No tape
 def chan(x) = add([bx(x-7.3,x-5.7,1,72,-13,-8.5), bx(x+5.7,x+7.3,1,72,-13,-8.5), bx(x-7,x-4.6,1,72,-13,-11.4)])
 _s = _s | add([chan(x) for x in COL])
+# a nub holds the strip from behind and from the right, between two LEDs. The strip bends a little to get past
+def nub(x,h) = add([xzp([(x+5.8,h-1.05),(x+5-STRIP_NUB,h),(x+5.8,h+1.05)],-12.9,-11.25) | intersect(extrude2d([(x+5.9,11.25),(x+4.5,11.25),(x+4.5,11.5),(x+5.9,12.9)],h-2,h+2)), xzp([(x+5.8,h-1.7),(x+5.15,h-1.05),(x+5.15,h+1.05),(x+5.8,h+1.7)],-11.3,-8.5)])
+_nubs = add([nub(x,4.7+16.6667*i) for x in COL for i in [1,2,3]]) | move(0,-SZ,BH)
 # notches for the link wires, open to the back so the soldered chain drops in. Tops rise at 45 degrees
 def notch(x,h) = yz([(13.8,h),(37,h),(37,h+31.2),(13.8,h+8)],x-2,x+2)
 _s = _s | cut([notch(-73,42), notch(-43,2)])
@@ -31,16 +47,36 @@ _c = bx(64,112,0,78,-36,9) | cut(bx(66.4,108.8,2,75.5,-37,5.8)) | add(bx(87,89,1
 _c = _c | cut([bx(67+4*i,69+4*i,4,73,7.4,10) for i in range(11)]) | cut([bx(110.4,113,4,73,-33+4*i,-31+4*i) for i in range(10)])
 _c = _c | cut([bx(a,b,75,79,-29+5*i,-26.4+5*i) for i in range(7) for (a,b) in [(68.4,85),(91,107.6)]])
 _s = _s | add(_c) | cut([bx(x-2.5,x+2.5,-1,0.3,z0+2-SZ,z1-2-SZ) for (x,z0,z1) in BARS])
-# ---- tube holders: slots open to the back, rising 45 degrees, so gravity keeps the tubes in. Ribs stop the tubes at both ends ----
+# ---- tube holders: slots open to the back, rising 45 degrees, a spring arm over each tube end keeps it in. Ribs stop the tubes at both ends ----
 def slot(h,x0,x1) = cx(h,TZ,(8+C_TUBE)/cos(3.14159265/64),x0,x1,64) | add(yz([(-TZ-(8+C_TUBE)*0.70711,h+(8+C_TUBE)*0.70711),(-TZ+(8+C_TUBE)*0.70711,h-(8+C_TUBE)*0.70711),(-TZ+30+(8+C_TUBE)*0.70711,h+30-(8+C_TUBE)*0.70711),(-TZ+30-(8+C_TUBE)*0.70711,h+30+(8+C_TUBE)*0.70711)],x0,x1))
 _s = _s | cut([slot(h,a,b) for h in [HOT,COLD] for (a,b) in [(-6.5,-3.5),(63.5,66.41)]])
+# spring arms: a slit round the front and top of each seat frees an arm, a bump near its tip reaches behind the tube.
+# Drawn along a (the way out, 45 degrees up to the back) and q (across, up to the front) from the tube centre
+def aq(h,l) = [(-TZ+(a-q)*0.70711,h+(a+q)*0.70711) for (a,q) in l]
+TI = 8+C_TUBE
+AO = TI+TUBE_ARM
+SO = AO+1.5
+def slit(h,x0,x1) = yz(aq(h,[(-SO*cos(t*0.1309),SO*sin(t*0.1309)) for t in range(13)] + [(8.5,SO),(8.5,8),(7,8),(7,AO)] + [(-AO*sin(t*0.1309),AO*cos(t*0.1309)) for t in range(13)]),x0,x1) | add(cx(h-(SO+AO)*0.35355,TZ+(SO+AO)*0.35355,0.9,x0,x1,24))
+# a thin tab joins each arm's tip to the wedge above it, so the wedge does not start in mid-air when printed. Cut through it before use
+def tab(h,x) = yz(aq(h,[(6.9,TI),(8.6,TI),(8.6,TI+0.5),(6.9,TI+0.5)]),x-0.4,x+0.4)
+BQ = (7.75-TUBE_GRIP-0.342*3.7)/0.9397
+def bump(h,x0,x1) = yz(aq(h,[(-0.9,TI+0.4),(-0.7,TI),(3.7,BQ),(4.2,BQ),(6.6,TI),(6.6,TI+0.4)]),x0,x1)
+_s = _s | cut([slit(h,a,b) for h in [HOT,COLD] for (a,b) in [(-6.5,-3.5),(63.5,66.41)]])
+_s = _s | add([tab(h,x) for h in [HOT,COLD] for x in [-5,65.2]])
 _s = _s | add([bx(-12,-10,1,76,-20.6,-8.5), bx(70,72,1,76,-20.6,6.2)])
 _s = _s | cut(bx(-94,-82,-JD-1,3,-23,-16))
+# holes for the pins of the joint covers
+_s = _s | cut([hx(h,z,JC_PIN,a,b,32) for (z,h) in JC_PINS if h < 65 or z > -20 for (a,b) in [(-6.5,-3.5),(63.5,66.41)]])
 # crush ribs on the foot: front and back of tank and cooler, both ends of the tank
 RR = 0.8
 def rib(x,z) = cv(x,z,RR,0.9-JD,-JF,24) | add(cone(RR-0.45,RR,0.45,segs=24,at=(x,-z,0.9-JD-0.225)))
 RO = JOINT_GAP+JOINT_BITE-RR
+# crush ribs: x and side
 RIBS = [(x,s) for x in [-100,-56,-16,72,104] for s in [-1,1]]
 _core = _s | move(0,-SZ,BH)
-_r = add([rib(x,20.8+RO) for (x,s) in RIBS if s > 0] + [rib(x,-21.8-RO) for (x,s) in RIBS if s < 0] + [rib(-110.8-RO,z) for z in [-14,14]] + [rib(-5.2+RO,z) for z in [-17,15]]) | move(0,0,BH)
-Scene = _core | add(_r) | mat("white", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")
+_bumps = add([bump(h,a,b) for h in [HOT,COLD] for (a,b) in [(-6,-4),(64,66.4)]]) | move(0,-SZ,BH)
+_r = add([rib(x,20.8+RO) for (x,s) in RIBS if s > 0] + [rib(x,-21.8-RO) for (x,s) in RIBS if s < 0] + [rib(-110.8-RO,z) for z in [-14,14]] + [rib(-5.2+RO,z) for z in [-17,15]] + [rib(65.2-RO,z) for z in [-14,14]] + [rib(110.8+RO,z) for z in [-14,14]]) | move(0,0,BH)
+# grey PLA. The material is still called "white" because the site looks it up by that name
+_all = _core | add(_r) | add(_bumps) | add(_lips) | add(_nubs)
+Tank = _all | intersect(soft(-112,-4,20,BH+78,-36+SZ,9+SZ,EDGE)) | mat("white", color=(0.52,0.54,0.56), roughness=0.7) | group("Deck")
+Cooler = _all | intersect(soft(64,112,20,BH+78,-36+SZ,9+SZ,EDGE)) | mat("white", color=(0.52,0.54,0.56), roughness=0.7) | group("Deck")

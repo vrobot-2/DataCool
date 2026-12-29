@@ -1,0 +1,65 @@
+# DataCool tabletop model. Shared helpers. Millimetres.
+# Helper arguments use the axes of model.js: x right, h up, z to the front.
+# Sculta itself is Z up, so x -> X, h -> Z, z -> -Y.
+units("mm")
+def min2(a,b) = a if a < b else b
+def max2(a,b) = a if a > b else b
+def bx(x0,x1,h0,h1,z0,z1) = box(x1-x0, z1-z0, h1-h0, at=((x0+x1)/2, -(z0+z1)/2, (h0+h1)/2))
+def cv(x,z,r,h0,h1,s=48) = cyl(r, h1-h0, segs=s, at=(x, -z, (h0+h1)/2))
+def cx(h,z,r,x0,x1,s=48) = cyl(r, x1-x0, segs=s, axis="x", at=((x0+x1)/2, -z, h))
+def cz(x,h,r,z0,z1,s=48) = cyl(r, z1-z0, segs=s, axis="y", at=(x, -(z0+z1)/2, h))
+# holes: the polygon is enlarged so its flats sit on the wanted radius
+def hv(x,z,r,h0,h1,s=48) = cv(x,z,r/cos(3.14159265/s),h0,h1,s)
+def hx(h,z,r,x0,x1,s=48) = cx(h,z,r/cos(3.14159265/s),x0,x1,s)
+def hz(x,h,r,z0,z1,s=48) = cz(x,h,r/cos(3.14159265/s),z0,z1,s)
+# cable-tie anchors: block with a tunnel. ax = wires run along x, az = along z. Floor and under-deck kinds
+def ax(x,z,w) = bx(x-4,x+4,2.5,7,z-w/2,z+w/2) | cut(bx(x-1.7,x+1.7,3,5,z-w/2-1,z+w/2+1))
+def az(x,z,w) = bx(x-w/2,x+w/2,2.5,7,z-4,z+4) | cut(bx(x-w/2-1,x+w/2+1,3,5,z-1.7,z+1.7))
+def ux(x,z,w) = bx(x-4,x+4,29.6,34.5,z-w/2,z+w/2) | cut(bx(x-1.7,x+1.7,32,34,z-w/2-1,z+w/2+1))
+def uz(x,z,w) = bx(x-w/2,x+w/2,29.6,34.5,z-4,z+4) | cut(bx(x-w/2-1,x+w/2+1,32,34,z-1.7,z+1.7))
+# cradle for the base half of the 2-way JST SM pair: pad, side cheeks, tie tunnel
+def cradle(x0,x1,z) = bx(x0,x1,2.5,10,z-5.4,z+5.4) | cut(bx(x0-1,x1+1,6.5,11,z-3.1,z+3.1)) | cut(bx((x0+x1)/2-1.7,(x0+x1)/2+1.7,3,4.8,z-7,z+7))
+HOT = 91
+COLD = 63
+TZ = 12
+DX = 138
+DH = 22
+
+# ==== LIFT: everything on the deck is drawn with the deck underside at 34 and raised by this ====
+LIFT = 10
+# ==== FIT: change these for your printer (gap per side, mm) ====
+C_KEY = 0.2     # snap key in its hole
+C_DOVE = 0.2    # dovetails and the splice bar
+C_SLOT = 0.2    # latch foot in its floor slot
+C_LIP = 0.25    # deck lip inside the base wall
+# ==== SNAP KEY: flat clip, printed lying down, replaces every M2 screw ====
+# stem +-1.9, 2.4 thick, two arms 1.2 thick, hook at 6.1, hook deflection K_D
+K_D = 0.45
+K_T = 1.9 + C_KEY
+K_B = K_T + K_D
+def keyshape(s) = [(-3.4,-1.4),(3.4,-1.4),(3.4,0),(2.3,0),(1.9,0.4),(1.9-s,6.1),(K_B-s,6.1),(K_B-s,6.8),(1.75-s,8.1),(0.7-s,8.1),(0.7,0.7),(0.45,0.2),(-0.45,0.2),(-0.7,0.7),(-0.7+s,8.1),(-1.75+s,8.1),(-K_B+s,6.8),(-K_B+s,6.1),(-1.9+s,6.1),(-1.9,0.4),(-2.3,0),(-3.4,0)]
+# v: pushed up, wide in x. w: pushed up, wide in z. f: pushed to the front, wide in height. r: pushed right, wide in z
+def keyv(x,z,h,s=0) = extrude2d(keyshape(s),-1.2,1.2,plane="xz") | move(x,-z,h)
+def keyw(x,z,h,s=0) = extrude2d(keyshape(s),-1.2,1.2,plane="xz") | rot(0,0,90) | move(x,-z,h)
+def keyf(x,h,z,s=0) = extrude2d(keyshape(s),-1.2,1.2,plane="xz") | rot(0,0,90) | rot(90,0,0) | move(x,-z,h)
+def keyr(h,z,x,s=0) = extrude2d(keyshape(s),-1.2,1.2,plane="xz") | rot(0,90,0) | rot(90,0,0) | move(x,-z,h)
+# matching holes: relief at the mouth, throat to 6.0, room for the hooks to 8.4
+def sock(c) = add([box(2*(1.9+c),2.4+2*c,8.4,at=(0,0,2.2)), box(4.8+2*c,2.4+2*c,2.5,at=(0,0,-0.75)), box(2*(1.9+c+K_D+0.25),2.4+2*c,2.4,at=(0,0,7.2))])
+def sv(x,z,h) = sock(C_KEY) | move(x,-z,h)
+def sw(x,z,h) = sock(C_KEY) | rot(0,0,90) | move(x,-z,h)
+def sf(x,h,z) = sock(C_KEY) | rot(0,0,90) | rot(90,0,0) | move(x,-z,h)
+def sr(h,z,x) = sock(C_KEY) | rot(0,90,0) | rot(90,0,0) | move(x,-z,h)
+# ==== DECK LATCH: flat clip in the plane across the wall, 8 wide in x. s = +1 front, -1 back. d = tip push, f = foot prong push, both only for the checks ====
+def yz(p,x,w=8) = extrude2d(p, x-w/2, x+w/2, plane="yz")
+def platch(x,s,d=0,f=0) = add([yz([(-s*63,0.1),(-s*79,0.1),(-s*79,1.1),(-s*63,1.1)],x), yz([(-s*66.4,8.6),(-s*66.4,34),(-s*68.4,34),(-s*68.8,13),(-s*71.3,10.8),(-s*(71.3-d),41),(-s*(73.4-d),41),(-s*(73.9-d),39.4),(-s*(75.2-d),36.4),(-s*(75.2-d),35.2),(-s*(73.9-d*0.85),35.2),(-s*(73.9-d*0.6),28),(-s*(76.6-d*0.6),28),(-s*(76.6-d*0.5),20),(-s*(73.9-d*0.5),20),(-s*73.9,10),(-s*76.6,7),(-s*76.6,0.6),(-s*70,0.6),(-s*70,8),(-s*69.4,8.6),(-s*67.8,8.6),(-s*67.6,8.2),(-s*(67.6+f),3.2),(-s*(65.85+f),3.2),(-s*(65.85+f),4),(-s*(66.4+f*0.7),5.6)],x)])
+# floor slot + recess under the floor, and the press window in the wall
+def lslot(x,s) = add([bx(x-4-C_SLOT,x+4+C_SLOT,-1,4,min2(s*66.2,s*76.9),max2(s*66.2,s*76.9)), bx(x-4-C_SLOT,x+4+C_SLOT,-1,1.2,min2(s*62.8,s*79.2),max2(s*62.8,s*79.2)), bx(x-7,x+7,19,29,min2(s*76,s*81),max2(s*76,s*81))])
+# ==== UNO LATCH: arm hangs from a post, hook over the board edge at x = -121.72 ====
+def xz(p,z,w=8) = extrude2d(p, -z-w/2, -z+w/2, plane="xz")
+def ulatch(z,d=0,f=0) = add([xz([(-125.4,0.1),(-107.8,0.1),(-107.8,1.1),(-125.4,1.1)],z), xz([(-118,0.6),(-113.8,0.6),(-113.8,9.2),(-113.2,9.8),(-112.2,9.8),(-111.6,9.2),(-111.6-f,3.2),(-109.85-f,3.2),(-109.85-f,4),(-110.4-f*0.7,5.6),(-110.4,11.4),(-113.8,11.4),(-113.8,24.5),(-120.4,24.5),(-121.4,23.5),(-121.4+d*0.8,10.8),(-122.7+d,8.9),(-122.7+d,8.25),(-119.8+d,8.25),(-119.8,21),(-118.8,22),(-118,21)],z)])
+def uslot(z) = add([bx(-122.9,-110.2,-1,4,z-4-C_SLOT,z+4+C_SLOT), bx(-125.6,-107.6,-1,1.2,z-4-C_SLOT,z+4+C_SLOT)])
+# deck lip and strike plate (drawn in deck heights), dovetail for the base joint: neck 5, head 9, 7 deep, centred on z
+def strike(x,s) = bx(x-7.5,x+7.5,20,34.5,min2(s*74.2,s*76.6),max2(s*74.2,s*76.6)) | cut(bx(x-4.5,x+4.5,25,30,min2(s*73,s*78),max2(s*73,s*78)))
+def dove(z,g,h0,h1) = extrude2d([(-1,-z-2.5-g),(-1,-z+2.5+g),(0,-z+2.5+g),(7+g,-z+4.5+g*1.2),(7+g,-z-4.5-g*1.2),(0,-z-2.5-g)], h0, h1)
+# Uno mounting holes (Arduino datasheet, 3.2 mm): 15.24/2.54, 13.97/50.8, 66.04/17.78, 66.04/45.72
+UNO_HOLES = [(-190.3+15.24,-44+2.54),(-190.3+13.97,-44+50.8),(-190.3+66.04,-44+17.78),(-190.3+66.04,-44+45.72)]

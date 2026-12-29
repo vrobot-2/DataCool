@@ -1,4 +1,4 @@
-// Compiles poc/arduino/datacool for the Uno and saves it where the 3D page's simulated Arduino loads it.
+// Compiles poc/arduino/datacool for the classic Uno (R3), whose chip can be simulated in a browser, and saves it where the 3D page's simulated Arduino loads it.
 // Run from the repo root after changing the sketch: node poc/firmware.mjs   (needs PlatformIO's Uno tools)
 import { execFile, execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -20,5 +20,6 @@ try {
   execFileSync(bin('gcc'), ['-mmcu=atmega328p', '-Os', '-Wl,--gc-sections', ...objs, '-lm', '-o', elf]);
   execFileSync(bin('objcopy'), ['-O', 'ihex', '-R', '.eeprom', elf, hex]);
   console.log(execFileSync(bin('size'), [elf], { encoding: 'utf8' }));
-  writeFileSync(here('../app2d/src/mockup/firmware.js'), `// Made by poc/firmware.mjs from poc/arduino/datacool/datacool.ino. Do not edit.\nexport default \`${readFileSync(hex, 'utf8').replace(/\r/g, '')}\`;\n`);
+  const at = parseInt(execFileSync(bin('nm'), [elf], { encoding: 'utf8' }).match(/^(\w+) \w dots$/m)[1], 16) - 0x800000; // where the matrix picture sits in memory
+  writeFileSync(here('../app2d/src/mockup/firmware.js'), `// Made by poc/firmware.mjs from poc/arduino/datacool/datacool.ino. Do not edit.\nexport const DOTS_AT = ${at};\nexport default \`${readFileSync(hex, 'utf8').replace(/\r/g, '')}\`;\n`);
 } finally { rmSync(out, { recursive: true, force: true }); }

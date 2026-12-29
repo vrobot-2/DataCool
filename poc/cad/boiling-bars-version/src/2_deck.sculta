@@ -1,0 +1,38 @@
+# ---- deck halves and splice bar. Heights here are before LIFT ----
+# ==== DECK PATTERN: change these when the scenery changes. (x, z) ====
+KEYS_WIDE_X_L = [(-173,-11),(-142.5,-11),(-81.5,-11),(-51,-11)]     # snap key holes, wide in x: tank blade rack 4
+KEYS_WIDE_Z_R = [(99.2,-20),(99.2,10),(180.8,-20),(180.8,10)]       # wide in z: cooler 4
+WIRE_HOLES_L = [(-71.5,-61,-28,-21.5)]                              # x from, x to, z from, z to: tank lights
+WIRE_HOLES_R = [(103.2,112.5,-27.2,-14.6)]                          # tube lights, up inside the cooler
+def lip(x0,x1,z0,z1) = bx(x0,x1,30,34.5,z0,z1)
+def rib(p) = extrude2d(p, -62, 66, plane="xz")
+LO = 77 - C_LIP
+_dl = bx(-200,0,34,37,-80,80)
+_dl = _dl | add([uz(-66.25,-11,12), ux(-58,-30,8)])
+_dl = _dl | add([lip(-104,-100,LO-2,LO), lip(-80,-24,LO-2,LO), lip(-175,-105,-LO,2-LO), lip(-80,-24,-LO,2-LO), lip(-197+C_LIP,-195+C_LIP,-60,60)])
+_dl = _dl | add([strike(-90,1), strike(-90,-1)])
+_dl = _dl | add(rib([(-9,28),(0,28),(0,34.5),(-6,34.5),(-6,34)]) | move(0,0,0))
+# pocket for the two lever connectors, post for the bar
+_dl = _dl | add([bx(-61.5,-52.5,25.4,34.5,51.3,57.3), bx(-94,-92.3,30,34.5,46,62), bx(-21.7,-20,30,34.5,46,62), bx(-82,-24,30,34.5,63.8,65.4), bx(-92,-22,32.6,34.5,43.1,44.8)])
+_dl = _dl | cut(sv(-57,54.3,22.4))
+_dl = _dl | cut([bx(a,b,33,38,c,d) for (a,b,c,d) in WIRE_HOLES_L])
+_dl = _dl | cut([hv(-191.5,71.5,1.7,33,38), hv(-191.5,-71.5,1.7,33,38)])
+_dl = _dl | cut([sv(x,z,34) for (x,z) in KEYS_WIDE_X_L])
+_dl = _dl | cut(sw(-4,40,25))
+Deck_left = _dl | move(0,0,LIFT) | mat("deck", color=(0.79,0.80,0.82), roughness=0.7) | group("Deck")
+
+_dr = bx(0,200,34,37,-80,80)
+_dr = _dr | add([ux(89,-21,15)])
+_dr = _dr | add([lip(24,80,LO-2,LO), lip(100,104,LO-2,LO), lip(24,80,-LO,2-LO), lip(100,175,-LO,2-LO), lip(195-C_LIP,197-C_LIP,-60,60)])
+_dr = _dr | add([strike(90,1), strike(90,-1)])
+_dr = _dr | add(rib([(0,28),(9,28),(6,34),(6,34.5),(0,34.5)]))
+_dr = _dr | cut([bx(a,b,33,38,c,d) for (a,b,c,d) in WIRE_HOLES_R])
+_dr = _dr | cut([hv(191.5,71.5,1.7,33,38), hv(191.5,-71.5,1.7,33,38)])
+_dr = _dr | cut([sw(x,z,34) for (x,z) in KEYS_WIDE_Z_R])
+_dr = _dr | cut(sw(4,40,25))
+Deck_right = _dr | move(0,0,LIFT) | mat("deck", color=(0.79,0.80,0.82), roughness=0.7) | group("Deck")
+
+# slides on from the front over the two dovetail ribs. Closed front end is the stop, two snap keys lock it
+_g = C_DOVE
+Splice_bar = bx(-15,15,25,33.8,-65,66) | cut(extrude2d([(-9-_g*1.6,28-_g),(9+_g*1.6,28-_g),(6+_g*1.1,34),(-6-_g*1.1,34)], -62-_g, 70, plane="xz")) | cut([sw(-4,40,25), sw(4,40,25)]) | move(0,0,LIFT) | mat("deck", color=(0.79,0.80,0.82), roughness=0.7) | group("Deck")
+Connector_bar_1 = bx(-91.5,-22.5,22.4,25.4,50.3,58.3) | cut(sv(-57,54.3,22.4)) | move(0,0,LIFT) | mat("white", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")

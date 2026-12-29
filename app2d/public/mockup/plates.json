@@ -1,0 +1,152 @@
+[
+ {
+  "name": "White 1: base and bottom plate",
+  "note": "",
+  "color": "white",
+  "minutes": 302,
+  "grams": 184,
+  "optional": false,
+  "image": "/mockup/plates/plate_1.png",
+  "parts": [
+   {
+    "file": "Base_shell",
+    "x": 128,
+    "y": 71
+   },
+   {
+    "file": "Bottom_plate",
+    "x": 128,
+    "y": 187
+   }
+  ]
+ },
+ {
+  "name": "White 2: stand, sleeves, bending guide",
+  "note": "Skip the sleeves if you print the tubes",
+  "color": "white",
+  "minutes": 167,
+  "grams": 63,
+  "optional": false,
+  "image": "/mockup/plates/plate_2.png",
+  "parts": [
+   {
+    "file": "Stand",
+    "x": 90,
+    "y": 90
+   },
+   {
+    "file": "Tube_sleeve",
+    "x": 172,
+    "y": 80
+   },
+   {
+    "file": "Tube_sleeve",
+    "x": 204,
+    "y": 80
+   },
+   {
+    "file": "Wire_guide",
+    "x": 90,
+    "y": 155
+   }
+  ]
+ },
+ {
+  "name": "Grey 1: tank and cooler",
+  "note": "Print a light test first. Cut the 4 small tabs before you fit the tubes",
+  "color": "grey",
+  "minutes": 446,
+  "grams": 135,
+  "optional": false,
+  "image": "/mockup/plates/plate_3.png",
+  "parts": [
+   {
+    "file": "Tank",
+    "x": 96,
+    "y": 128
+   },
+   {
+    "file": "Cooler",
+    "x": 196,
+    "y": 128
+   }
+  ]
+ },
+ {
+  "name": "Grey 2: panels and covers",
+  "note": "",
+  "color": "grey",
+  "minutes": 87,
+  "grams": 39,
+  "optional": false,
+  "image": "/mockup/plates/plate_4.png",
+  "parts": [
+   {
+    "file": "Panel_tank",
+    "x": 78,
+    "y": 165
+   },
+   {
+    "file": "Panel_cooler",
+    "x": 172,
+    "y": 165
+   },
+   {
+    "file": "Joint_cover",
+    "x": 50,
+    "y": 95
+   },
+   {
+    "file": "Joint_cover",
+    "x": 130,
+    "y": 95
+   },
+   {
+    "file": "Grip_cover",
+    "x": 182,
+    "y": 95
+   },
+   {
+    "file": "Grip_cover",
+    "x": 198,
+    "y": 95
+   },
+   {
+    "file": "Grip_cover",
+    "x": 214,
+    "y": 95
+   },
+   {
+    "file": "Grip_cover",
+    "x": 230,
+    "y": 95
+   }
+  ]
+ },
+ {
+  "name": "Optional: printed tubes and dial nut",
+  "note": "Tubes: only instead of clear tubes and sleeves. Nut: only if the dial came without one",
+  "color": "white",
+  "minutes": 64,
+  "grams": 12,
+  "optional": true,
+  "image": "/mockup/plates/plate_5.png",
+  "parts": [
+   {
+    "file": "Light_tube",
+    "x": 110,
+    "y": 128
+   },
+   {
+    "file": "Light_tube",
+    "x": 146,
+    "y": 128
+   },
+   {
+    "file": "Dial_nut_print",
+    "x": 128,
+    "y": 90
+   }
+  ]
+ }
+]

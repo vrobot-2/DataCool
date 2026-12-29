@@ -1,0 +1,57 @@
+# ---- data hall, prints back wall down. Heights in this file are before LIFT ----
+_h = bx(-188,-92,37,121.4,-52,40) | cut(bx(-185.6,-94.4,36,119,-49.6,41)) | cut(bx(-189,-91,119,122,-12,41))
+_h = _h | add([bx(-186,-94,37,44,-50,-44.4), bx(-99.7,-94,37,44,-50,40)])
+_h = _h | add(extrude2d([(-186,-21.5),(-186,-40),(-180.3,-40),(-180.3,-27)], 37, 44))
+_h = _h | cut([hx(HOT,TZ,8.2,-95,-91,96), hx(COLD,TZ,8.2,-95,-91,96)])
+# three fans, cut 1 mm into the roof (they were loose caps)
+def fan(x) = cv(x,-32,8.4,120.4,122,64) | cut(cv(x,-32,2.6,120,123,32)) | cut([bx(x-9,x+9,120,123,-32.9,-31.1), bx(x-0.9,x+0.9,120,123,-41,-23)])
+_h = _h | cut([fan(-164), fan(-140), fan(-116)])
+_h = _h | cut([sv(-170,-47.2,34), sv(-120,-47.2,34), sw(-96.9,30,34), sw(-183.2,34,34)])
+Data_hall = _h | move(0,0,LIFT) | mat("hall", color=(0.89,0.90,0.91), roughness=0.7) | group("Deck")
+
+# ---- tank. The four walls stand in a groove. Blades are part of the foot ----
+def blade(x) = bx(x-4.5,x+4.5,42,70.5,-11.5,4.5) | cut([bx(x-2.6,x+2.6,48.4,53.6,3.7,6), bx(x-2.6,x+2.6,59.4,64.6,3.7,6)])
+_t = bx(-182,-114,37,42.5,-17,25) | cut(bx(-180.2,-115.8,40.5,43,-15.2,23.2))
+_t = _t | add(bx(-177.8,-118.2,37,42.5,-12.8,20.8)) | add([bx(-176.4,-167.6,37,44,-22.6,-16), bx(-128.4,-119.6,37,44,24,30.6)])
+_t = _t | add([blade(-169), blade(-155), blade(-141), blade(-127)]) | add([bx(x-2,x+2,42,45,17.6,19.7) for x in [-172,-148,-124]])
+_t = _t | cut(bx(-176,-120,36,43,4.6,13.3)) | cut([sv(-172,-19.8,34), sv(-124,27.8,34)])
+Tank_foot = _t | move(0,0,LIFT) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Deck")
+Tank_lid = bx(-182,-114,87.5,92.5,-17,25) | cut(bx(-180.2,-115.8,87,90.7,-15.2,23.2) | cut(bx(-177.7,-118.3,86,91,-12.7,20.7))) | cut(bx(-175.7,-120.3,87,90.7,-10.7,18.7)) | cut([hv(-122,10,1.6,87,93,32), hv(-128,10,1.6,87,93,32)]) | move(0,0,LIFT) | mat("dark", color=(0.14,0.15,0.18), roughness=0.7) | group("Deck")
+
+# ---- tube post, collars, strip carriers ----
+Tube_post = bx(-40.3,-34.3,37,104,-3,27) | add(bx(-40.3,-24.3,37,44,-8,32)) | cut([hx(HOT,TZ,8.2,-41,-33,96), hx(COLD,TZ,8.2,-41,-33,96)]) | cut([sw(-29.3,-3,34), sw(-29.3,27,34)]) | move(0,0,LIFT) | mat("hall", color=(0.89,0.90,0.91), roughness=0.7) | group("Deck")
+# split ring: bore 15.8 on a 16.0 tube, so it springs on
+def collar(x0,h) = cx(h,TZ,10.6,x0,x0+5,96) | cut(hx(h,TZ,7.9,x0-1,x0+6,96)) | cut(bx(x0-1,x0+6,h-1.5,h+1.5,TZ-12,TZ-6))
+Collar_red_L = collar(-92,HOT) | move(0,0,LIFT) | mat("red", color=(0.88,0.33,0.25), roughness=0.7) | group("Deck")
+Collar_red_R = collar(64,HOT) | move(0,0,LIFT) | mat("red", color=(0.88,0.33,0.25), roughness=0.7) | group("Deck")
+Collar_blue_L = collar(-92,COLD) | move(0,0,LIFT) | mat("blue", color=(0.36,0.45,0.91), roughness=0.7) | group("Deck")
+Collar_blue_R = collar(64,COLD) | move(0,0,LIFT) | mat("blue", color=(0.36,0.45,0.91), roughness=0.7) | group("Deck")
+def carrier(h) = cx(h,TZ,5.8,-104.2,96,64) | add(cx(h,TZ,7.8,-105.6,-104,64)) | cut(bx(-107,97,h-9,h+9,TZ-1,TZ+9))
+Strip_carrier_red = carrier(HOT) | move(0,0,LIFT) | mat("white", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")
+Strip_carrier_blue = carrier(COLD) | move(0,0,LIFT) | mat("white", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")
+
+# ---- plant room ----
+_p = bx(69,101,37,111.4,-22,34) | cut(bx(71.4,98.6,36,109,-19.6,31.6)) | cut(bx(74,96,45,93,31,35))
+_p = _p | add([bx(x-3.2,x+3.2,37,44,z-4.4,z+4.4) for x in [74.2,95.8] for z in [-15.6,19.6]])
+# grooves for the core: it slides up from below and the deck closes the way out
+_p = _p | add([bx(71,73.2,37,95.4,24.2,26.3), bx(96.8,99,37,95.4,24.2,26.3), bx(71,73.2,95.4,97.6,24.2,32), bx(96.8,99,95.4,97.6,24.2,32)])
+_p = _p | cut([hx(HOT,TZ,8.2,68,72,96), hx(COLD,TZ,8.2,68,72,96)]) | cut([sw(x,z,34) for x in [74.2,95.8] for z in [-15.6,19.6]])
+Plant_room = _p | move(0,0,LIFT) | mat("hall", color=(0.89,0.90,0.91), roughness=0.7) | group("Deck")
+Exchanger_core = bx(71.6,98.4,37.1,95.2,26.6,28.6) | add([bx(74.65+2.7*i,76.55+2.7*i,37.1,92,28.1,31.3) for i in range(8)]) | move(0,0,LIFT) | mat("amber", color=(0.94,0.63,0.25), roughness=0.7) | group("Deck")
+
+# ---- street pipes: flat strips, crossings are half-height ----
+# branch ends reach under the building walls, so the buildings hold them down
+Street_pipe_amber = bx(101.4,184,37,40.6,0.5,3.5) | add([bx(x-5,x-3,37,38.6,-25.5,1) for x in [122,150,178]]) | add([bx(x-5,x-3,37,38.6,3,27.5) for x in [122,150,178]]) | cut([bx(x+2.7,x+5.3,36,39,0,4) for x in [122,150,178]]) | move(0,0,LIFT) | mat("amber", color=(0.94,0.63,0.25), roughness=0.7) | group("Deck")
+Street_pipe_blue = bx(101.4,184,37,40.6,7.5,10.5) | add([bx(x+3,x+5,37,38.6,-25.5,8) for x in [122,150,178]]) | add([bx(x+3,x+5,37,38.6,10,27.5) for x in [122,150,178]]) | cut([bx(x-5.3,x-2.7,36,39,7,11) for x in [122,150,178]]) | move(0,0,LIFT) | mat("blue", color=(0.36,0.45,0.91), roughness=0.7) | group("Deck")
+
+# ---- city: two rows of open-bottom shells, tracing paper goes in from below ----
+def shellb(x,z,t) = bx(x-12,x+12,37,t+1.6,z-12,z+12) | cut(bx(x-10.4,x+10.4,36,t,z-10.4,z+10.4))
+def winx(x,z,n) = [bx(x-13,x+13,44+9.2*j,49.6+9.2*j,z-8.6+6.2*i,z-4+6.2*i) for j in range(n) for i in range(3)]
+def winz(x,z,n) = [bx(x-8.6+6.2*i,x-4+6.2*i,44+9.2*j,49.6+9.2*j,z-13,z+13) for j in range(n) for i in range(3)]
+def bld(x,z,hh,n) = shellb(x,z,37+hh) | cut(winx(x,z,n)) | cut(winz(x,z,n))
+def roofbox(x,z,hh) = bx(x-1,x+7,37+hh+1,37+hh+5.6,z-7,z+1)
+# links between the buildings, corner feet with key holes, notches over the pipe ends (e = +1: street in front)
+def city(z,e) = add([bx(133.5,138.5,37,41,z-8,z+8), bx(161.5,166.5,37,41,z-8,z+8)] + [bx(110.9,119.7,37,43.5,z+s*8.2-2.8,z+s*8.2+2.8) for s in [-1,1]] + [bx(180.3,189.1,37,43.5,z+s*8.2-2.8,z+s*8.2+2.8) for s in [-1,1]])
+def citycut(z,e) = add([sv(x,z+s*8.2,34) for x in [115.3,184.7] for s in [-1,1]] + [bx(x+q-1.3,x+q+1.3,36,38.9,min2(z+e*10.2,z+e*13),max2(z+e*10.2,z+e*13)) for x in [122,150,178] for q in [-4,4]])
+City_row_back = bld(122,-36,74,7) | add([bld(150,-36,98,9), bld(178,-36,60,5), roofbox(122,-36,74), roofbox(150,-36,98), roofbox(178,-36,60), city(-36,1)]) | cut(citycut(-36,1)) | move(0,0,LIFT) | mat("city", color=(0.94,0.91,0.87), roughness=0.7) | group("Deck")
+City_row_front = bld(122,38,34,2) | add([bld(150,38,50,4), bld(178,38,28,2), city(38,-1)]) | cut(citycut(38,-1)) | move(0,0,LIFT) | mat("city", color=(0.94,0.91,0.87), roughness=0.7) | group("Deck")

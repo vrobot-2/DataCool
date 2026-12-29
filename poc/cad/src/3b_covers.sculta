@@ -1,0 +1,31 @@
+# ---- Covers: two back panels and a bottom plate. All print with the outside on the bed, no supports ----
+# back panels, scene axes. Forks pinch the fins (2 thick) that run to the back of the tank and the cooler. b = how far each bump bites
+PB = -36-PAN_T
+def finger(x,s,h0,h1,b) = extrude2d([(x+s*1.15,36.5),(x+s*2.95,36.5),(x+s*2.95,28),(x+s*2.6,27),(x+s*1.7,27),(x+s*1.15,28.2),(x+s*1.15,29.2),(x+s*(1-b),30),(x+s*(1-b),30.4),(x+s*1.15,31.2)],h0,h1)
+def fork(x,h0,h1,b) = add([finger(x,s,h0,h1,b) for s in [-1,1]])
+def panel(x0,x1,grooves,forks,b) = bx(x0,x1,0.3,78,PB,-36) | cut(grooves) | add([fork(x,h0,h1,b) for (x,h0,h1) in forks]) | intersect(soft(x0,x1,0.3,78,PB,10,0.5)) | move(0,-SZ,BH) | mat("white", color=(0.52,0.54,0.56), roughness=0.7) | group("Deck")
+TANK_G = [bx(a,c,h,h+2,PB-1,PB+1.2) for (a,c) in [(-107,-77),(-69,-47),(-39,-9)] for h in [6,10,14,18,22,54,58,62,66,70]]
+COOL_G = [bx(67+4*i,69+4*i,4,73,PB-1,PB+1.2) for i in range(11)]
+def panel_t(b) = panel(-112,-4,TANK_G,[(-73,12,32),(-43,46,66)],b)
+def panel_c(b) = panel(64,112,COOL_G,[(88,8,24),(88,54,70)],b)
+Panel_tank = panel_t(PAN_GRIP)
+Panel_cooler = panel_c(PAN_GRIP)
+# bottom plate, flush inside the base walls. Its arms click into grooves in the walls
+def armp(d) = [(-1.2,2),(-1.2,12.4),(-0.4,12.4),(0,11.8),(0,10.7),(d,10),(0,9.3),(0,2)]
+def plate(d) = bx(-BX+WT+0.3,BX-WT-0.3,0.4,2.4,-BZ+WT+0.3,BZ-WT-0.3) | add([xzp([(s*(BX-WT-0.3+q),h) for (q,h) in armp(d)],a,c) for (s,a,c) in ARMS_X] + [yz([(-s*(BZ-WT-0.3+q),h) for (q,h) in armp(d)],a,c) for (s,a,c) in ARMS_Z]) | cut([bx(-4+6*i,-1.6+6*i,0,3,-40,10) for i in [0,1,2,7,8]] + [bx(-4+6*i,-1.6+6*i,0,3,-40,WIN[2]-3.4) for i in [3,4,5,6]] + [bx(WIN[0],WIN[1],0,3,WIN[2],WIN[3])] + [cv(x,z,FOOT_R,0,0.6,64) for x in [-104,104] for z in [-42,42]] + [bx(-40,-26,0,3,-BZ,-BZ+WT+3)]) | mat("base", color=(0.95,0.95,0.94), roughness=0.7) | group("Base")
+Bottom_plate = plate(0.3+PLATE_SNAP)
+# grip covers, scene axes: a front face and three arms on each side that reach past the wires and click into the grips. Four of the same print
+GX = GRIP_W/2+0.15
+def garm(x,s,h0,h1,b) = extrude2d([(x+s*GX,-5.6),(x+s*(GX+1),-5.6),(x+s*(GX+1),4),(x+s*(GX+0.5),4.5),(x+s*(GX+0.3),4.5),(x+s*GX,4.1),(x+s*GX,3.2),(x+s*(GX-b),2.65),(x+s*(GX-b),2.45),(x+s*GX,1.6)],h0,h1)
+def gcover(x,b) = bx(x-GX-1,x+GX+1,46.2,70.6,5.4,6.4) | add([garm(x,s,h0,h1,b) for s in [-1,1] for (h0,h1) in GC_H]) | intersect(soft(x-GX-1,x+GX+1,46.2,70.6,-20,6.4,0.35)) | move(0,-SZ,BH) | mat("white", color=(0.52,0.54,0.56), roughness=0.7) | group("Deck")
+Grip_cover_1 = gcover(GRIPS[0],0.15+GC_SNAP)
+Grip_cover_2 = gcover(GRIPS[1],0.15+GC_SNAP)
+Grip_cover_3 = gcover(GRIPS[2],0.15+GC_SNAP)
+Grip_cover_4 = gcover(GRIPS[3],0.15+GC_SNAP)
+# joint covers, scene axes: a flat plate with two loose holes for the tubes and short pins that press into the wall. Put on the tubes before they go in,
+# then slid against the wall. A notch in the wall side, at the front, lets a fingernail pull it off. The left one is the right one turned over, so both are the same print
+def jpin(z,h,b) = add([cx(h,z,JC_PIN-0.25,63.9,65.35,32), cone(JC_PIN-0.25,JC_PIN-0.65,0.4,segs=32) | rot(0,90,0) | move(65.55,-z,h)] + [cx(h+(JC_PIN+b-0.5)*sin(t),z+(JC_PIN+b-0.5)*cos(t),0.5,63.9,65.15,16) for t in [0.7854,2.3562,3.927,5.4978]])
+def jcr(b) = soft(60.95,63.95,2.6,75.4,-35.9,-13.6,0.5) | cut([hx(h,TZ,JC_HOLE,60,65,96) for h in [HOT,COLD]] + [bx(62.65,64,33,45,-15.6,-13)]) | add([jpin(z,h,b) for (z,h) in JC_PINS]) | move(0,-SZ,BH)
+def jcl(b) = jcr(b) | move(-62.45,0,-39-BH) | rot(0,180,0) | move(-2.45,0,39+BH)
+Joint_cover_1 = jcl(JC_BITE) | mat("white", color=(0.52,0.54,0.56), roughness=0.7) | group("Deck")
+Joint_cover_2 = jcr(JC_BITE) | mat("white", color=(0.52,0.54,0.56), roughness=0.7) | group("Deck")

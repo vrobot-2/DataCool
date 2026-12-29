@@ -1,0 +1,19 @@
+# ---- Tube sleeve: print two, white, standing on end, no supports. Sits inside a clear tube ----
+# Seen from the end it is a D: a very thin curved front that frosts the light, a flat back that carries the LED strip under two small lips,
+# and two springy arms behind that press the front against the tube
+SA = TZ+6-SLV_R-0.05          # its axis: the front lies against the tube
+def sin_tube(h,r) = cx(h,SA,r,-9,69,128)
+def sleeve(h,b) = sin_tube(h,SLV_R) | cut(cx(h,SA,SLV_R-SLV_W,-10,70,128)) | cut(bx(-10,70,h-7,h+7,SA-7,SA-1.2)) | add([
+    bx(-9,69,h-6,h+6,SA-2.2,SA-1) | intersect(sin_tube(h,SLV_R)),
+    add([bx(-9,69,h+4.55,h+6,SA-0.35,SA+0.1), bx(-9,69,h-6,h-4.55,SA-0.35,SA+0.1)]) | intersect(sin_tube(h,SLV_R-0.1)),
+    sin_tube(h,SLV_R) | cut(cx(h,SA,SLV_R-SLV_ARM,-10,70,128)) | cut(bx(-10,70,h-7,h+7,SA-2,SA+7)) | cut(bx(-10,70,h-2.7,h+2.7,SA-7,SA-2)),
+    cx(h+2.97,SA-4.92,b,-9,69,24), cx(h-2.97,SA-4.92,b,-9,69,24)]) | move(0,-SZ,BH) | mat("frost", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")
+Sleeve_red = sleeve(HOT,0.5)
+Sleeve_blue = sleeve(COLD,0.5)
+
+# ---- Printed tube, the other choice: replaces the clear tube and its sleeve. Print two, white, standing on end, no supports. Made by light_tube.py ----
+# Same outside as the clear tube, so it fits the same holders. Full wall at the back and at both ends, where the holders grip; very thin front in between
+def lfront(h) = add([cx(h,TZ,LT_R-1.2,-10,70,128)] + [cx(h,TZ,LT_R-1.2+(1.2-LT_W)*k/6,-3+0.15*k,63-0.15*k,128) for k in range(1,7)]) | intersect(bx(-10.5,70.5,h-9,h+9,SA-1,SA+9))
+def ltube(h) = cx(h,TZ,LT_R,-9.5,69.5,128) | cut(cx(h,TZ,LT_R-1.2,-10,70,128) | intersect(bx(-10,70,h-9,h+9,SA-9,SA-2.2))) | cut(lfront(h)) | add([
+    bx(-9.5,69.5,h+5.2,h+6.3,SA-1.3,SA+0.1), bx(-9.5,69.5,h-6.3,h-5.2,SA-1.3,SA+0.1),
+    bx(-9.5,69.5,h+4.55,h+5.5,SA-0.35,SA+0.1), bx(-9.5,69.5,h-5.5,h-4.55,SA-0.35,SA+0.1)]) | move(0,-SZ,BH) | mat("frost", color=(0.95,0.95,0.94), roughness=0.7) | group("Deck")

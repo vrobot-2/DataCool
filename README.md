@@ -1,13 +1,15 @@
 # DataCool showcase
 
 DataCool is two-phase immersion cooling: PFAS-free, low-GWP fluid blends in a sealed
-vapour-recovery tank. `app2d/` is the site (run with `bun run dev`). Its
+vapour-recovery tank. `app2d/` is the site (run with `bun run dev`; it reloads when you save the page, the 3D design files in `poc/cad/src`, the sticker, the wiring diagram or the Arduino program). Its
 front page is the 3D tabletop mock-up; the earlier scrolling story is kept at `app2d/story.html`
 and opens at `/story.html` under `bun run dev`, but is not part of the build.
 
 The mock-up is a printable model made with Sculta. `poc/cad/README.md` has print settings, the shopping list
 and assembly steps; parts are in `poc/cad/stl/` and the cut list is `poc/cad/wiring.csv`. After changing the CAD,
 run `node poc/build.mjs` to update the site's copy and the one-file version, `poc/mockup.html`.
+`poc/print/datacool-p2s.3mf` is a Bambu Studio project with all parts on five plates for a P2S; `sim/.env/python.exe poc/plates.py` makes it again after a CAD change, checks it, and updates the plate list on the site.
+`poc/CHECKLIST.md` is the build checklist. `node poc/labels.mjs` redraws the sticker and `node poc/wiring.mjs` the wiring diagram.
 
 `app/` and the SolidCraft → Blender pipeline below still show the earlier direct-to-chip
 heat-recovery concept and have not been converted.

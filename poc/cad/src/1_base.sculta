@@ -1,19 +1,58 @@
 # ---- Base: one box, open below. Prints upside down, deck on the bed ----
 YD = BH-WT
 _b = bx(-BX,BX,0,BH,-BZ,BZ) | cut(bx(-BX+WT,BX-WT,-1,YD,-BZ+WT,BZ-WT))
-# displays. Two ribs per window hold the sides of the black display body and stop the board 6 behind the wall.
-# Nothing else touches the board, so its header may be left or right, in front or behind. The wall is 1.2 thinner where front plugs sit
-BB = 46.6        # front face of the display board, z
-def bay(dx) = add([bx(dx+s*16.35-1.1,dx+s*16.35+1.1,4,YD+0.5,BB,BZ-WT+0.5) for s in [-1,1]] + [cv(dx+s*(15.9-DISP_BITE),49,0.8,4,YD+0.5,24) for s in [-1,1]])
-def thin(dx,s) = yz([(-52,11.4),(-52.6,11.4),(-53.8,12.6),(-53.8,25.6),(-52,25.6)],dx+s*29.2-11.75,dx+s*29.2+11.75)
-_b = _b | add([bay(-DX), bay(DX)]) | cut([bx(dx-15.1-C_DISP,dx+15.1+C_DISP,DH-7-C_DISP,DH+7+C_DISP,BZ-WT-1,BZ+1) for dx in [-DX,DX]] + [thin(dx,s) for dx in [-DX,DX] for s in [-1,1]])
+# displays. The display goes in top edge first, bottom tilted back, then swings forward. Fixed stops hold the board's top edge from behind,
+# two clips close behind its lower corners. The clips hang from the deck, bend in x and are deep in z, so a push on the digits does not open them
+ZR = 45          # rear stops
+ZF = ZR+DISP_T+0.35 # hard front stop
+SILL = DH-7.1
+WTOP = SILL+DISP_H+0.3
+W2 = DISP_W/2+0.1
+def ribs(dx) = add([yz([(-ZF,4),(-ZF,27),(-BZ+WT,32.75),(-BZ+WT-0.5,32.75),(-BZ+WT-0.5,4)],a,b) for (a,b) in [(dx-W2-2,dx-W2),(dx+W2,dx+W2+1.25)]])
+# small bumps that take up the play: sides, top, front
+def bumps(dx) = add([extrude2d([(dx+s*(W2+0.5),-50.9),(dx+s*(W2+0.5),-48.1),(dx+s*DISP_X/2,-49.4),(dx+s*DISP_X/2,-49.6)],DH-1.5,DH+1.5) for s in [-1,1]] + [yz([(-54.4,WTOP),(-54.4,WTOP+0.3),(-52.8,WTOP+0.3),(-52.8,WTOP),(-53.4,SILL+DISP_Y),(-53.7,SILL+DISP_Y)],dx+x-0.6,dx+x+0.6) for x in [-8,8]] + [extrude2d([(dx+x-0.5,-ZF-0.2),(dx+x+0.5,-ZF-0.2),(dx+x+0.1,-ZR-DISP_T),(dx+x-0.1,-ZR-DISP_T)],h,h+1) for x in [-W2-0.9,W2+0.62] for h in [8.5,25]])
+def tops(dx) = add([yz([(-ZR,28.2),(-ZR,YD+0.5),(-ZR+7,YD+0.5),(-ZR+3,28.2)],dx+a,dx+b) for (a,b) in [(-13.5,-6),(9,17)]])
+# clip: c = inner face, s = -1 left, 1 right
+def clip(c,s) = add([yz([(-ZR,3),(-ZR,YD+0.5),(-ZR+16,YD+0.5),(-ZR+7.5,14),(-ZR+7.5,3)],c+s*CLIP_T/2-CLIP_T/2,c+s*CLIP_T/2+CLIP_T/2), extrude2d([(c+s*0.3,-ZR),(c-s*CLIP_N,-ZR),(c-s*CLIP_N,-ZR+0.8),(c,-ZR+3.6),(c+s*0.3,-ZR+3.6)],3,10.5) | cut(extrude2d([(c-s*(CLIP_N+0.1),10.4-CLIP_N),(c,10.5),(c,11),(c-s*(CLIP_N+0.1),11)],-ZR-1,-ZR+5,plane="xz"))])
+_clips = add([clip(-DX-22.1,-1), clip(-DX+21.1,1), clip(DX-22.1,-1), clip(DX+21.1,1)])
+_bumpsd = add([bumps(-DX), bumps(DX)])
+def thin(dx) = yz([(-52,11.4),(-52.6,11.4),(-53.8,12.6),(-53.8,25.6),(-52,25.6)],dx+17.45,dx+40.95)
+_b = _b | add([ribs(-DX), ribs(DX), tops(-DX), tops(DX)]) | cut([bx(dx-W2,dx+W2,SILL,WTOP,BZ-WT-1,BZ+1) for dx in [-DX,DX]] + [thin(-DX), thin(DX)])
 # Uno hangs under the deck, parts down: four posts with pins
 UH = [(UX+2.54,UZ+15.24),(UX+50.8,UZ+13.97),(UX+17.78,UZ+66.04),(UX+45.72,UZ+66.04)]
 _b = _b | add([cv(x,z,2.8,UY,YD+0.5,32) for (x,z) in UH]) | add([cv(x,z,PIN_R,UY-0.9,UY+0.5,32) for (x,z) in UH]) | add([cv(x,z,PIN_R-0.35,UY-1.5,UY-0.8,24) for (x,z) in UH])
-# USB socket through the back wall
-_b = _b | cut(bx(UX+8.6,UX+22.2,16.8,31,-BZ-1,-BZ+WT+1))
-# opening for the foot of the scene, with a frame 5 deep and four cross bars. The cooler end has more play in x, so only the tank sets x
+# snap that holds the Uno's front edge: see SNAP_ in 0_common. d = how far it is bent to the front. The last part is a tab for a fingertip or a screwdriver
+SX = 25.4            # middle of the hook, clear of the ICSP header
+SE = UZ+68.58        # front edge of the board
+SF0 = SE+0.75        # back of the bar. 0.5 from the posts, so they do not stick together when printed
+def usnap(d) = add([bx(SX-SNAP_L/2-0.1,SX+SNAP_L/2+0.1,27,34.6,SF0+d,SF0+SNAP_T+d), yz([(-(SF0+d+0.1),30.63+SF0-SE),(-(SE+0.02+d-SNAP_E),30.55-SNAP_E),(-(SE+0.02+d-SNAP_E),30.2-SNAP_E),(-(SF0+d+0.1),26.2)],SX-3.5,SX+3.5), bx(SX-3.5,SX+3.5,22,27.1,SF0+d,SF0+SNAP_T+d)])
+_snapends = add([bx(SX+s*(SNAP_L/2+2)-2,SX+s*(SNAP_L/2+2)+2,27,YD+0.5,SF0,SF0+4) for s in [-1,1]] + [bx(SX-3,SX+3,26,YD+0.5,SF0+SNAP_T+SNAP_STOP,SF0+SNAP_T+SNAP_STOP+3)])
+_b = _b | add(_snapends)
+# back wall: the USB-C socket ends level with the outside, the power jack comes through 1.5. Each opening follows the shape of its socket.
+# The board's edge sits in a pocket behind them; 0.45 of wall, one printed line, hides it. Any thinner and the slicer skips it when it looks for support, and warns.
+# The board goes in tilted, front end down, sockets first, then swings up onto its pins: see UNO_WAY in checks.py
+def rz(x0,x1,h0,h1,r,z0,z1) = add([bx(x0+r,x1-r,h0,h1,z0,z1), bx(x0,x1,h0+r,h1-r,z0,z1)] + [cz(x,h,r,z0,z1,32) for x in [x0+r,x1-r] for h in [h0+r,h1-r]])
+PG = PORT_GAP
+BT = 1-BOARD_T
+_b = _b | cut([yz([(-UZ+0.15,32),(-UZ+0.15,26.6),(BZ-WT-0.3,24.3),(BZ-WT-0.3,32)],UX-0.4,UX+53.74), rz(UX+11-PG,UX+19.9+PG,27.6+BT-PG,30.6+BT+PG,1.4+PG,-BZ-1,-BZ+WT+1), rz(UX+40.3-PG,UX+49.3+PG,19.6+BT-PG,30.6+BT+PG,0.8+PG,-BZ-1,-BZ+WT+1)])
+# openings for the feet of the tank and the cooler, each with a frame 5 deep, and cross bars
 _b = _b | add([bx(x0-1.6,x1+1.6,BH-JD,YD+0.5,z0-1.6,z1+1.6) for (x0,x1,z0,z1) in FEET])
-_b = _b | cut([hole(-112,-4,-23,22,JOINT_GAP) | move(0,0,BH), hole(64,112,-23,22,0.5) | move(0,0,BH), bx(-9,69,BH-JD-1,BH+1,-10.8-JOINT_GAP,6.8+JOINT_GAP), yz([(-8.05,BH),(-9.05,BH+1),(13.05,BH+1),(12.05,BH),(10.8+JOINT_GAP,BH-JF+JOINT_GAP-0.05),(-6.8-JOINT_GAP,BH-JF+JOINT_GAP-0.05)],-6,66)])
+_b = _b | cut([hole(x0,x1,z0,z1,JOINT_GAP) | move(0,0,BH) for (x0,x1,z0,z1) in FEET])
 _b = _b | add([bx(x-2,x+2,BH-JD,BH,z0-0.5,z1+0.5) for (x,z0,z1) in BARS])
-Base_shell = _b | mat("base", color=(0.29,0.32,0.36), roughness=0.7) | group("Base")
+# hole for the dial
+_b = _b | cut([hv(DIAL[0],DIAL[1],DIAL_R,YD-1,BH+1)] + [bx(DIAL[0]+s*DIAL_TAB-0.95,DIAL[0]+s*DIAL_TAB+0.95,YD-1,YD+1.5,DIAL[1]-1.7,DIAL[1]+1.7) for s in [-1,1]])
+# cable slots: plates that hang from the deck, open below. Each cable is pressed up past a narrow neck
+def notch(q,y) = [(q-0.8,0),(q-0.8,y-1.5),(q-CABLE_NECK/2,y-1.1),(q-CABLE_NECK/2,y-0.6),(q-0.75,y-0.2),(q-0.75,y+0.3),(q-0.4,y+0.75),(q+0.4,y+0.75),(q+0.75,y+0.3),(q+0.75,y-0.2),(q+CABLE_NECK/2,y-0.6),(q+CABLE_NECK/2,y-1.1),(q+0.8,y-1.5),(q+0.8,0)]
+_b = _b | add([bx(-32.5,-18.5,3,YD+0.5,23.6,25.4), bx(52.5,66.5,3,YD+0.5,23.6,25.4), bx(-41,-39,3,BH-JD+0.5,UZ+35.5,UZ+51)])
+_b = _b | cut([xzp(notch(q,y),23,26) for (q,y) in [(-21,10.4),(-24,8.6),(-27,6.8),(-30,5),(55,6.8),(58,10.4),(61,8.6),(64,5)]] + [yz(notch(-UZ-u,5),-42,-38) for u in [48.26,45.72,43.18,40.64,38.1]])
+# bottom plate: grooves its arms click into, and four stops near the corners that carry it
+def groove(w) = [(w-0.1,10.75),(w+0.55,10.15),(w+0.55,9.85),(w-0.1,9.25)]
+_b = _b | cut([xzp([(s*q,h) for (q,h) in groove(BX-WT)],a-0.3,c+0.3) for (s,a,c) in ARMS_X] + [yz([(-s*q,h) for (q,h) in groove(BZ-WT)],a-0.3,c+0.3) for (s,a,c) in ARMS_Z])
+_b = _b | add([yz([(s*(BZ-WT+0.5),2.6),(s*(BZ-WT-2),2.6),(s*(BZ-WT+0.5),5.1)],x-2,x+2) for s in [-1,1] for x in [-114,114]])
+_b = _b | intersect(soft(-BX,BX,0,BH,-BZ,BZ,0.5))
+# _bopen: clips held open and no bumps, for the insertion checks
+_bnosnap = _b
+_b = _b | add(usnap(0))
+_bopen = _b
+# white PLA. The site looks the material up by the name "base"
+Base_shell = _b | add(_clips) | add(_bumpsd) | mat("base", color=(0.95,0.95,0.94), roughness=0.7) | group("Base")

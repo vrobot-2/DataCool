@@ -54,37 +54,48 @@ def wire(name, net, a, b, color, awg, pts, R=4, od=1.4, side='Base', end=('dupon
 
 
 # ---- Uno pins, seen in place: the board hangs upside down. u from the USB edge, v from the digital edge ----
-UX, UZ, UY = -8, -50, 31.6
+UX, UZ, UY = -8, -54.4, 31.6
 pin = lambda u, v, y=12: (UX + v, y, UZ + u)      # y = inside the Dupont housing
 LOW = 5                                           # wires run at this height
 D = {2: 58.42, 3: 55.88, 4: 53.34, 5: 50.8, 6: 48.26}
-FN = ['CLK', 'DIO', 'VCC', 'GND']; YH = [DH - 3.81 + k * P for k in range(4)]      # order on the board is a guess: GND on top
-ZP, ZD, HOP = 50.6, [36, 33.5, 31, 28.5], 8.5     # plug wires, where they come down, height for crossing other wires
-# the plugs point right. Each wire turns to the back, comes down, then runs to the Uno
-def disp(tag, k, net, a, col, *pts):
-    dx = -DX if tag == 'L' else DX; xt, e = dx + 38.6, pts[-1][1]
-    wire(f'Display_{tag}_{FN[k]}', net, a, f'Display {tag} {FN[k]}', col, 26, [*pts, (xt, e, ZD[k]), (xt, YH[k], ZD[k]), (xt, YH[k], ZP), (dx + 30, YH[k], ZP)], od=1.3, R=3)
-p = pin(D[2], 2.54); disp('L', 0, 'D2', 'Uno D2', 'yellow', p, (p[0], LOW, p[2]), (-21, LOW, p[2]), (-21, LOW, ZD[0]))
-p = pin(D[3], 2.54); disp('L', 1, 'D3', 'Uno D3', 'green', p, (p[0], LOW, p[2]), (-23.5, LOW, p[2]), (-23.5, LOW, ZD[1]))
-p = pin(30.48, 50.8); disp('L', 2, '5V', 'Uno IOREF', 'red', p, (p[0], LOW, p[2]), (-17, LOW, p[2]), (-21, HOP, p[2]), (-26, HOP, p[2]), (-26, HOP, ZD[2]))
-p = pin(26.42, 2.54); disp('L', 3, 'GND', 'Uno GND (digital side)', 'black', p, (p[0], LOW, p[2]), (-19.5, LOW, p[2]), (-23.5, HOP, p[2]), (-28.5, HOP, p[2]), (-28.5, HOP, ZD[3]))
-p = pin(D[4], 2.54); disp('R', 0, 'D4', 'Uno D4', 'yellow', p, (p[0], LOW, p[2]), (56, LOW, p[2]), (56, LOW, ZD[0]))
-p = pin(D[5], 2.54); disp('R', 1, 'D5', 'Uno D5', 'green', p, (p[0], LOW, p[2]), (58.5, LOW, p[2]), (58.5, LOW, ZD[1]))
-p = pin(66.17, 22.86, 18); disp('R', 2, '5V', 'Uno ICSP pin 2 (5V)', 'red', p, (p[0], LOW, p[2]), (48, LOW, p[2]), (52, HOP, p[2]), (61, HOP, p[2]), (61, HOP, ZD[2]))
-p = pin(43.18, 50.8); disp('R', 3, 'GND', 'Uno GND (power side, 2nd)', 'black', p, (p[0], LOW, p[2]), (63.5, LOW, p[2]), (63.5, LOW, ZD[3]))
+FN = ['CLK', 'DIO', 'VCC', 'GND']; YH = [22.91 - k * P for k in range(4)]      # seen from the front, top to bottom, from the seller's photos
+ZP, ZD, HOP = 50.6, [29, 31.4, 33.8, 36.2], 8.5   # plug wires, where they come down, height for crossing other wires
+# the plugs point right. Each wire turns to the back, comes down, then runs through a cable slot to the Uno.
+# xc = its place in the slots. EH = heights there: one step per wire, so they cross without touching
+EH = [10.4, 8.6, 6.8, 5]
+def disp(tag, k, net, a, col, p, xc, *via):
+    dx = -DX if tag == 'L' else DX; xt = dx + 38.6; e = EH[k]
+    via = via or ((xc, LOW, p[2]), (xc, LOW, p[2] + 4.5), (xc, e, p[2] + 6 + e - LOW))
+    wire(f'Display_{tag}_{FN[k]}', net, a, f'Display {tag} {FN[k]}', col, 26, [p, (p[0], LOW, p[2]), *via, (xc, e, ZD[k]), (xt, e, ZD[k]), (xt, YH[k], ZD[k]), (xt, YH[k], ZP), (dx + 30, YH[k], ZP)], od=1.3, R=3)
+disp('L', 0, 'D2', 'Uno D2', 'yellow', pin(D[2], 2.54), -21)
+disp('L', 1, 'D3', 'Uno D3', 'green', pin(D[3], 2.54), -24)
+disp('L', 2, '5V', 'Uno IOREF', 'red', pin(30.48, 50.8), -27, (42.8, LOW, UZ + 22.8), (9.5, LOW, UZ + 22.8), (9.5, LOW, UZ + 30.48), (-19, LOW, UZ + 30.48), (-22, 7.5, UZ + 30.48), (-27, 7.5, UZ + 30.48), (-27, 7.5, 5), (-27, 6.8, 11))
+disp('L', 3, 'GND', 'Uno GND (digital side)', 'black', pin(26.42, 2.54), -30, (-21, LOW, UZ + 26.42), (-25, HOP, UZ + 26.42), (-30, HOP, UZ + 26.42), (-30, HOP, 5), (-30, LOW, 11))
+disp('R', 0, 'D4', 'Uno D4', 'yellow', pin(D[4], 2.54), 58, (-.5, LOW, UZ + D[4]), (-.5, LOW, 5.5), (-.5, EH[0], 12), (-.5, EH[0], 20.8), (58, EH[0], 20.8))
+disp('R', 1, 'D5', 'Uno D5', 'green', pin(D[5], 2.54), 61, (3, LOW, UZ + D[5]), (3, LOW, 4), (3, EH[1], 10), (3, EH[1], 18.4), (61, EH[1], 18.4))
+disp('R', 2, '5V', 'Uno ICSP pin 2 (5V)', 'red', pin(66.17, 22.86, 18), 55, (44, LOW, UZ + 66.17), (48, EH[2], UZ + 66.17), (55, EH[2], UZ + 66.17))
+disp('R', 3, 'GND', 'Uno GND (power side, 2nd)', 'black', pin(43.18, 50.8), 64, (64, LOW, UZ + 43.18))
+
+# ---- dial: its ends are fed from two pins, D8 high and D7 low, so no 5 V or GND wire has to be split.
+# Pins to the back: seen from the front, the left pin is the clockwise end ----
+DZ, DY = 26.2, 32.5                               # where the wires meet the pins of the dial
+wire('Dial_high', 'D8', 'Uno D8', 'dial, left pin', 'red', 26, [pin(41.66, 2.54), (-5.46, LOW, UZ + 41.66), (-10, LOW, UZ + 43.18), (-45, LOW, UZ + 43.18), (-49, 8, UZ + 43.18), (-65, 8, UZ + 43.18), (-65, 8, 16), (-113.2, 8, 16), (-113.2, 8, DZ), (-113.2, DY, DZ)], od=1.3, R=3, end=('dupont', 'solder'))
+wire('Dial_low', 'D7', 'Uno D7', 'dial, right pin', 'black', 26, [pin(45.72, 2.54), (-5.46, LOW, UZ + 45.72), (-45, LOW, UZ + 45.72), (-49, 8, UZ + 45.72), (-60, 8, UZ + 45.72), (-60, 8, 18.5), (-103.2, 8, 18.5), (-103.2, 8, DZ), (-103.2, DY, DZ)], od=1.3, R=3, end=('dupont', 'solder'))
+wire('Dial_wiper', 'A5', 'Uno A5', 'dial, middle pin', 'yellow', 26, [pin(63.5, 50.8), (42.8, LOW, UZ + 63.5), (-6, LOW, UZ + 63.5), (-14, 13, UZ + 63.5), (-108.2, 13, UZ + 63.5), (-108.2, 13, DZ), (-108.2, DY, DZ)], od=1.3, R=3, end=('dupont', 'solder'))
 
 # ---- LED chain. s(): scene axes to model axes ----
 s = lambda pts: [(x, y + BH, z + SZ) for x, y, z in pts]
 COL, HOT, COLD, TZ, pitch = [-88, -58, -28], 53, 25, -27, 1000 / 60
-Y0 = 4.7; Y1 = Y0 + 4 * pitch; ZF, ZS = -9.9, TZ - 2.2      # strip ends, wire height over the pads (tank, tubes)
+Y0 = 4.7; Y1 = Y0 + 4 * pitch; ZF = -9.9; SF = TZ + .15 - .98; ZS = SF + 1.1   # strip ends; wire height over the tank pads; back of the tube strips, on the flat of the sleeve (see SA in 2b_sleeve.sculta); wire height over them
 def leds(name, net, a, b, col, pts, R=2, od=1.2, awg=28, end=('solder', 'solder')): wire(name, net, a, b, col, awg, pts, R=R, od=od, side='Deck', end=end)
 RES = (-50, LOW, UZ + D[6])
+ROUND = {'5v': (40, UZ + 25.2, 12), 'gnd': (37.5, UZ + 27.6, 14.5)}    # behind the window under the LED matrix: right lane, depth, left lane
 hole = lambda x: s([(x, 7.6, -19), (x, 7.6, -14.8), (x, 2.75, -14.8), (x, 2.75, ZF), (x, 6.5, ZF)])
 for n, net, a, st, x, col in (('5v', '5V', 'Uno 5V', pin(38.1, 50.8), -90.5, 'red'), ('gnd', 'GND', 'Uno GND (power side, 1st)', pin(40.64, 50.8), -85.5, 'black')):
-    leds(f'Lead_{n}', net, a, 'tank strip 1 ' + net, col, [st, (st[0], LOW, st[2]), (x, LOW, st[2]), (x, LOW, -6)] + hole(x), R=3, od=1.3, awg=26, end=('dupont', 'solder'))
+    leds(f'Lead_{n}', net, a, 'tank strip 1 ' + net, col, [st, (st[0], LOW, st[2]), (ROUND[n][0], LOW, st[2]), (ROUND[n][0], LOW, ROUND[n][1]), (ROUND[n][2], LOW, ROUND[n][1]), *([(ROUND[n][2], LOW, st[2])] if n == '5v' else [(ROUND[n][2], LOW, UZ + 39.9), (-12, LOW, UZ + 39.9), (-16, LOW, st[2])]), (x, LOW, st[2]), (x, LOW, -6)] + hole(x), R=3, od=1.3, awg=26, end=('dupont', 'solder'))
 p6 = pin(D[6], 2.54)
 leds('Data_a', 'D6', 'Uno D6', '330 ohm', 'green', [p6, (p6[0], LOW, p6[2]), (RES[0] + 3.2, LOW, p6[2])], R=3, od=1.3, awg=26, end=('dupont', 'solder'))
-leds('Data_b', 'DATA1', '330 ohm', 'tank strip 1 DIN', 'green', [(RES[0] - 3.2, LOW, p6[2]), (-88, LOW, p6[2]), (-88, LOW, -6)] + hole(-88), R=3, od=1.3, awg=26)
+leds('Data_b', 'DATA1', '330 ohm', 'tank strip 1 DIN', 'green', [(RES[0] - 3.2, LOW, p6[2]), (-75, LOW, p6[2]), (-78.5, LOW, -2.2), (-88, LOW, -2.2), (-88, LOW, -6)] + hole(-88), R=3, od=1.3, awg=26)
 NET = [('5v', '5V', '5V', '5V', 'red'), ('data', None, 'DOUT', 'DIN', 'green'), ('gnd', 'GND', 'GND', 'GND', 'black')]
 for i, (n, net, qa, qb, col) in enumerate(NET):
     off, zk = (i - 1) * 2.5, -15 - 2.2 * i
@@ -104,6 +115,10 @@ def check_wires():
             n = max(1, int(np.linalg.norm(b - a) / .3)); o += [a + (b - a) * i / n for i in range(n)]
         return np.array(o + [w['pts'][-1]])
     D = [dense(w) for w in wires]; bad = []; low = 1e9
+    for w, d in zip(wires, D):      # the LED matrix must stay in view: WIN in src/0_common.sculta
+        if w['side'] == 'Base' or w['name'].startswith(('Lead', 'Data')):
+            m = w['od'] / 2; hit = (d[:, 0] > 16.3 - m) & (d[:, 0] < 36.1 + m) & (d[:, 2] > -24 - m) & (d[:, 2] < 7 + m)
+            if hit.any(): bad.append((w['name'], 'window', 0, d[hit][0].round(1).tolist()))
     for i in range(len(D)):
         for j in range(i):
             need = (wires[i]['od'] + wires[j]['od']) / 2
@@ -122,7 +137,7 @@ def digits(tag, text, dx):
     for i, ch in enumerate(text):
         for s in SEG[ch]:
             x, y, w, h = R[s]; x += 28 + i * 108; y += 58
-            q.append(f'bx({dx - 15 + x * k:.3f},{dx - 15 + (x + w) * k:.3f},{DH + 7 - (y + h) * k:.3f},{DH + 7 - y * k:.3f},55,55.1)')
+            q.append(f'bx({dx - 15 + x * k:.3f},{dx - 15 + (x + w) * k:.3f},{DH + 6.95 - (y + h) * k:.3f},{DH + 6.95 - y * k:.3f},55,55.1)')
     return f'Display_digits_{tag} = add([{", ".join(q)}]) | mat("digits", color=(1,0.33,0.25), roughness=0.5, emissive=(1,0.33,0.25)) | group("Base")'
 
 def generate():
@@ -139,12 +154,9 @@ def generate():
         # not a part: the soft dot that each LED makes on the front of the light wall
         for r in range(4): L.append(f'Glow_tank_{c * 4 + r + 1:02d} = cz({x},{Y0 + (r + .5) * pitch:.3f},SPOT_R,-7.98,-7.88,32) | mat("led_tank", color=(0.56,0.66,1), roughness=0.6, emissive=(0.56,0.66,1))' + up)
     for t, h, c in (('red', HOT, '1,0.23,0.14'), ('blue', COLD, '0.25,0.39,1')):
-        L.append(f'Strip_{t} = bx({30 - 2 * pitch:.3f},{30 + 2 * pitch:.3f},{h - 5},{h + 5},{TZ - 3.3},{TZ - 2.9}) | {white}' + up)
-        for i in range(4): led(f'{t}_{i + 1:02d}', 30 + (i - 1.5) * pitch, h, TZ - 2.9, t, c)
-    n = 0
-    for x in (-103, -73, -43, -13):
-        for h in (17, 35): n += 1; L.append(f'Blade_chip_{n:02d} = bx({x - 5},{x + 5},{h - 5},{h + 5},7.4,7.55) | {mat("red", (.88, .33, .25), .7)}' + up)
-    zc = lambda y: 3.1 - .9 * (y - 49.15) / 15.6
+        L.append(f'Strip_{t} = bx({30 - 2 * pitch:.3f},{30 + 2 * pitch:.3f},{h - 5},{h + 5},{SF:.3f},{SF + .4:.3f}) | {white}' + up)
+        for i in range(4): led(f'{t}_{i + 1:02d}', 30 + (i - 1.5) * pitch, h, round(SF + .4, 3), t, c)
+    zc = lambda y: 2.6
     coil, ln, _ = path([(-9, 49.15, zc(49.15)), (-106, 49.15, zc(49.15)), (-106, 56.95, zc(56.95)), (-10, 56.95, zc(56.95)), (-10, 64.75, zc(64.75)), (-106, 64.75, zc(64.75))], 3.8)
     cop = 'mat("copper", color=(0.78,0.48,0.27), metallic=0.9, roughness=0.3) | smooth(50)'
     L.append(f'Condenser_coil = tube([{", ".join(fmt(p) for p in coil)}], r=1.5, segs=16) | {cop}' + up)
@@ -162,7 +174,7 @@ def table():
             c.writerow([w['name'], w['side'], w['net'], w['a'], w['b'], w['color'], w['awg'], w['od'], round(w['len'], 1), cut, round(w['r'], 1), *w['end']])
 
 def sculta(text, *args, name='_run'):
-    os.makedirs(TMP, exist_ok=True); f = os.path.join(TMP, name + '.sculta'); open(f, 'w', encoding='utf8', newline='\n').write(text)
+    os.makedirs(TMP, exist_ok=True); f = os.path.join(TMP, f'{name}-{os.getpid()}.sculta'); open(f, 'w', encoding='utf8', newline='\n').write(text)
     r = subprocess.run(['node', CLI, 'eval', '--strict', '--unit', 'mm', '--json', *args, f], capture_output=True, text=True, encoding='utf8')
     os.remove(f)
     try: d = json.loads(r.stdout)

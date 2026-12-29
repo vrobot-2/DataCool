@@ -1,7 +1,8 @@
-// The mock-up's electronics, simulated. An emulated ATmega328P runs the compiled Arduino program, and the
+// The mock-up's electronics, simulated. An emulated ATmega328P (the Uno R3's chip; nothing emulates the R4's in a
+// browser) runs the same Arduino program, compiled for that chip. The LED matrix picture is read from its memory. The
 // displays and LED strip below read the signals on its pins, as the real parts would.
-import { CPU, AVRIOPort, AVRTimer, avrInstruction, portDConfig, timer0Config, PinState } from 'avr8js';
-import hex from './firmware.js';
+import { CPU, AVRADC, AVRIOPort, AVRTimer, adcConfig, avrInstruction, portBConfig, portDConfig, timer0Config, PinState } from 'avr8js';
+import hex, { DOTS_AT } from './firmware.js';
 
 const MHZ = 16, SLEEP = 0x9588;
 
@@ -54,9 +55,9 @@ class Strip {
 }
 
 export function startDevices() {
-  const program = loadHex(hex); let cpu, timer; const dev = {};
+  const program = loadHex(hex); let cpu, timer, adc, portB, portD; const dev = { load: 0.5 }; // load: how far the dial is turned, 0 to 1
   dev.reset = () => {
-    cpu = new CPU(program); timer = new AVRTimer(cpu, timer0Config); const port = new AVRIOPort(cpu, portDConfig);
+    cpu = new CPU(program); timer = new AVRTimer(cpu, timer0Config); const port = portD = new AVRIOPort(cpu, portDConfig); portB = new AVRIOPort(cpu, portBConfig); adc = new AVRADC(cpu, adcConfig);
     dev.chip = new Display((v) => port.setPin(3, v)); dev.water = new Display((v) => port.setPin(5, v)); dev.strip = new Strip(20);
     for (let pin = 2; pin <= 5; pin++) port.setPin(pin, true); // the displays' own resistors hold the wires up
     const up = (pin) => port.pinState(pin) !== PinState.Low;
@@ -64,10 +65,11 @@ export function startDevices() {
       dev.chip.wires(up(2), up(3)); dev.water.wires(up(4), up(5));
       dev.strip.wire(port.pinState(6) === PinState.High, cpu.cycles);
     });
-    dev.cpu = cpu; dev.timer = timer;
+    dev.cpu = cpu; dev.timer = timer; dev.dots = cpu.data.subarray(DOTS_AT, DOTS_AT + 96); // [x][y], 8 by 12
   };
   dev.run = (seconds) => {
-    const end = cpu.cycles + seconds * MHZ * 1e6;
+    const end = cpu.cycles + seconds * MHZ * 1e6, volts = (port, pin) => port.pinState(pin) === PinState.High ? 5 : 0;
+    const left = volts(portB, 0), right = volts(portD, 7); adc.channelValues[5] = right + (left - right) * dev.load; // the dial, between D8 and D7, on A5
     while (cpu.cycles < end) {
       const asleep = program[cpu.pc] === SLEEP; avrInstruction(cpu); const pc = cpu.pc; cpu.tick();
       while (asleep && cpu.pc === pc && cpu.nextClockEvent && cpu.cycles < end) { // nothing runs until an interrupt wakes it

@@ -1,0 +1,47 @@
+// The assembly steps shown by the build guide (guide.js), in order. Patterns match mesh names in the CAD model, plus the
+// few things the page adds itself: stickers, server strips, card, feet and the bending guide.
+const R = (...s) => new RegExp(`^(${s.join('|')})`);
+const BASE = 'Base_shell|Sticker', POT = 'Dial_(pot|pins)', DIAL = 'Dial_(pot|pins|nut|knob|mark)', DISP = 'Display_(board|face|lit|chip|pins)_', UNO = 'Uno_';
+const WIRES = 'Display_[LR]_|Display_plug|Dial_(high|low|wiper)|Plug_(D[23457]|A5|IOREF|GND_[LR]$|ICSP)|Plug_D8', LEDW = 'Lead_|Data_|Resistor|Plug_(D6|5V|GND_LED)';
+const STR = '(Strip|LED)_tank|Link_(12|23)_', TUBE = 'Tube_|Sleeve_|(Strip|LED)_(red|blue)|Link_(3_red|red_blue)', TOP = `Tank$|Cooler$|${STR}`, LINK = 'Link_';
+
+// id: [name, meshes in its little picture, side it is seen from]
+export const NEEDS = {
+  base: ['Base', R('Base_shell')], sticker: ['Front sticker', R('Sticker'), 'top'], pot: ['Potentiometer', R(POT)], nut: ['Its nut', R('Dial_nut')], knob: ['Knob', R('Dial_knob', 'Dial_mark')],
+  display: ['Display', /^Display_(board|face|chip|pins)_L/], uno: ['Arduino Uno R4', R(UNO), 'below'], tank: ['Tank', R('Tank$')], cooler: ['Cooler', R('Cooler$')], strip: ['Strip of 4 lights', /^(Strip_tank_1|LED_tank_0[1-4])$/],
+  tube: ['Clear tube, 79 mm', /^Tube_red/], sleeve: ['White sleeve', /^Sleeve_red/, 'back'], tube2: ['Printed tube', /^Tube_printed_red/, 'back'], strip2: ['Strip of 4 lights', /^(Strip|LED)_red/], joint: ['Joint cover', /^Joint_cover_1/, 'right'],
+  guide: ['Bending guide', /^Guide$/, 'top'], wire: ['Copper wire, 310 mm', /^Guide_wire$/, 'top'], coil: ['Copper coil', R('Condenser')], clip: ['Clip cover', /^Grip_cover_1/, 'back'], server: ['Server strip', R('Server_'), 'straight', 4], plate: ['Bottom plate', R('Bottom_plate'), 'top'],
+  foot: ['Rubber foot', /^Foot_1$/], ptank: ['Tank panel', R('Panel_tank'), 'right'], pcool: ['Cooler panel', R('Panel_cooler'), 'right'], stand: ['Side stand', /^Stand$/], card: ['Card', /^Stand_card/, 'straight'],
+};
+const DISPLAY_WIRES = [['Display pin', 'Chip', 'Water'], ['CLK', 'D2', 'D4'], ['DIO', 'D3', 'D5'], ['VCC', 'IOREF', 'ICSP pin 2'], ['GND', 'GND beside D13', 'GND, power side']];
+const DIAL_WIRES = [['Dial, from the front', 'Goes to'], ['Left pin', 'D8'], ['Middle pin', 'A5'], ['Right pin', 'D7']];
+
+// fresh: what the step adds: [names, how far away it starts (x, y, z in mm), where it stays for now if not yet in its final place].
+// ghost: parts drawn see-through, to show what happens inside.
+// need, fresh and text may depend on the kind of tubes: clear (with a sleeve), bare or printed. look: frame only these.
+export const STEPS = [
+  { title: 'Stick on the front', need: [['sticker', 1], ['base', 1]], show: R('Base_shell'), fresh: [[R('Sticker'), [0, 26, 22]]], text: 'Cut out the two windows and the round hole. Line the crease up with the top front edge, smooth down the front, then fold over the top.' },
+  { title: 'Fit the load dial', ghost: /^(Base_shell|Sticker)/, look: /^Dial_/, need: [['pot', 1], ['nut', 1], ['knob', 1]], show: R(BASE), fresh: [[/^Dial_(pot|pins)/, [0, -62, 0]], [/^Dial_nut/, [0, 30, 0]], [/^Dial_(knob|mark)/, [0, 52, 0]]], text: 'Solder a wire to each of its three pins first. Push it up from below, pins to the back, small tab in its pocket. Tighten the nut. Turn the shaft fully left, then push on the knob with its mark at the thin end of the scale. No nut in the box? Print “Dial nut, 3 trial sizes” from the Print tab.' },
+  { title: 'Turn it over and click in the displays', need: [['display', 2]], show: R(BASE, POT), fresh: [[R(DISP), [0, -52, -6]]], from: 'below', text: 'Put the plugs on first. Put the top edge in first, leaning about 15 degrees, then swing it until both clips click.' },
+  { title: 'Slide in the Uno', need: [['uno', 1]], show: R(BASE, POT, DISP), fresh: [[R(UNO), [0, -48, 16]]], look: /^Uno_/, from: 'below', text: 'Hold the Uno parts down, front end about 10 mm lower. Slide the USB-C socket and round jack into their openings, then swing the front edge up onto the four pins until the clip clicks over it. To take it out, pull the clip’s tab away from the board.' },
+  { title: 'Connect displays and dial', need: [], show: R(BASE, POT, DISP, UNO), fresh: [[R(WIRES), [0, -26, 0]]], from: 'below', text: 'Keep USB unplugged. Follow the names printed on your boards: swapping VCC and GND can kill a display. Check with a meter that ICSP pin 2 gives 5 V before you use it. That pin sticks up, so its wire needs a socket at both ends. Press each wire into its slot.', tables: [DISPLAY_WIRES, DIAL_WIRES] },
+  { title: 'Light strips into the tank', need: [['tank', 1], ['strip', 3]], show: R('Tank$'), fresh: [[R(STR), [0, 0, -58]]], from: 'back', text: 'Solder all five strips together first, arrows from IN to OUT. Slide three in from the back, lights to the front, left edge under the lip first. Press the right edge in until it clicks behind the three small nubs.' },
+  {
+    title: 'Build two tubes', need: (t) => [...(t === 'printed' ? [['tube2', 2]] : [['tube', 2]]), ...(t === 'clear' ? [['sleeve', 2]] : []), ['strip2', 2]], show: /^Tube_/,
+    fresh: (t) => [[/^Sleeve_/, [88, 0, 0]], [/^((Strip|LED)_(red|blue)|Link_red_blue)/, [t === 'clear' ? 176 : 92, 0, 0]]],
+    text: (t) => `${t === 'clear' ? 'Push a sleeve into each tube, then the lights. They face the thin curved side of the sleeve.' : t === 'printed' ? 'Slide the lights in under the lips, facing the thin curved side.' : 'Slide the lights in, facing the front. Without a sleeve you will see each light as a dot.'} The blue strip goes through the red tube first.`,
+  },
+  { title: 'Joint covers onto the tubes', need: [['joint', 2]], show: R(TUBE), fresh: [[/^Joint_cover_1/, [-34, 0, 0], [8, 0, 0]], [/^Joint_cover_2/, [34, 0, 0], [-8, 0, 0]]], text: 'Slip one loosely over both tubes at each end, short pins facing the wall. Leave them about 12 mm in.' },
+  { title: 'Tank and cooler onto the base', need: [['tank', 1], ['cooler', 1]], show: R(BASE, DIAL, DISP), fresh: [[R(TOP, 'Lead_', 'Data_b'), [0, 62, 0]]], text: 'Feed the three light wires down through the hole first. Then press straight down until both sit on the deck.' },
+  { title: 'Snap in the tubes', need: [], show: R(BASE, DIAL, DISP, TOP), fresh: [[R(TUBE), [0, 46, -46]], [/^Joint_cover_1/, [0, 46, -46], [8, 0, 0]], [/^Joint_cover_2/, [0, 46, -46], [-8, 0, 0]]], from: 'back', text: 'First cut the four thin tabs that join the tips of the spring arms to the tank and cooler walls. They are only there for printing. Then push both tubes in together from the back, down at 45 degrees, thin curved side to the front, until the arms snap over them.' },
+  { title: 'Press the joint covers into the walls', need: [], show: R(BASE, DIAL, DISP, TOP, TUBE), fresh: [[/^Joint_cover_1/, [8, 0, 0]], [/^Joint_cover_2/, [-8, 0, 0]]], look: /^(Tube_|Joint)/, from: 'rear', text: 'Slide each cover out to its wall and press it in until it sits flat. To remove it, pull with a fingernail in the notch.' },
+  { title: 'Bend the coil', need: [['guide', 1], ['wire', 1]], show: /^Guide$/, fresh: [[/^Guide_wire/, [0, 45, 0]]], from: 'top', text: 'Cut 310 mm of wire. Start at START, go round bar 1, lift it over bar 2, go round bar 2, and trim at CUT.' },
+  { title: 'Pop in the coil', need: [['coil', 1]], show: R(BASE, DIAL, DISP, TOP, TUBE, 'Joint'), fresh: [[R('Condenser'), [0, 0, 48]]], look: /^(Tank$|Condenser)/, text: 'Hold it level and push it straight back. Lowest run first, pressing right at the clips.' },
+  { title: 'Hide the clips', need: [['clip', 4]], show: R(BASE, DIAL, DISP, TOP, TUBE, 'Joint', 'Condenser'), fresh: [[R('Grip_cover'), [0, 0, 34]]], look: /^(Tank$|Condenser|Grip)/, text: 'Push one over each clip from the front until it clicks.' },
+  { title: 'Dress the servers', need: [['server', 4]], show: R(BASE, DIAL, DISP, TOP, TUBE, 'Joint', 'Condenser', 'Grip'), fresh: [[R('Server_'), [0, 0, 40]]], look: /^(Tank$|Condenser|Server)/, text: 'Stick each strip into its shallow bed: 01 on the left, then 05, 09 and 13.' },
+  { title: 'Connect the lights', ghost: R(WIRES), need: [], show: R(BASE, POT, DISP, UNO, WIRES), fresh: [[R(LEDW), [0, -26, 0]]], from: 'below', text: 'Meter check: 5V and GND must not touch. Then plug in USB, test everything, and unplug.', tables: [[['First strip', 'Goes to'], ['IN', '330 Ω resistor, then D6'], ['5V', '5V'], ['GND', 'GND']]] },
+  { title: 'Close the bottom', need: [['plate', 1], ['foot', 4]], show: R(BASE, POT, DISP, UNO, WIRES, LEDW), fresh: [[/^Bottom_plate/, [0, -46, 0]], [/^Foot_/, [0, -78, 0]]], from: 'under', text: 'Press until all five arms click, with the window over the Uno’s light matrix. Then stick on the feet.' },
+  { title: 'Close the back', need: [['ptank', 1], ['pcool', 1]], show: R(BASE, DISP, UNO, TOP, TUBE, 'Joint', LINK, 'Bottom_plate'), fresh: [[/^Panel_/, [0, 0, -56]]], from: 'back', text: 'Push each panel on until it meets the walls. Pull to take it off.' },
+  { title: 'Set up the side stand', need: [['stand', 1], ['card', 1]], show: /^Stand$/, fresh: [[/^Stand_card/, [-26, 22, 48]]], text: 'Scan the QR code to test it, then stick the card into its shallow bed.' },
+  { title: 'Plug in and turn the dial', need: [], show: /^(?!Guide|Foot)/, fresh: [], live: true, text: 'Use a USB-C charger rated 1 A or more. After the start-up show, turn the dial: more load gives more bubbles and more heat. Drag the knob here to try it.' },
+];

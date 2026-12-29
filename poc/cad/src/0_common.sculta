@@ -5,6 +5,8 @@ units("mm")
 def min2(a,b) = a if a < b else b
 def max2(a,b) = a if a > b else b
 def bx(x0,x1,h0,h1,z0,z1) = box(x1-x0, z1-z0, h1-h0, at=((x0+x1)/2, -(z0+z1)/2, (h0+h1)/2))
+# a box with all edges cut at 45 degrees. Parts are trimmed to one of these, so no outside edge is sharp
+def soft(x0,x1,h0,h1,z0,z1,c) = bx(x0,x1,h0,h1,z0,z1) | bevel(all,c)
 def cv(x,z,r,h0,h1,s=48) = cyl(r, h1-h0, segs=s, at=(x, -z, (h0+h1)/2))
 def cx(h,z,r,x0,x1,s=48) = cyl(r, x1-x0, segs=s, axis="x", at=((x0+x1)/2, -z, h))
 def cz(x,h,r,z0,z1,s=48) = cyl(r, z1-z0, segs=s, axis="y", at=(x, -(z0+z1)/2, h))
@@ -15,13 +17,55 @@ def hz(x,h,r,z0,z1,s=48) = cz(x,h,r/cos(3.14159265/s),z0,z1,s)
 def yz(p,x0,x1) = extrude2d(p,x0,x1,plane="yz")
 # ==== FIT: change these for your printer (mm) ====
 PIN_R = 1.55     # Uno pins. The board holes are 1.6
-C_DISP = 0.15    # gap per side round the display body in its window
 C_TUBE = 0.25    # gap per side round the clear tubes
-DISP_BITE = 0.1  # display body: how far the crush rib on each side bites
+# displays. Measure one of yours first
+DISP_W = 30.8    # widest display body that goes in, x. The window is 0.2 larger
+DISP_H = 14.4    # tallest display body that goes in. The window is 0.3 larger
+DISP_X = 30.3    # room between the two side bumps. Body loose sideways: lower. Too tight: raise
+DISP_Y = 14.15   # room between sill and top bumps. Same rule
+DISP_T = 1.5     # room between rear stops and front bumps. The board is 1.6. Rattles: lower. Clips do not close: raise
+CLIP_T = 1.5     # thickness of the two spring clips. Too stiff: 1.2. Too soft: 1.8
+CLIP_N = 2       # how far each clip reaches in behind the board
+# coil grips: each run pops straight in from the front, under a springy tongue
+COIL_POP = 0.2   # how much a 3.0 wire has to lift the tongue. Falls out: 0.3. Too hard to push in: 0.1
+GRIP_W = 3       # plate width
+# joint covers: one plate per side, loose on both tubes, hides where the tubes snap in. Its short pins press into holes in the wall
+JC_HOLE = 8.5    # radius of its two tube holes. The tubes are 8
+JC_PIN = 2.5     # radius of the holes in the walls
+JC_BITE = 0.1    # how far the small ribs on each pin bite into the wall. Cover falls off: 0.2. Does not go in: 0.05
+JC_PINS = [(-17,8),(-17,70),(-17.5,39),(-32.6,11.8),(-32.6,66.2)]   # z and h. The same upside down, so one print fits both walls. The last one hangs free in a tube slot
+# grip covers: clip over the coil grips from the front and hide them
+GC_SNAP = 0.3    # how far their bumps sit in the dimples of the grips. Falls off: 0.4. Hard to push on: 0.2
+# tube latches: one spring arm over each tube end
+TUBE_GRIP = 0.25 # how far each arm is pushed open by a 16.0 tube at rest. Too tight: 0.1. Tube rattles: 0.4
+TUBE_ARM = 2     # arm thickness. Too stiff: 1.6
+# frosting sleeve inside each tube
+SLV_R = 5.8      # its outside radius. The tube is 6 inside. Does not go in: lower. Rattles: raise
+SLV_W = 0.45     # the frosted front, one printed line. Dots still too sharp: 0.8. Too dim: 0.38, about the least for a 0.4 nozzle, or print in natural PLA
+SLV_ARM = 0.6    # springy arms at the back
+# printed tube, instead of a clear tube with a sleeve
+LT_R = 8         # its outside radius, like the clear tube. Too tight in the holders: 7.9. Rattles: 8.1
+LT_W = 0.45      # its thin front. Too dim: 0.38. Dots too sharp or too fragile: 0.8
+CABLE_NECK = 1.1 # cable slots: narrow neck. Cables do not go in: raise. Fall out: lower
 JOINT_GAP = 0.25 # scene in base: gap per side
 JOINT_BITE = 0.1 # scene in base: how far each crush rib bites into the base. Too tight: lower. Too loose: raise
-SPOT_WALL = 0.45 # white left in front of each tank LED. The wall round it is 0.9
+SPOT_WALL = 0.45 # plastic left in front of each tank LED. The wall round it is 0.9
 SPOT_R = 4       # radius of these thin spots
+EDGE = 0.8       # outside edges of the tank and the cooler. The base and the covers have 0.5
+# openings in the back wall, one for each socket
+PORT_GAP = 0.4   # even gap round the USB-C socket and the power jack. The board tilts in, so it needs a little room
+BOARD_T = 1.0    # thickness of the Uno's board, as in its data sheet. Measure yours: many boards are 1.6
+# snap for the Uno: a flat spring bar in front of the board, held at both ends, with a hook in the middle. No glue
+SNAP_T = 1.26    # thickness of the bar, three printed lines. Too stiff: 0.84. Too weak: 1.5
+SNAP_L = 44      # its free length
+SNAP_E = 1.2     # how far the hook reaches under the board. Sloped, so it holds boards from 1.0 to 1.6 thick
+SNAP_STOP = 1.5  # the bar can bend this far, then it meets a stop
+STRIP_NUB = 0.25 # small points that hold the right edge of the tank's light strips. Strip falls out: 0.4. Hard to press in: 0.15
+# covers
+PAN_T = 2.4      # back panels, thickness
+PAN_GRIP = 0.12  # how far each bump of a fork bites into the fin. Panel loose: raise. Too tight: 0.05
+PLATE_SNAP = 0.4 # how far the arms of the bottom plate reach into the wall grooves. Falls out: 0.5. Hard to click in: 0.3
+FOOT_R = 7       # marks for four stick-on rubber feet, 12.7 wide and 2.5 tall (0.5 x 0.1 inch). One layer deep, so they lift the base 1.9
 # ==== LAYOUT ====
 BX = 120         # base half width
 BZ = 55          # base half depth
@@ -29,15 +73,22 @@ BH = 40          # deck top
 WT = 2.4         # base wall and deck
 DX = 75          # display centres at -DX and DX
 DH = 19
+ARMS_X = [(-1,-8,8),(1,-8,8)]              # arms of the bottom plate: side walls (side, z from, z to)
+ARMS_Z = [(-1,-76,-64),(-1,60,72),(1,-6,6)] # back and front wall (side, x from, x to)
 SZ = 13          # the scene is drawn in its own axes, then moved SZ to the front and up to the deck
+WIN = (16.3,36.1,-24,7)   # window in the bottom plate, under the Uno's LED matrix (x 18.8 to 33.6, z -20.1 to 3.1)
 UX = -8          # Uno: v = 0 edge, x
-UZ = -50         # Uno: USB edge, z
+UZ = -54.4       # Uno: USB edge, z. Puts the mouth of its USB-C socket level with the back of the base
 UY = 31.6        # Uno: solder side
-# ---- joint: the foot of the scene plugs into one opening in the deck. h 0 = deck top, model x and z ----
+# ---- joint: the feet of the tank and the cooler plug into two openings in the deck. h 0 = deck top, model x and z ----
 JD = 5           # foot depth below the deck top
 JF = 1.2         # 45 degree seat
-FEET = [(-112,-4,-23,22),(64,112,-23,22),(-9,69,-12,8)]    # tank, cooler, link
-BARS = [(-72,-23,22),(-40,-23,22),(30,-12,8),(88,-23,22)]  # deck cross bars, 4 wide: x, z from, z to
+FEET = [(-112,-4,-23,22),(64,112,-23,22)]    # tank, cooler
+BARS = [(-72,-23,22),(-40,-23,22),(88,-23,22)]  # deck cross bars, 4 wide: x, z from, z to
+# dial: a potentiometer (WH148 type, 17 mm body, M7 thread) through the deck, front left. Shaft up, its three pins to the back
+DIAL = (-108.2,40)   # x, z
+DIAL_R = 3.65        # hole for the M7 thread. Too tight: raise
+DIAL_TAB = 7.8       # its small anti-turn tab: distance from the shaft. A pocket on the left and one on the right
 def xzp(p,z0,z1) = extrude2d(p,-z1,-z0,plane="xz")
 def footp(a,b) = [(a+JF+0.6,-JD),(b-JF-0.6,-JD),(b-JF,0.6-JD),(b-JF,-JF),(b,0),(b,2),(a,2),(a,0),(a+JF,-JF),(a+JF,0.6-JD)]
 def holep(a,b,g) = [(a+JF-g,-JD-1),(b-JF+g,-JD-1),(b-JF+g,g-JF-0.05),(b+1.05,1),(a-1.05,1),(a+JF-g,g-JF-0.05)]
